@@ -1,0 +1,772 @@
+[
+  {
+    "title": "Configuration Guide",
+    "category": "Documentation",
+    "url": "/docs/?page=configuration",
+    "content": "Megnix AI runs free out of the box on the local tier and can be configured to match your workflow, hardware capacity, and integrations.",
+    "snippet": "Megnix AI runs free out of the box on the local tier and can be configured to match your workflow, hardware capacity, an"
+  },
+  {
+    "title": "Storage Paths & SQLite Database",
+    "category": "Documentation",
+    "url": "/docs/?page=configuration#storage-paths-sqlite-database",
+    "content": "Megnix AI writes session histories, workflows, and tool state to a local SQLite database file named megnix.db, while storing API keys and OAuth tokens in your OS Credential Manager via keyring. Windows Path: %LOCALAPPDATA%\\com.megnix.ai\\megnix.db Database Backup: Back up your local chats and sessions by copying the .db file to a secure drive.",
+    "snippet": "Megnix AI writes session histories, workflows, and tool state to a local SQLite database file named megnix.db, while sto"
+  },
+  {
+    "title": "1. Setting Up Local Ollama API",
+    "category": "Documentation",
+    "url": "/docs/?page=configuration#1-setting-up-local-ollama-api",
+    "content": "To run open-weights models offline on your system, configure an Ollama connection: Download and install Ollama from the official site. Launch Ollama. By default, it runs a local server on:http://127.0.0.1:11434 Open Settings in the bottom-left of the Megnix AI dashboard. Set the Local Model Provider URL to http://localhost:11434. Under the Model Selector dropdown, you will see a list of downloaded local models (e.g. llama3, mistral, phi3). Select your target model to begin offline prompting.",
+    "snippet": "To run open-weights models offline on your system, configure an Ollama connection: Download and install Ollama from the "
+  },
+  {
+    "title": "2. Setting Up Third-Party API Keys",
+    "category": "Documentation",
+    "url": "/docs/?page=configuration#2-setting-up-third-party-api-keys",
+    "content": "If you want to use external cloud-based language models, you can configure compatible third-party providers: Open the Megnix AI Settings panel. Locate the provider fields (e.g. OpenAI, Anthropic, Gemini compatible configurations). Input your API key. These keys are stored encrypted on your device using the operating system&#39;s key manager or DPAPI wrapper and are never sent to Megnix. Save the configuration. Select the cloud model from the header selector. The client will establish direct connection lines to the provider&#39;s API.",
+    "snippet": "If you want to use external cloud-based language models, you can configure compatible third-party providers: Open the Me"
+  },
+  {
+    "title": "3. Local Voice & Optional Licensing Configuration",
+    "category": "Documentation",
+    "url": "/docs/?page=configuration#3-local-voice-optional-licensing-configuration",
+    "content": "Additional runtime options are configured via assistent-main/megnix_ai/src-tauri/.env (copied from .env.template): Voice (STT/TTS): Configure Piper local TTS voices (dl_piper.ps1) and Whisper speech recognition settings directly in Settings. Self-Hosted Licensing: Optionally set MEGNIX_LICENSE_API_URL and MEGNIX_LICENSE_PUBLIC_KEY if pairing desktop builds with your own license-server deployment.",
+    "snippet": "Additional runtime options are configured via assistent-main/megnix_ai/src-tauri/.env (copied from .env.template): Voice"
+  },
+  {
+    "title": "FAQ (Frequently Asked Questions)",
+    "category": "Documentation",
+    "url": "/docs/?page=faq",
+    "content": "Here are answers to the most common questions regarding Megnix AI&#39;s licensing, privacy model, and local execution runtime.",
+    "snippet": "Here are answers to the most common questions regarding Megnix AI&#39;s licensing, privacy model, and local execution ru"
+  },
+  {
+    "title": "Does Megnix AI require an internet connection?",
+    "category": "Documentation",
+    "url": "/docs/?page=faq#does-megnix-ai-require-an-internet-connection-",
+    "content": "No for local workflows. Local models running via Ollama execute directly on your machine with no internet connection required. Internet access is only needed when calling external cloud AI APIs, OAuth productivity integrations, or an optional self-hosted license server.",
+    "snippet": "No for local workflows. Local models running via Ollama execute directly on your machine with no internet connection req"
+  },
+  {
+    "title": "Where is my chat history stored?",
+    "category": "Documentation",
+    "url": "/docs/?page=faq#where-is-my-chat-history-stored-",
+    "content": "All chat transcripts, canvas visual files, persona categories, and markdown sessions are stored locally in an SQLite database file (megnix.db) on your disk. Megnix does not run cloud sync, which means your data belongs entirely to you.",
+    "snippet": "All chat transcripts, canvas visual files, persona categories, and markdown sessions are stored locally in an SQLite dat"
+  },
+  {
+    "title": "What is the &quot;Quarantine&quot; state?",
+    "category": "Documentation",
+    "url": "/docs/?page=faq#what-is-the-quot-quarantine-quot-state-",
+    "content": "The Quarantine state is a security defense triggered if license verification timeouts occur or abnormal hardware modifications are detected. In this state, the app shows a banner warning and limits licensing operations while letting you retrieve or save your local databases.",
+    "snippet": "The Quarantine state is a security defense triggered if license verification timeouts occur or abnormal hardware modific"
+  },
+  {
+    "title": "Do I need a dedicated graphics card?",
+    "category": "Documentation",
+    "url": "/docs/?page=faq#do-i-need-a-dedicated-graphics-card-",
+    "content": "While a dedicated GPU (NVIDIA/AMD via Ollama GPU offload) significantly accelerates tokens-per-second, it is not mandatory. Ollama can run quantized models on CPU and system RAM, though inference will be slower.",
+    "snippet": "While a dedicated GPU (NVIDIA/AMD via Ollama GPU offload) significantly accelerates tokens-per-second, it is not mandato"
+  },
+  {
+    "title": "How does local inference run?",
+    "category": "Documentation",
+    "url": "/docs/?page=faq#how-does-local-inference-run-",
+    "content": "Megnix AI connects directly to a local Ollama server (http://127.0.0.1:11434) for open-weight models, plus local ONNX embeddings (fastembed) and optional local speech engines (Piper / Whisper).",
+    "snippet": "Megnix AI connects directly to a local Ollama server (http://127.0.0.1:11434) for open-weight models, plus local ONNX em"
+  },
+  {
+    "title": "Is Megnix AI open source?",
+    "category": "Documentation",
+    "url": "/docs/?page=faq#is-megnix-ai-open-source-",
+    "content": "Yes. The desktop app, megnix_connect mesh crates, Flutter mobile app, and Cloudflare Workers license-server are released under the MIT License. The desktop client runs free on the local tier without needing a license key.",
+    "snippet": "Yes. The desktop app, megnix_connect mesh crates, Flutter mobile app, and Cloudflare Workers license-server are released"
+  },
+  {
+    "title": "How does the optional PRO Licensing Server work?",
+    "category": "Documentation",
+    "url": "/docs/?page=faq#how-does-the-optional-pro-licensing-server-work-",
+    "content": "If you fork Megnix AI to ship a commercial app, you can deploy the included license-server on Cloudflare Workers with D1/KV and Ed25519 keys. Keys bind to a SHA-256 hardware fingerprint hash and can be revoked, transferred, or soft-banned from the admin dashboard.",
+    "snippet": "If you fork Megnix AI to ship a commercial app, you can deploy the included license-server on Cloudflare Workers with D1"
+  },
+  {
+    "title": "Do I have to pay for third-party AI keys?",
+    "category": "Documentation",
+    "url": "/docs/?page=faq#do-i-have-to-pay-for-third-party-ai-keys-",
+    "content": "Yes. If you choose to configure Megnix AI with external APIs (like OpenAI or Anthropic), you are responsible for any usage fees charged directly by those providers. Megnix does not handle or cover API key billing.",
+    "snippet": "Yes. If you choose to configure Megnix AI with external APIs (like OpenAI or Anthropic), you are responsible for any usa"
+  },
+  {
+    "title": "Getting Started",
+    "category": "Documentation",
+    "url": "/docs/?page=getting-started",
+    "content": "Welcome to Megnix AI, your personal, local-first artificial intelligence workspace. This guide will help you understand the architecture of Megnix AI and walk you through setting up your workspace for the first time.",
+    "snippet": "Welcome to Megnix AI, your personal, local-first artificial intelligence workspace. This guide will help you understand "
+  },
+  {
+    "title": "What is Megnix AI?",
+    "category": "Documentation",
+    "url": "/docs/?page=getting-started#what-is-megnix-ai-",
+    "content": "Megnix AI is an open-source Windows desktop client built with Rust and Tauri v2 to run local Large Language Models (via Ollama) and BYOK cloud providers alongside MCP tools, Windows automation, and an E2E encrypted mobile companion. graph TD User([User Prompt]) --> Workspace[Megnix Tauri Workspace] Workspace --> Core{Megnix Rust Core} Core -->|Local HTTP| Local[Ollama Local Runtime] Core -->|OS Keyring Key| ThirdParty[Compatible Cloud APIs] Core -->|E2E Relay| Mobile[Megnix Connect / Flutter] Core --> DB[(Local SQLite Database)]",
+    "snippet": "Megnix AI is an open-source Windows desktop client built with Rust and Tauri v2 to run local Large Language Models (via "
+  },
+  {
+    "title": "1. Privacy by Default",
+    "category": "Documentation",
+    "url": "/docs/?page=getting-started#1-privacy-by-default",
+    "content": "All conversation histories, configurations, document indexes, and screen analysis data are stored in a local, secure SQLite database. Unlike traditional cloud-based AI systems, your prompt requests never transit through Megnix servers.",
+    "snippet": "All conversation histories, configurations, document indexes, and screen analysis data are stored in a local, secure SQL"
+  },
+  {
+    "title": "2. Desktop Workspace Integrations",
+    "category": "Documentation",
+    "url": "/docs/?page=getting-started#2-desktop-workspace-integrations",
+    "content": "Megnix is more than a simple chat bubble. It includes built-in renderers and tools that let you construct complex diagrams, charts, and mathematical equations side-by-side with your chat. Canvas Workspaces: Connect concepts visually using floating visual nodes. Monaco Code Editor: Run, write, and verify code inside an integrated developer workspace. Charts & Mermaid: View visual graph nodes and data plots generated dynamically. Local TTS / Speech: Synthesize high-fidelity voice readouts without third-party network delays.",
+    "snippet": "Megnix is more than a simple chat bubble. It includes built-in renderers and tools that let you construct complex diagra"
+  },
+  {
+    "title": "Workspace Setup Overview",
+    "category": "Documentation",
+    "url": "/docs/?page=getting-started#workspace-setup-overview",
+    "content": "To get Megnix AI running, you will follow three simple steps: Build or Install: Build from source via npm run dev / npm run build:x64 (Windows 10/11). Configure Models: Start Ollama locally or add API keys in Settings (stored in OS Credential Manager). Optional Self-Hosted Licensing: Deploy assistent-main/license-server if distributing licensed builds. Refer to the Installation Guide to begin compiling your local environment.",
+    "snippet": "To get Megnix AI running, you will follow three simple steps: Build or Install: Build from source via npm run dev / npm "
+  },
+  {
+    "title": "Installation Guide",
+    "category": "Documentation",
+    "url": "/docs/?page=installation",
+    "content": "This guide walks you through downloading, installing, and validating Megnix AI on your desktop system.",
+    "snippet": "This guide walks you through downloading, installing, and validating Megnix AI on your desktop system."
+  },
+  {
+    "title": "System Requirements",
+    "category": "Documentation",
+    "url": "/docs/?page=installation#system-requirements",
+    "content": "Before downloading, ensure your system meets the specifications to allocate and run local Large Language Models (LLMs): Specification Minimum Requirement Recommended Specification Operating System Windows 10/11 (64-bit, or 32-bit in CPU fallback mode, Build 19041+) Windows 11 (64-bit) Processor Intel Core i5 / AMD Ryzen 5 Intel Core i7 / AMD Ryzen 7 RAM 8 GB System Memory 16 GB or 32 GB Dual-Channel GPU Integrated Intel/AMD (DirectX 12) Dedicated NVIDIA RTX / AMD Radeon (Ollama GPU offload) Storage 2 GB free SSD space 15 GB+ free NVMe SSD (for model files)",
+    "snippet": "Before downloading, ensure your system meets the specifications to allocate and run local Large Language Models (LLMs): "
+  },
+  {
+    "title": "1. Build or Download the Installer",
+    "category": "Documentation",
+    "url": "/docs/?page=installation#1-build-or-download-the-installer",
+    "content": "Build from source in assistent-main/megnix_ai with Rust, Node.js, and Microsoft Edge WebView2 installed: npm install npm run build:x64 Tauri outputs Windows installers (.exe NSIS and .msi) under src-tauri/target/x86_64-pc-windows-msvc/release/bundle/.",
+    "snippet": "Build from source in assistent-main/megnix_ai with Rust, Node.js, and Microsoft Edge WebView2 installed: npm install npm"
+  },
+  {
+    "title": "2. Launch the Installation Loop",
+    "category": "Documentation",
+    "url": "/docs/?page=installation#2-launch-the-installation-loop",
+    "content": "Locate the downloaded installer file (e.g. MegnixAI-Setup-x64.exe or MegnixAI-Setup-x86.exe) and double-click it to run. If prompted by Windows User Account Control (UAC), click Yes to allow the installer to place core binaries on your drive. Follow the onscreen wizard prompts: Accept the End User License Agreement (EULA). Choose the installation path (default: C:\\Users\\<username>\\AppData\\Local\\Programs\\MegnixAI). Click Install. Once completed, check the box to launch Megnix AI and click Finish.",
+    "snippet": "Locate the downloaded installer file (e.g. MegnixAI-Setup-x64.exe or MegnixAI-Setup-x86.exe) and double-click it to run."
+  },
+  {
+    "title": "3. Verify System Path Execution",
+    "category": "Documentation",
+    "url": "/docs/?page=installation#3-verify-system-path-execution",
+    "content": "During installation, Megnix will automatically set up its environment folders: Local Application Data: Config structures are written to %LOCALAPPDATA%\\com.megnix.ai. Local SQLite Database: The core workspace database megnix.db is initialized under your local app data directory. Tauri Webview: The frontend webview is powered by Microsoft Edge WebView2. If WebView2 is missing, the installer will fetch and set it up automatically. For optional self-hosted licensing setup, see the Licensing Architecture Guide.",
+    "snippet": "During installation, Megnix will automatically set up its environment folders: Local Application Data: Config structures"
+  },
+  {
+    "title": "Optional Licensing & Self-Hosted Server",
+    "category": "Documentation",
+    "url": "/docs/?page=license",
+    "content": "Megnix AI&#39;s open-source desktop core runs completely free on the local tier with no license key required. For developers and teams who want ready-made licensing infrastructure, the repository also includes a full Cloudflare Workers + D1 + Ed25519 licensing server under assistent-main/license-server.",
+    "snippet": "Megnix AI&#39;s open-source desktop core runs completely free on the local tier with no license key required. For develo"
+  },
+  {
+    "title": "How the Licensing Architecture Works",
+    "category": "Documentation",
+    "url": "/docs/?page=license#how-the-licensing-architecture-works",
+    "content": "Ed25519 Signed Tokens: The Cloudflare Worker signs LicensePayload JSON payloads using an Ed25519 private key (PRIVATE_KEY secret). The Rust client verifies signatures offline via ed25519-dalek. Hardware Footprint Binding: On Windows, the desktop client derives a SHA-256 fingerprint from Registry machine GUID, CPU info, and baseboard metadata without transmitting raw serials. Admin Deck & Trust Scoring: Supports issuing keys, soft bans, hard bans, quarantine banners, device transfers, and D1 audit logs.",
+    "snippet": "Ed25519 Signed Tokens: The Cloudflare Worker signs LicensePayload JSON payloads using an Ed25519 private key (PRIVATE_KE"
+  },
+  {
+    "title": "Self-Hosting Quick Start",
+    "category": "Documentation",
+    "url": "/docs/?page=license#self-hosting-quick-start",
+    "content": "Navigate to assistent-main/license-server and run npm install. Generate a custom Ed25519 keypair:npm run keygen Set PRIVATE_KEY and ADMIN_SECRET via .dev.vars (local) or wrangler secret put (production), and configure MEGNIX_LICENSE_API_URL + MEGNIX_LICENSE_PUBLIC_KEY in the desktop app environment. Issue a test key from the admin dashboard and enter it under Settings &rarr; License & Pro Upgrade.",
+    "snippet": "Navigate to assistent-main/license-server and run npm install. Generate a custom Ed25519 keypair:npm run keygen Set PRIV"
+  },
+  {
+    "title": "1. &quot;Invalid License Key&quot;",
+    "category": "Documentation",
+    "url": "/docs/?page=license#1-quot-invalid-license-key-quot-",
+    "content": "Verify the key exists in your Cloudflare D1 licenses table and its status is active.",
+    "snippet": "Verify the key exists in your Cloudflare D1 licenses table and its status is active."
+  },
+  {
+    "title": "2. &quot;Device Binding Limit Exceeded&quot;",
+    "category": "Documentation",
+    "url": "/docs/?page=license#2-quot-device-binding-limit-exceeded-quot-",
+    "content": "Use the device transfer/reset controls in your self-hosted license-server admin dashboard to release the old hardware fingerprint.",
+    "snippet": "Use the device transfer/reset controls in your self-hosted license-server admin dashboard to release the old hardware fi"
+  },
+  {
+    "title": "3. &quot;Quarantine State&quot;",
+    "category": "Documentation",
+    "url": "/docs/?page=license#3-quot-quarantine-state-quot-",
+    "content": "Occurs when the configured license server flags a device or verification fails after repeated retries. Check your Worker logs and D1 devices table.",
+    "snippet": "Occurs when the configured license server flags a device or verification fails after repeated retries. Check your Worker"
+  },
+  {
+    "title": "Model Management",
+    "category": "Documentation",
+    "url": "/docs/?page=models",
+    "content": "Megnix AI supports running local models on your CPU/GPU or routing prompts through cloud models. This guide outlines local model compatibility and how to choose the right weights for your system specs.",
+    "snippet": "Megnix AI supports running local models on your CPU/GPU or routing prompts through cloud models. This guide outlines loc"
+  },
+  {
+    "title": "Compatible Local Models",
+    "category": "Documentation",
+    "url": "/docs/?page=models#compatible-local-models",
+    "content": "Through the local server bindings, Megnix is compatible with standard GGUF weights, including: Llama 3 (Meta): Highly recommended for general coding, chat, and reasoning. Phi 3 (Microsoft): Lightweight (3.8B parameters) and highly optimized for standard systems with limited VRAM. Mistral / Mixtral (Mistral AI): Strong performance for analytical prompts and writing. Qwen 2 (Alibaba): Strong multilingual code execution and instruction compliance. Gemma 2 (Google): Excellent reasoning and instructional accuracy in both 2B and 9B sizes.",
+    "snippet": "Through the local server bindings, Megnix is compatible with standard GGUF weights, including: Llama 3 (Meta): Highly re"
+  },
+  {
+    "title": "Memory & Model Sizes",
+    "category": "Documentation",
+    "url": "/docs/?page=models#memory-model-sizes",
+    "content": "Choosing the right parameter count prevents system memory paging and ensures fast tokens-per-second outputs. Refer to the table below: Model Parameter Size Required System RAM / VRAM Ideal Hardware Profile Small (1B to 3.8B) 4 GB to 6 GB Laptops with integrated graphics, Standard Windows 10/11 office PCs Medium (7B to 9B) 8 GB to 12 GB Systems with dedicated NVIDIA/AMD GPUs (6GB+ VRAM) Large (14B to 27B) 16 GB to 24 GB+ High-performance developer systems with RTX 4070+ / dual-channel configurations For a tailored estimate of what your machine can support, try the Hardware Requirement Calculator on the Download Page.",
+    "snippet": "Choosing the right parameter count prevents system memory paging and ensures fast tokens-per-second outputs. Refer to th"
+  },
+  {
+    "title": "Importing Custom Models via Ollama",
+    "category": "Documentation",
+    "url": "/docs/?page=models#importing-custom-models-via-ollama",
+    "content": "To download a new model to run locally in Megnix AI: Open your terminal or command prompt. Run the run command for your model of choice:ollama run llama3:8b Wait for the download and initial model load to complete. Restart Megnix AI (or refresh the Model Selector in the top bar). The model is now loaded and available in the list.",
+    "snippet": "To download a new model to run locally in Megnix AI: Open your terminal or command prompt. Run the run command for your "
+  },
+  {
+    "title": "Troubleshooting Guide",
+    "category": "Documentation",
+    "url": "/docs/?page=troubleshooting",
+    "content": "This guide lists common technical issues with Megnix AI and provides steps to resolve them.",
+    "snippet": "This guide lists common technical issues with Megnix AI and provides steps to resolve them."
+  },
+  {
+    "title": "Symptom: &quot;Failed to connect to local model server&quot; or Model dropdown is empty",
+    "category": "Documentation",
+    "url": "/docs/?page=troubleshooting#symptom-quot-failed-to-connect-to-local-model-server-quot-or-model-dropdown-is-empty",
+    "content": "Cause: Ollama is either not running, or is blocked by local firewall configurations. Solution: Open your terminal and check if the Ollama service is active by running:curl http://localhost:11434 You should receive Ollama is running in return. If it is not running, launch the Ollama application. Ensure that your Settings URL in Megnix AI matches the port configuration (default: http://localhost:11434). If Ollama runs on a remote server in your local network, ensure that the server has OLLAMA_HOST=0.0.0.0 environment variable enabled and that port 11434 is open.",
+    "snippet": "Cause: Ollama is either not running, or is blocked by local firewall configurations. Solution: Open your terminal and ch"
+  },
+  {
+    "title": "Symptom: Local inference runs slowly on CPU or reports out-of-memory errors",
+    "category": "Documentation",
+    "url": "/docs/?page=troubleshooting#symptom-local-inference-runs-slowly-on-cpu-or-reports-out-of-memory-errors",
+    "content": "Cause: Outdated GPU drivers or selected model exceeds available VRAM. Solution: Update your graphics drivers (NVIDIA GeForce / AMD Adrenalin) and verify Ollama detects your GPU. Try a smaller quantized model (e.g., 3B–7B parameters) if your GPU has 4–8 GB VRAM.",
+    "snippet": "Cause: Outdated GPU drivers or selected model exceeds available VRAM. Solution: Update your graphics drivers (NVIDIA GeF"
+  },
+  {
+    "title": "Symptom: &quot;SQLite file locked&quot; or application settings fail to save",
+    "category": "Documentation",
+    "url": "/docs/?page=troubleshooting#symptom-quot-sqlite-file-locked-quot-or-application-settings-fail-to-save",
+    "content": "Cause: Multiple instances of Megnix AI are running simultaneously, or Windows permissions are locking the .db file. Solution: Open Windows Task Manager (Ctrl + Shift + Esc) and close stray megnix_ai.exe processes. Verify your Windows user has write access to %LOCALAPPDATA%\\com.megnix.ai.",
+    "snippet": "Cause: Multiple instances of Megnix AI are running simultaneously, or Windows permissions are locking the .db file. Solu"
+  },
+  {
+    "title": "Symptom: Activation fails when using a self-hosted license server",
+    "category": "Documentation",
+    "url": "/docs/?page=troubleshooting#symptom-activation-fails-when-using-a-self-hosted-license-server",
+    "content": "Cause: MEGNIX_LICENSE_API_URL is unreachable or MEGNIX_LICENSE_PUBLIC_KEY does not match the server&#39;s PRIVATE_KEY. Solution: Ensure license-server is running (default local dev URL: http://127.0.0.1:8787). Confirm MEGNIX_LICENSE_PUBLIC_KEY matches GET /admin/public-key on your Worker.",
+    "snippet": "Cause: MEGNIX_LICENSE_API_URL is unreachable or MEGNIX_LICENSE_PUBLIC_KEY does not match the server&#39;s PRIVATE_KEY. S"
+  },
+  {
+    "title": "AI Usage Policy & Content Disclaimer",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=ai-usage",
+    "content": "This AI Usage Policy & Content Disclaimer (&quot;Policy&quot;) outlines the terms, warnings, and limitations governing your interaction with Artificial Intelligence (AI) models through Megnix AI (&quot;Application&quot;). By using the Application&#39;s AI features, you acknowledge and accept these terms.",
+    "snippet": "This AI Usage Policy & Content Disclaimer (&quot;Policy&quot;) outlines the terms, warnings, and limitations governing y"
+  },
+  {
+    "title": "1. How Megnix Works",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=ai-usage#1-how-megnix-works",
+    "content": "Megnix AI is a desktop application that enables users to interact with locally hosted AI models or compatible third-party AI providers. Megnix does not operate or host third-party AI models on its own servers and does not process user prompts through Megnix infrastructure. Local Models: When you use compatible locally hosted AI models (such as those running via Ollama), prompts, responses, and all model execution remain entirely on your device. No data is transmitted to Megnix or any third party during local model usage. Third-Party Providers: If you choose to use compatible third-party AI providers, your requests are sent directly from your device to those providers. Megnix does not intercept, store, route, or process these communications through its own servers.",
+    "snippet": "Megnix AI is a desktop application that enables users to interact with locally hosted AI models or compatible third-part"
+  },
+  {
+    "title": "2. AI Accuracy & Information Disclaimer",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=ai-usage#2-ai-accuracy-information-disclaimer",
+    "content": "The Application interfaces with locally run or remote third-party Large Language Models (LLMs) to generate conversational text, code, translations, and suggestions. You acknowledge and agree that: AI May Make Mistakes: Large Language Models generate text based on statistical probabilities and pattern recognition. They do not possess consciousness, human reasoning, or absolute knowledge. The output may be factually incorrect, incomplete, biased, or outdated. Verification Required: You are solely responsible for verifying the accuracy, truthfulness, and safety of any AI-generated outputs before relying on them or implementing them in your work. No Professional Advice: AI outputs do not constitute professional advice of any form (including but not limited to medical, legal, financial, or engineering advice). [!WARNING]Warning on High-Risk DecisionsMegnix AI and the connected AI models must never be relied upon as the sole basis or authority for high-risk decisions. This includes decisions or actions in the following fields: Medical & Health: Self-diagnosis, prescription recommendations, or treatment choices. Legal: Legal document interpretation, contract drafting without review, or judicial advice. Financial: Investments, trades, stock purchases, or wealth management advice. Safety-Critical & Emergency: Emergency situations, life-safety operations, or disaster response. Engineering: Structural design, critical machinery specifications, or safety coding.",
+    "snippet": "The Application interfaces with locally run or remote third-party Large Language Models (LLMs) to generate conversationa"
+  },
+  {
+    "title": "3. Third-Party LLM Disclaimer",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=ai-usage#3-third-party-llm-disclaimer",
+    "content": "When you configure the Application to use compatible third-party AI providers, you acknowledge that: Megnix does not control, operate, or host the underlying AI models provided by those third parties. Any issues, downtime, biases, content moderation policies, or service availability of those providers are the sole responsibility of their respective operators. Your interaction with third-party AI providers is subject to their respective terms of service and privacy policies. We advise you to review their legal terms before use. Megnix disclaims any liability for outcomes resulting from the use of third-party AI services.",
+    "snippet": "When you configure the Application to use compatible third-party AI providers, you acknowledge that: Megnix does not con"
+  },
+  {
+    "title": "4. User Responsibility",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=ai-usage#4-user-responsibility",
+    "content": "You remain solely responsible for all decisions, actions, and consequences arising from your use of AI-generated content. This includes, without limitation: Verifying the accuracy and suitability of AI outputs before relying on them. Ensuring that any content you generate, store, or share using the Application complies with applicable laws and regulations. Any costs, charges, or fees incurred through your use of third-party AI providers. Any legal, professional, or personal consequences resulting from actions taken based on AI-generated content.",
+    "snippet": "You remain solely responsible for all decisions, actions, and consequences arising from your use of AI-generated content"
+  },
+  {
+    "title": "5. Prohibited Content",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=ai-usage#5-prohibited-content",
+    "content": "In accordance with applicable Indian laws and regulations, you agree not to use the Application to prompt, generate, store, or transmit content that: Threatens the unity, integrity, defense, security, or sovereignty of India, friendly relations with foreign states, or public order. Causes incitement to the commission of any cognizable offense or prevents investigation of any offense. Is defamatory, obscene, pornographic, pedophilic, invasive of another&#39;s privacy, insulting or harassing on the basis of gender, libelous, racially or ethnically objectionable, or promotes money laundering or gambling. Deceives or misleads the addressee about the origin of the message, or knowingly and intentionally communicates any misinformation or patently false information (including deepfakes or impersonation). Infringes any patent, trademark, copyright, or other proprietary rights.",
+    "snippet": "In accordance with applicable Indian laws and regulations, you agree not to use the Application to prompt, generate, sto"
+  },
+  {
+    "title": "6. Limitation of Liability",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=ai-usage#6-limitation-of-liability",
+    "content": "Megnix is not liable for any damages, errors, legal actions, or losses resulting from your use of AI outputs generated via this Application. The user assumes all risk and responsibility for the utilization of AI-generated content. For complete limitation of liability terms, please refer to the End User License Agreement.",
+    "snippet": "Megnix is not liable for any damages, errors, legal actions, or losses resulting from your use of AI outputs generated v"
+  },
+  {
+    "title": "7. Relationship to Other Documents",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=ai-usage#7-relationship-to-other-documents",
+    "content": "This Policy is part of the Megnix AI legal document suite and should be read in conjunction with: End User License Agreement & Terms of Service Privacy Policy In the event of any conflict between this Policy and the End User License Agreement, the End User License Agreement shall prevail.",
+    "snippet": "This Policy is part of the Megnix AI legal document suite and should be read in conjunction with: End User License Agree"
+  },
+  {
+    "title": "8. Modification of This Policy",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=ai-usage#8-modification-of-this-policy",
+    "content": "Megnix may update this Policy from time to time to reflect changes in the Application, applicable laws, or AI usage practices. When material changes are made, we will update the &quot;Last Updated&quot; date at the top of this document and notify you through an in-app notification or through our Legal Changelog. Your continued use of the Application&#39;s AI features after such modifications constitutes your acceptance of the revised policy.",
+    "snippet": "Megnix may update this Policy from time to time to reflect changes in the Application, applicable laws, or AI usage prac"
+  },
+  {
+    "title": "Open Source Notices",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=opensource",
+    "content": "Megnix AI is built with the support of many open-source software libraries, crates, and components. We are grateful to the open-source community for making their work available. Below are the attributions, copyrights, and license notices required for the distribution of these components.",
+    "snippet": "Megnix AI is built with the support of many open-source software libraries, crates, and components. We are grateful to t"
+  },
+  {
+    "title": "1. General Compilation",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=opensource#1-general-compilation",
+    "content": "The Application contains dependencies compiled from the Rust ecosystem, the SQLite library, llama.cpp, and other external frameworks. These dependencies are licensed under their respective copyright holders under terms such as the MIT License, the Apache License 2.0, the BSD Licenses, and public domain releases.",
+    "snippet": "The Application contains dependencies compiled from the Rust ecosystem, the SQLite library, llama.cpp, and other externa"
+  },
+  {
+    "title": "MIT License",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=opensource#mit-license",
+    "content": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+    "snippet": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentati"
+  },
+  {
+    "title": "Apache License 2.0",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=opensource#apache-license-2-0",
+    "content": "Licensed under the Apache License, Version 2.0 (the &quot;License&quot;); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+    "snippet": "Licensed under the Apache License, Version 2.0 (the &quot;License&quot;); you may not use this file except in compliance"
+  },
+  {
+    "title": "SQLite Library Notice",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=opensource#sqlite-library-notice",
+    "content": "All of the code and documentation in SQLite has been dedicated to the public domain by the authors. All code authoring has been contributed by employees of Hwaci, who signed affidavits dedicating their contributions to the public domain.",
+    "snippet": "All of the code and documentation in SQLite has been dedicated to the public domain by the authors. All code authoring h"
+  },
+  {
+    "title": "3. Automated Notices",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=opensource#3-automated-notices",
+    "content": "Detailed license matrices, package hashes, and SPDX software bills of material (SBOM) are generated programmatically during release builds and packaged with the application binary logs for full compliance verification.",
+    "snippet": "Detailed license matrices, package hashes, and SPDX software bills of material (SBOM) are generated programmatically dur"
+  },
+  {
+    "title": "4. Relationship to Other Documents",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=opensource#4-relationship-to-other-documents",
+    "content": "This Open Source Notices document is part of the Megnix AI legal document suite and should be read in conjunction with: End User License Agreement & Terms of Service Privacy Policy AI Usage Policy & Content Disclaimer Refund & Cancellation Policy Security Policy In the event of any conflict between this Notice and the End User License Agreement, the End User License Agreement shall prevail.",
+    "snippet": "This Open Source Notices document is part of the Megnix AI legal document suite and should be read in conjunction with: "
+  },
+  {
+    "title": "5. Modification of This Notice",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=opensource#5-modification-of-this-notice",
+    "content": "Megnix AI may update this Open Source Notices document from time to time to reflect changes in bundled third-party software, license requirements, or applicable legal obligations. When material changes are made, we will update the &quot;Last Updated&quot; date at the top of this document and notify users through the Legal Changelog or, where appropriate, through the Application.",
+    "snippet": "Megnix AI may update this Open Source Notices document from time to time to reflect changes in bundled third-party softw"
+  },
+  {
+    "title": "Privacy Policy",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy",
+    "content": "This Privacy Policy describes how Megnix AI (&quot;Application&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;Megnix&quot;) handles data. The Application is a desktop client software that runs locally on your computer. This document is prepared in accordance with the Digital Personal Data Protection Act, 2023 (DPDP Act) of the Republic of India and applicable data protection laws.",
+    "snippet": "This Privacy Policy describes how Megnix AI (&quot;Application&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;Megnix&qu"
+  },
+  {
+    "title": "1. Local-First Architecture",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#1-local-first-architecture",
+    "content": "We believe in absolute data ownership. The Application is engineered with a strict local-first architecture: Local Database: Your chat histories, prompt data, settings, and memory files are stored completely on your local device in an SQLite database. This data never leaves your computer and is never sent to our servers. No OCR Collection: Any screen analysis or optical character recognition (OCR) performed by the Application runs entirely on your local CPU/GPU. No images or extracted text from OCR are transmitted or stored remotely. No Analytics or Telemetry: We do not deploy any user behavior tracking, usage analytics, or telemetry inside the Application. Your day-to-day use of the assistant is completely private.",
+    "snippet": "We believe in absolute data ownership. The Application is engineered with a strict local-first architecture: Local Datab"
+  },
+  {
+    "title": "2. Data We Collect",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#2-data-we-collect",
+    "content": "Megnix collects the absolute minimum data necessary for license management. The following is a complete list of data transmitted to Megnix servers: Data Purpose Stored on Server License Key License activation and validation Yes Cryptographic Device Identifier Device-bound license validation Yes Device Name Device binding and license management Yes That is the complete list. We do not collect your name, email address, conversation history, OCR results, generated content, usage patterns, or any other personal information through the Application or its licensing infrastructure.",
+    "snippet": "Megnix collects the absolute minimum data necessary for license management. The following is a complete list of data tra"
+  },
+  {
+    "title": "3. Purpose of Processing",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#3-purpose-of-processing",
+    "content": "The data listed in Section 2 is processed solely for the following purposes: License activation and validation Device-bound license binding Fraud prevention and license abuse detection License management and administration This data is not used for advertising, profiling, analytics, or any purpose other than license management.",
+    "snippet": "The data listed in Section 2 is processed solely for the following purposes: License activation and validation Device-bo"
+  },
+  {
+    "title": "4. License Authentication & Validation",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#4-license-authentication-validation",
+    "content": "The Application derives a cryptographic device identifier from hardware components and the device name. This identifier is a cryptographic representation of the device configuration and is used solely for license validation. The device name is stored on Megnix licensing servers alongside the License Key exclusively for device-bound validation. This information is not intended to directly identify you as an individual and is not used for any purpose other than license management. The Application contacts Megnix licensing servers at regular intervals to verify your activation status. This process exists solely to validate your License and is not used to collect, harvest, or transmit any usage data, conversation history, or personal information. All communications between the Application and Megnix servers are encrypted in transit using HTTPS/TLS.",
+    "snippet": "The Application derives a cryptographic device identifier from hardware components and the device name. This identifier "
+  },
+  {
+    "title": "5. Third-Party LLM Service Providers",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#5-third-party-llm-service-providers",
+    "content": "The Application allows you to connect to local language models (using Ollama, which processes all data offline on your hardware) or compatible third-party AI providers using API keys you configure: When using third-party APIs, your prompts are sent directly to those third-party providers. We have no access to, and do not store or process, those API requests. Your API keys are stored locally on your device and are never transmitted to Megnix servers. Your interaction with third-party LLMs is subject to the privacy policies and terms of service of those respective providers. We advise you to read their legal terms before linking your API keys.",
+    "snippet": "The Application allows you to connect to local language models (using Ollama, which processes all data offline on your h"
+  },
+  {
+    "title": "6. Your Rights",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#6-your-rights",
+    "content": "As a user of the Application, you have the following rights regarding any personal data processed by Megnix: Right to Access: You may request a summary of the personal data we hold about you. Right to Correction: You may request the correction of any inaccurate data associated with your License. Right to Erasure: You may request the deletion of your licensing data from our servers, subject to any legal retention obligations. Note that erasure of licensing data will result in deactivation of your License. Right to Withdraw Consent: You may withdraw your consent for data processing at any time by discontinuing use of the Application and contacting us to request deletion of your licensing records. Right to Grievance Redressal: You may file a complaint regarding the handling of your data as described in Section 12 of this Policy. To exercise any of these rights, please contact our Grievance Officer using the details provided in Section 12.",
+    "snippet": "As a user of the Application, you have the following rights regarding any personal data processed by Megnix: Right to Ac"
+  },
+  {
+    "title": "7.1 Local Data",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#7-1-local-data",
+    "content": "Your chat logs, settings, memories, and all user-generated content are stored locally on your device in an SQLite database. The safety of this data depends on your local system security. We recommend keeping your operating system updated, securing your user profile with a strong password, and using disk encryption (e.g., BitLocker on Windows) to prevent unauthorized local file access.",
+    "snippet": "Your chat logs, settings, memories, and all user-generated content are stored locally on your device in an SQLite databa"
+  },
+  {
+    "title": "7.2 Server-Side Data",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#7-2-server-side-data",
+    "content": "Licensing data stored on Megnix servers is protected by the following safeguards: Transport Security: All communications between the Application and Megnix licensing servers are encrypted using HTTPS/TLS. Cryptographic Identifiers: Device identifiers are derived cryptographically and do not expose raw hardware serial numbers or personally identifiable information. Secure Storage: Sensitive licensing information is protected using appropriate technical and organizational security measures. Megnix implements safeguards appropriate to the nature of the information being processed. Local Token Security: On Windows, local licensing tokens are stored using the Windows Data Protection API (DPAPI), ensuring that only your authenticated Windows user account can read them.",
+    "snippet": "Licensing data stored on Megnix servers is protected by the following safeguards: Transport Security: All communications"
+  },
+  {
+    "title": "8. Data Retention & Deletion",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#8-data-retention-deletion",
+    "content": "Licensing Data: Licensing records (License Key, device identifier, device name) are retained on Megnix servers for as long as necessary for license management and fraud prevention. When licensing data is no longer required for these purposes, it will be deleted, subject to any applicable legal retention obligations. Local Data: All locally stored data (chat histories, settings, memories, OCR results, generated content) is under your complete control. Megnix never accesses, syncs, or backs up this data. You may delete it at any time by removing the Application&#39;s data directory from your system.",
+    "snippet": "Licensing Data: Licensing records (License Key, device identifier, device name) are retained on Megnix servers for as lo"
+  },
+  {
+    "title": "9. Children&#39;s Data",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#9-children-39-s-data",
+    "content": "Megnix does not knowingly collect or process personal data from individuals under 18 years of age without parental or guardian consent. As stated in the End User License Agreement, users under 18 may use the Application only with the consent and supervision of a parent or legal guardian.",
+    "snippet": "Megnix does not knowingly collect or process personal data from individuals under 18 years of age without parental or gu"
+  },
+  {
+    "title": "10. Data Breach",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#10-data-breach",
+    "content": "In the unlikely event of a personal data breach affecting licensing data stored on Megnix servers, we will comply with all applicable notification obligations under Indian law, including notifying affected users and relevant authorities as required.",
+    "snippet": "In the unlikely event of a personal data breach affecting licensing data stored on Megnix servers, we will comply with a"
+  },
+  {
+    "title": "11. Modification of This Policy",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#11-modification-of-this-policy",
+    "content": "Megnix may update this Privacy Policy from time to time to reflect changes in the Application, applicable laws, or our data practices. When material changes are made, we will update the &quot;Last Updated&quot; date at the top of this document and notify you through an in-app notification or through our Legal Changelog. Your continued use of the Application after such modifications constitutes your acceptance of the revised policy.",
+    "snippet": "Megnix may update this Privacy Policy from time to time to reflect changes in the Application, applicable laws, or our d"
+  },
+  {
+    "title": "12. Contact & Maintainer Information",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=privacy#12-contact-maintainer-information",
+    "content": "Megnix AI is open-source software licensed under the MIT License. When self-hosting the optional licensing server, the server operator is responsible for data stored in their Cloudflare D1/KV instance. For source or privacy questions, open an issue in the project repository.",
+    "snippet": "Megnix AI is open-source software licensed under the MIT License. When self-hosting the optional licensing server, the s"
+  },
+  {
+    "title": "Refund & Cancellation Policy",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=refund",
+    "content": "This Refund & Cancellation Policy outlines the rules and terms governing the purchase of digital software licenses for Megnix AI (&quot;Application&quot;). This policy is prepared in accordance with the Consumer Protection Act, 2019 and the Consumer Protection (E-Commerce) Rules, 2020 of the Republic of India.",
+    "snippet": "This Refund & Cancellation Policy outlines the rules and terms governing the purchase of digital software licenses for M"
+  },
+  {
+    "title": "1. Nature of Digital Goods & Manual License Supply",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=refund#1-nature-of-digital-goods-manual-license-supply",
+    "content": "Megnix AI is distributed as downloadable software. Because the license key is sent immediately upon manual transaction verification and cannot be physically returned or verified as destroyed, we enforce strict guidelines for digital refunds: Manual Issuance: Currently, license key supply is operated manually. We do not use any automated verification system for instant license delivery. Every license key is issued only after manual inspection and confirmation that payment has been successfully received by Megnix AI. Activated Keys: Once a digital license key has been activated on a device, the purchase is considered consumed and is non-refundable under normal circumstances. Verification: We encourage all users to verify compatibility of their local system (such as graphics drivers and CPU configurations for running local models) prior to purchasing a premium license key.",
+    "snippet": "Megnix AI is distributed as downloadable software. Because the license key is sent immediately upon manual transaction v"
+  },
+  {
+    "title": "2. Refund Eligibility & Exceptions",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=refund#2-refund-eligibility-exceptions",
+    "content": "Refunds may be processed in the following limited situations, subject to manual audit by Megnix AI: Duplicate Purchases: If a technical error causes you to duplicate your payment for a license key, we will refund the duplicate transaction within 7 days of the purchase date after reviewing bank statements. Unactivated Keys: If you purchased a license key in error and have not activated the key on any device, you may request a refund within 7 days of the purchase date. Product Defect or Deficiency: In accordance with the Consumer Protection Act, 2019, if the Application is demonstrably defective, fails to activate due to technical errors on our side, or is deficient in service, and we are unable to resolve the issue after reasonable support and troubleshooting assistance, you will be eligible for a full refund of your purchase price. Refund eligibility under this provision applies only where the issue is attributable to Megnix AI and cannot be resolved through reasonable troubleshooting or support. [!CAUTION]Fraud Prevention & Fake Proof PolicyBecause validation and delivery are processed manually, Megnix AI audits all payment references. Megnix AI reserves the right to reject the refund request, revoke the associated License, and pursue appropriate legal remedies under applicable law where fraudulent activity is identified. [!WARNING]Third-Party AI Costs NoticeMegnix AI allows you to input external API keys to connect to compatible third-party AI providers. Any API usage charges, token costs, or bills billed directly by these third-party companies are your sole responsibility. Megnix AI cannot, and will not, refund or cover any charges made by third-party AI providers.",
+    "snippet": "Refunds may be processed in the following limited situations, subject to manual audit by Megnix AI: Duplicate Purchases:"
+  },
+  {
+    "title": "3. Refund Processing & License Revocation",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=refund#3-refund-processing-license-revocation",
+    "content": "Once a refund request is approved by Megnix AI: Processing Timeline: The refund will be initiated and credited back to your original payment method within 7 to 14 business days, subject to processing times of the involved banks and payment gateways. License Revocation: The corresponding license key will be permanently deactivated on our licensing servers. Any active installations of the Application linked to that key will no longer be able to validate the revoked License and may require activation using a valid License Key.",
+    "snippet": "Once a refund request is approved by Megnix AI: Processing Timeline: The refund will be initiated and credited back to y"
+  },
+  {
+    "title": "4. How to Initiate a Request",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=refund#4-how-to-initiate-a-request",
+    "content": "The open-source desktop core of Megnix AI is free under the MIT License. If you are using a commercial distribution powered by a self-hosted licensing server, contact the distributor who issued your key: Support Channel: Contact your distributor or open an issue on the project repository. Required Info: Provide your order details, transaction ID, license key, and the reason for your request.",
+    "snippet": "The open-source desktop core of Megnix AI is free under the MIT License. If you are using a commercial distribution powe"
+  },
+  {
+    "title": "5. Relationship to Other Documents",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=refund#5-relationship-to-other-documents",
+    "content": "This Refund & Cancellation Policy is part of the Megnix AI legal document suite and should be read in conjunction with: End User License Agreement & Terms of Service Privacy Policy AI Usage Policy & Content Disclaimer In the event of any conflict between this Policy and the End User License Agreement, the End User License Agreement shall prevail.",
+    "snippet": "This Refund & Cancellation Policy is part of the Megnix AI legal document suite and should be read in conjunction with: "
+  },
+  {
+    "title": "6. Modification of This Policy",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=refund#6-modification-of-this-policy",
+    "content": "Megnix AI may update this Refund & Cancellation Policy from time to time to reflect changes in our licensing model, payment systems, or applicable laws. When material changes are made, we will update the &quot;Last Updated&quot; date at the top of this document and notify you through an in-app notification or through our Legal Changelog. Your continued use of the Application after such modifications constitutes your acceptance of the revised policy.",
+    "snippet": "Megnix AI may update this Refund & Cancellation Policy from time to time to reflect changes in our licensing model, paym"
+  },
+  {
+    "title": "Security Policy",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=security",
+    "content": "This Security Policy explains the cryptographic, transport, and data protection architectures implemented in Megnix AI, detailing how we protect your license and local-first data.",
+    "snippet": "This Security Policy explains the cryptographic, transport, and data protection architectures implemented in Megnix AI, "
+  },
+  {
+    "title": "1. Data Storage & SQLite Architecture",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=security#1-data-storage-sqlite-architecture",
+    "content": "We respect the confidentiality of your data by keeping it local to your computer: Local Database: All user chat transcripts, settings, memories, and index tables are saved in a standard SQLite database directly on your system drive. Security Responsibility: The database files rely on your host operating system file system protections for security. We recommend securing your user profile with a strong password, and using disk encryption options (e.g. BitLocker on Windows) to prevent unauthorized local file access.",
+    "snippet": "We respect the confidentiality of your data by keeping it local to your computer: Local Database: All user chat transcri"
+  },
+  {
+    "title": "2. Cryptographic Licensing & Validation",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=security#2-cryptographic-licensing-validation",
+    "content": "Our license validation protocols safeguard the integrity of our software activations: DPAPI Encryption: Local licensing tokens are securely stored on disk using system-level cryptographic wrappers. On Windows platforms, this uses the Windows Data Protection API (DPAPI), ensuring that only your authenticated Windows user account can read the token file. Transport Security: All licensing validation, refresh requests, and communications between the Application and our server are fully encrypted in transit using secure HTTPS/TLS connections. Device Identifiers & Binding: The Application derives a cryptographic device identifier from hardware components and the device name. The device name is stored on Megnix servers alongside the License Key solely for license binding and validation. This data is not used for analytics, profiling, or telemetry.",
+    "snippet": "Our license validation protocols safeguard the integrity of our software activations: DPAPI Encryption: Local licensing "
+  },
+  {
+    "title": "3. No Continuous Monitoring",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=security#3-no-continuous-monitoring",
+    "content": "Megnix AI does not continuously monitor user activity, scan personal files, collect telemetry, or transmit user-generated content to Megnix servers as part of its security architecture. Security mechanisms are limited to license validation, application integrity, and the protection of licensing infrastructure.",
+    "snippet": "Megnix AI does not continuously monitor user activity, scan personal files, collect telemetry, or transmit user-generate"
+  },
+  {
+    "title": "4. External Connections & APIs",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=security#4-external-connections-apis",
+    "content": "When you configure the Application to communicate with external APIs (e.g., compatible third-party AI providers): Your API keys are stored locally on your device. The Application establishes direct HTTPS/TLS connections to the respective API endpoints of those providers to prevent intermediary interception.",
+    "snippet": "When you configure the Application to communicate with external APIs (e.g., compatible third-party AI providers): Your A"
+  },
+  {
+    "title": "5. Responsible Disclosure",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=security#5-responsible-disclosure",
+    "content": "We take software security seriously. If you discover a vulnerability or a security flaw in the licensing loop, SQLite bindings, or model client logic, please notify the maintainers responsibly: Please report security findings via the repository&#39;s GitHub Security Advisories or maintainer contact channels. Provide a description of the issue, reproduction steps, and affected files. Please allow reasonable time to review and address findings before public disclosure.",
+    "snippet": "We take software security seriously. If you discover a vulnerability or a security flaw in the licensing loop, SQLite bi"
+  },
+  {
+    "title": "6. Relationship to Other Documents",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=security#6-relationship-to-other-documents",
+    "content": "This Security Policy is part of the Megnix AI legal document suite and should be read in conjunction with: End User License Agreement & Terms of Service Privacy Policy AI Usage Policy & Content Disclaimer Refund & Cancellation Policy In the event of any conflict between this Policy and the End User License Agreement, the End User License Agreement shall prevail.",
+    "snippet": "This Security Policy is part of the Megnix AI legal document suite and should be read in conjunction with: End User Lice"
+  },
+  {
+    "title": "7. Modification of This Policy",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=security#7-modification-of-this-policy",
+    "content": "Megnix AI may update this Security Policy from time to time to reflect changes in our security practices, technology upgrades, or applicable regulations. When material changes are made, we will update the &quot;Last Updated&quot; date at the top of this document and notify you through an in-app notification or through our Legal Changelog. Your continued use of the Application after such modifications constitutes your acceptance of the revised policy.",
+    "snippet": "Megnix AI may update this Security Policy from time to time to reflect changes in our security practices, technology upg"
+  },
+  {
+    "title": "End User License Agreement & Terms of Service",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms",
+    "content": "Please read this End User License Agreement and Terms of Service (&quot;Agreement&quot;) carefully before installing or using Megnix AI (&quot;Application&quot;). By selecting &quot;I Accept&quot;, installing, activating, or using the Application, you acknowledge that you have read, understood, and agree to be bound by the terms of this Agreement. If you do not agree to these terms, do not install or use the Application. This Agreement is a legal contract between you (either an individual or a single entity) and Megnix AI (&quot;Megnix&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), governing your use of the Megnix AI desktop application software. This Agreement is governed by the laws of the Republic of India, including the Information Technology Act, 2000 and applicable copyright and consumer protection laws.",
+    "snippet": "Please read this End User License Agreement and Terms of Service (&quot;Agreement&quot;) carefully before installing or "
+  },
+  {
+    "title": "1. Definitions",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#1-definitions",
+    "content": "The following terms shall have the meanings assigned below throughout this Agreement: Term Definition &quot;Application&quot; The Megnix AI desktop application software, including all updates, patches, and modifications provided by Megnix. &quot;License&quot; The limited, non-exclusive, non-transferable, revocable right granted to you under this Agreement to install and use the Application. &quot;Perpetual License&quot; A License that does not expire after a fixed term, remaining valid indefinitely subject to continued compliance with this Agreement and any applicable license validation requirements. &quot;License Key&quot; A unique alphanumeric code issued by Megnix that activates and validates your License on a specific Device. &quot;Major Version&quot; A significant release of the Application that introduces substantial new functionality or architectural changes, which Megnix may designate as requiring a separate license or subscription. &quot;Device&quot; A single compatible computer or hardware system on which the Application is installed and activated. &quot;Soft Ban&quot; A temporary suspension of the License in which the Application enters a restricted state, displaying an informational banner and limiting certain operations, until the issue is resolved. &quot;Hard Ban&quot; A permanent revocation of the License Key, rendering the Application fully locked and unusable on the associated Device. &quot;Quarantine&quot; A precautionary state triggered by anomalous license activity, during which the Application may allow limited operations while displaying a status notification until the License is re-validated.",
+    "snippet": "The following terms shall have the meanings assigned below throughout this Agreement: Term Definition &quot;Application&"
+  },
+  {
+    "title": "2. User Eligibility",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#2-user-eligibility",
+    "content": "You must be at least 18 years of age or otherwise have the legal capacity to enter into this Agreement under applicable law. If you are under 18, you may use the Application only with the consent and supervision of your parent or legal guardian, who agrees to be bound by this Agreement on your behalf.",
+    "snippet": "You must be at least 18 years of age or otherwise have the legal capacity to enter into this Agreement under applicable "
+  },
+  {
+    "title": "3. Open Source License Grant (MIT)",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#3-open-source-license-grant-mit-",
+    "content": "Megnix AI source code is released under the MIT License. You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software in accordance with the repository LICENSE file.",
+    "snippet": "Megnix AI source code is released under the MIT License. You may use, copy, modify, merge, publish, distribute, sublicen"
+  },
+  {
+    "title": "4. Optional License Activation & Device Binding",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#4-optional-license-activation-device-binding",
+    "content": "The local-first core runs free without requiring an activation key. When paired with a self-hosted license-server deployment: Device Binding: License keys can optionally bind to a SHA-256 hardware fingerprint hash and device hostname. License Validation: Activated clients check in against the configured MEGNIX_LICENSE_API_URL. No chat content, prompts, or local files are transmitted. Quarantine and Lockout: In case of anomalous activity or validation failures, the Application may enter a Quarantine state, showing an informational banner while allowing limited operations, or it may lock the Application entirely until the License has been successfully revalidated. By accepting this Agreement, you consent to the Application performing license validation requests over a secure network connection as required by the current licensing policy. For full details on the data transmitted during this process, please refer to our Privacy Policy. [!WARNING]Important Notice regarding Automatic SuspensionIf Megnix licensing servers detect that a License Key is being shared, abused, or reverse-engineered, we reserve the right to temporarily suspend (Soft Ban) or permanently revoke (Hard Ban) the License. Suspensions may include a lockout timer display on your screen. Circumvention of license validation or technological protection measures is prohibited under applicable law and may result in legal action.",
+    "snippet": "The local-first core runs free without requiring an activation key. When paired with a self-hosted license-server deploy"
+  },
+  {
+    "title": "5.1 Permitted Uses",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#5-1-permitted-uses",
+    "content": "You may use the Application to interact with locally installed Large Language Models (via Ollama or similar local APIs) or compatible third-party AI providers that you configure yourself.",
+    "snippet": "You may use the Application to interact with locally installed Large Language Models (via Ollama or similar local APIs) "
+  },
+  {
+    "title": "5.2 Prohibited Uses",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#5-2-prohibited-uses",
+    "content": "You agree not to, and will not permit others to: License, sell, rent, lease, assign, distribute, host, or otherwise commercially exploit the Application. Modify, make derivative works of, disassemble, decrypt, reverse compile, or reverse engineer any part of the Application, except to the extent permitted by applicable law. Use the Application to generate, store, or transmit any content that is unlawful under the laws of India, including hate speech, defamatory content, sexually explicit materials, or content violating copyright or intellectual property rights. Circumvent or attempt to bypass the license validation system, device limits, or any technological protection measures employed by the Application. Share, publish, or redistribute your License Key to any third party.",
+    "snippet": "You agree not to, and will not permit others to: License, sell, rent, lease, assign, distribute, host, or otherwise comm"
+  },
+  {
+    "title": "6.1 Existing Features",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#6-1-existing-features",
+    "content": "Features included in the Application at the time of your license purchase remain available to you subject to continued compatibility and technical feasibility. We do not intentionally remove existing functionality from your licensed version without reasonable cause (such as security vulnerabilities, legal requirements, or deprecation of third-party dependencies).",
+    "snippet": "Features included in the Application at the time of your license purchase remain available to you subject to continued c"
+  },
+  {
+    "title": "6.2 Bug Fixes & Security Patches",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#6-2-bug-fixes-security-patches",
+    "content": "Megnix may, at its sole discretion, provide bug fixes, security patches, and minor improvements to the Application. There is no obligation to deliver any specific fix, patch, or update on any timeline. All such updates, once provided, shall become part of the Application and are subject to this Agreement.",
+    "snippet": "Megnix may, at its sole discretion, provide bug fixes, security patches, and minor improvements to the Application. Ther"
+  },
+  {
+    "title": "6.3 Future Features & Premium Services",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#6-3-future-features-premium-services",
+    "content": "Megnix reserves the right to introduce new features, modules, or premium capabilities in future versions of the Application. Access to such future features may require a separate subscription fee, a one-time payment, or a Major Version upgrade. The availability, pricing, and terms of premium features will be determined by Megnix at its sole discretion. Your purchase of a License is not contingent on the delivery of any future functionality, features, or updates, regardless of any public or private comments, roadmaps, or marketing materials. [!NOTE]Summary (Non-Binding)Your existing License unlocks the features available at the time of purchase. Bug fixes and security patches are provided as they become available. New premium features introduced in the future may require an additional subscription — this is at Megnix&#39;s discretion and will be communicated clearly when applicable. If this summary conflicts with the legal provisions of this Agreement, the legal provisions shall prevail.",
+    "snippet": "Megnix reserves the right to introduce new features, modules, or premium capabilities in future versions of the Applicat"
+  },
+  {
+    "title": "7. Third-Party Services & API Keys",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#7-third-party-services-api-keys",
+    "content": "The Application allows you to connect to third-party artificial intelligence models and APIs. You acknowledge and agree that: You are solely responsible for obtaining and maintaining your own accounts and API keys with third-party providers. You are solely responsible for any costs, charges, or fees incurred through your usage of third-party APIs. We do not control, endorse, or assume any liability for the availability, accuracy, or content of third-party AI services.",
+    "snippet": "The Application allows you to connect to third-party artificial intelligence models and APIs. You acknowledge and agree "
+  },
+  {
+    "title": "8. AI-Generated Content",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#8-ai-generated-content",
+    "content": "The Application interfaces with locally run or remote third-party Large Language Models to generate text, code, translations, and suggestions. AI outputs may contain inaccuracies, errors, biases, or outdated information. You are solely responsible for verifying the accuracy and suitability of any AI-generated content before relying on it. AI outputs do not constitute professional advice of any kind, including but not limited to medical, legal, financial, or engineering advice. You remain solely responsible for all decisions, actions, and consequences arising from your use of AI-generated content. For a detailed description of usage guidelines and prohibited content generation, please refer to our AI Usage Policy & Content Disclaimer.",
+    "snippet": "The Application interfaces with locally run or remote third-party Large Language Models to generate text, code, translat"
+  },
+  {
+    "title": "9. Intellectual Property Rights",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#9-intellectual-property-rights",
+    "content": "The Application, including all copyrights, patents, trademarks, trade secrets, and other intellectual property rights, is and remains the sole and exclusive property of Megnix AI. This Agreement does not transfer any ownership rights to you. All rights not expressly granted in this Agreement are reserved by Megnix.",
+    "snippet": "The Application, including all copyrights, patents, trademarks, trade secrets, and other intellectual property rights, i"
+  },
+  {
+    "title": "10. No Telemetry",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#10-no-telemetry",
+    "content": "Megnix AI is built with a local-first architecture. The Application does not intentionally collect analytics, usage telemetry, conversation history, OCR results, or generated content through its licensing infrastructure. The only data transmitted to Megnix servers is the License Key, a cryptographic device identifier, and the device name — solely for the purpose of device-bound license validation as described in Section 4 of this Agreement. No additional personal data is collected, stored, or processed by the licensing system.",
+    "snippet": "Megnix AI is built with a local-first architecture. The Application does not intentionally collect analytics, usage tele"
+  },
+  {
+    "title": "11. Privacy & Data Processing",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#11-privacy-data-processing",
+    "content": "Your use of the Application is also governed by our Privacy Policy, which describes how the Application handles data, including the minimal information processed during license validation. By accepting this Agreement, you also acknowledge and consent to the data practices described in the Privacy Policy, in compliance with the Digital Personal Data Protection Act, 2023.",
+    "snippet": "Your use of the Application is also governed by our Privacy Policy, which describes how the Application handles data, in"
+  },
+  {
+    "title": "12. Modification of Terms",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#12-modification-of-terms",
+    "content": "Megnix may update or modify this Agreement from time to time to reflect changes in the Application, applicable laws, or business practices. When material changes are made, we will update the &quot;Last Updated&quot; date at the top of this document and notify you through an in-app notification or through our Legal Changelog. Your continued use of the Application after such modifications constitutes your acceptance of the revised terms. If you do not agree to the updated terms, you may discontinue use of the Application.",
+    "snippet": "Megnix may update or modify this Agreement from time to time to reflect changes in the Application, applicable laws, or "
+  },
+  {
+    "title": "13. Termination",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#13-termination",
+    "content": "This Agreement is effective from the date you first use the Application and remains in effect until terminated. Your rights under this Agreement will terminate automatically without notice if you fail to comply with any of its terms. Upon termination, you must cease using the Application and, where applicable, uninstall or otherwise discontinue use of all installed copies. Sections of this Agreement that by their nature should survive termination (including, without limitation, intellectual property, warranty disclaimers, limitation of liability, and indemnification) shall survive.",
+    "snippet": "This Agreement is effective from the date you first use the Application and remains in effect until terminated. Your rig"
+  },
+  {
+    "title": "14. Indemnification",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#14-indemnification",
+    "content": "You agree to indemnify and hold harmless Megnix AI, its affiliates, employees, contractors, and representatives from any claims, damages, losses, or expenses (including reasonable legal fees) arising from your misuse of the Application or violation of this Agreement.",
+    "snippet": "You agree to indemnify and hold harmless Megnix AI, its affiliates, employees, contractors, and representatives from any"
+  },
+  {
+    "title": "15. Warranty Disclaimer",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#15-warranty-disclaimer",
+    "content": "THE APPLICATION IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE,&quot; WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE APPLICATION WILL MEET YOUR REQUIREMENTS OR OPERATE ERROR-FREE.",
+    "snippet": "THE APPLICATION IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE,&quot; WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY "
+  },
+  {
+    "title": "16. Limitation of Liability",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#16-limitation-of-liability",
+    "content": "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL WE BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS, REVENUE, DATA, OR USE, INCURRED BY YOU OR ANY THIRD PARTY, WHETHER IN AN ACTION IN CONTRACT OR TORT, ARISING FROM YOUR ACCESS TO, OR USE OF, THE APPLICATION, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. OUR TOTAL LIABILITY FOR ANY CLAIMS SHALL NOT EXCEED THE AMOUNT PAID BY YOU FOR THE LICENSE.",
+    "snippet": "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL WE BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,"
+  },
+  {
+    "title": "17. Force Majeure",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#17-force-majeure",
+    "content": "Megnix shall not be liable for any failure or delay in performing its obligations under this Agreement if such failure or delay results from circumstances beyond its reasonable control, including but not limited to acts of God, natural disasters, war, terrorism, pandemics, government actions, power failures, internet or telecommunications failures, or cyberattacks. During such events, Megnix&#39;s obligations shall be suspended for the duration of the force majeure event.",
+    "snippet": "Megnix shall not be liable for any failure or delay in performing its obligations under this Agreement if such failure o"
+  },
+  {
+    "title": "18. Governing Law & Dispute Resolution",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#18-governing-law-dispute-resolution",
+    "content": "This Agreement and any dispute arising out of or in connection with it shall be governed by and construed in accordance with the laws of the Republic of India. The parties shall first make reasonable efforts to resolve any dispute through good-faith negotiations before commencing arbitration. If unsuccessful, any dispute, controversy, or claim arising out of or relating to this Agreement, including its formation or breach, shall be settled by binding arbitration in accordance with the Indian Arbitration and Conciliation Act, 1996. The seat and venue of arbitration shall be Bengaluru, India. Any legal action or proceeding arising under this Agreement shall be brought exclusively in the courts of Bengaluru, Karnataka, India, and the parties hereby consent to personal jurisdiction and venue therein.",
+    "snippet": "This Agreement and any dispute arising out of or in connection with it shall be governed by and construed in accordance "
+  },
+  {
+    "title": "19. Grievance Redressal",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#19-grievance-redressal",
+    "content": "If you have any questions, concerns, or grievances regarding the Application or this Agreement, please refer to our Privacy Policy for Grievance Officer contact information and the procedure for filing a complaint.",
+    "snippet": "If you have any questions, concerns, or grievances regarding the Application or this Agreement, please refer to our Priv"
+  },
+  {
+    "title": "20. Open Source Components",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#20-open-source-components",
+    "content": "The Application incorporates third-party open source software components. The licenses, attributions, and copyright notices for these components are documented in the Open Source Notices. Nothing in this Agreement limits your rights under, or grants you rights that supersede, the terms of any applicable open source license.",
+    "snippet": "The Application incorporates third-party open source software components. The licenses, attributions, and copyright noti"
+  },
+  {
+    "title": "21. Severability & Entire Agreement",
+    "category": "Legal Policy",
+    "url": "/legal/?doc=terms#21-severability-entire-agreement",
+    "content": "If any provision of this Agreement is held to be unenforceable or invalid, such provision will be changed and interpreted to accomplish the objectives of such provision to the greatest extent possible under applicable law, and the remaining provisions will continue in full force and effect. This Agreement, together with the Privacy Policy, Refund & Cancellation Policy, AI Usage Policy & Content Disclaimer, and Open Source Notices, constitutes the entire agreement between you and Megnix with respect to the Application and supersedes all prior or contemporaneous oral or written communications, proposals, and representations with respect to its subject matter.",
+    "snippet": "If any provision of this Agreement is held to be unenforceable or invalid, such provision will be changed and interprete"
+  }
+]

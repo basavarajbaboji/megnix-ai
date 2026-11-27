@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Offline - Connection Terminated - Megnix AI</title>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/src/style/style.css">
+</head>
+<body>
+
+  <div class="blueprint-container">
+    <div class="blueprint-grid"></div>
+    <div class="blueprint-noise"></div>
+
+    <div class="main-wrapper">
+      
+      <!-- Navbar Header -->
+      <header class="global-header">
+        <div class="nav-container">
+          <a href="/" class="brand-section">
+            <svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 350" fill="none">
+              <defs>
+                <linearGradient id="navGradChange" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#E93CAC" />
+                  <stop offset="50%" stop-color="#8F6BFF" />
+                  <stop offset="100%" stop-color="#4E3CFF" />
+                </linearGradient>
+              </defs>
+              <g transform="skewX(-15) translate(40, 10)">
+                <path d="M 50 300 L 50 120 A 15 15 0 0 1 80 120 L 80 300" stroke="url(#navGradChange)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 80 300 A 15 15 0 0 0 110 300 L 110 160 A 15 15 0 0 1 140 160 L 140 300" stroke="url(#navGradChange)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 140 300 A 15 15 0 0 0 170 300 L 170 200 A 15 15 0 0 1 200 200 L 200 240" stroke="url(#navGradChange)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+            <span>Megnix AI</span>
+          </a>
+
+          <nav>
+            <ul class="nav-menu">
+              <li><a href="/" class="nav-link">Home</a></li>
+              <li><a href="/docs/" class="nav-link">Docs</a></li>
+              <li><a href="/download/" class="nav-link">Download</a></li>
+              <li><a href="/architecture/" class="nav-link">Architecture</a></li>
+              <li><a href="/changelog/" class="nav-link">Changelog</a></li>
+              <li><a href="/legal/" class="nav-link">Legal</a></li>
+            </ul>
+          </nav>
+
+          <div class="header-right">
+            <button id="btn-search-trigger" class="btn-search-shortcut">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme"></button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Offline Hero Area -->
+      <main class="grid-max section-padding" style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; text-align: center;">
+        <span class="mono-label" style="font-size: 1.5rem; letter-spacing: 0.15em; margin-bottom: 16px; color: #ff9800;">[OFFLINE] NET_DISCONNECTED</span>
+        <h1 class="hero-heading" style="font-size: 3rem; margin-bottom: 24px;">Connection Interrupted.</h1>
+        <p class="hero-description" style="margin-bottom: 32px;">
+          You are currently offline. Megnix AI itself operates completely locally on your hardware. If you already have the desktop workspace client installed, you can launch it to prompt local models and access canvas files offline.
+        </p>
+        <div class="cta-group">
+          <button onclick="window.location.reload()" class="btn-primary">Retry Connection</button>
+          <a href="/docs/" class="btn-secondary">Local Guides</a>
+        </div>
+      </main>
+
+      <!-- Global Footer -->
+      <footer class="global-footer">
+        <div class="footer-container">
+          <div class="footer-col">
+            <div class="footer-logo">
+              <svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 350" fill="none">
+                <path d="M 50 300 L 50 120 A 15 15 0 0 1 80 120 L 80 300" stroke="url(#navGradChange)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 80 300 A 15 15 0 0 0 110 300 L 110 160 A 15 15 0 0 1 140 160 L 140 300" stroke="url(#navGradChange)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 140 300 A 15 15 0 0 0 170 300 L 170 200 A 15 15 0 0 1 200 200 L 200 240" stroke="url(#navGradChange)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Megnix AI</span>
+            </div>
+            <p class="footer-desc">Your private, offline-first artificial intelligence workspace desktop shell.</p>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Workspace</h4>
+            <ul class="footer-links">
+              <li><a href="/download/" class="footer-link">Download App</a></li>
+              <li><a href="/architecture/" class="footer-link">Architecture Spec</a></li>
+              <li><a href="/changelog/" class="footer-link">Release Timeline</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Resources</h4>
+            <ul class="footer-links">
+              <li><a href="/docs/?page=getting-started" class="footer-link">Getting Started</a></li>
+              <li><a href="/docs/?page=configuration" class="footer-link">Config Guide</a></li>
+              <li><a href="/docs/?page=troubleshooting" class="footer-link">Troubleshooting</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Policies</h4>
+            <ul class="footer-links">
+              <li><a href="/legal/?doc=privacy" class="footer-link">Privacy Policy</a></li>
+              <li><a href="/legal/?doc=terms" class="footer-link">Terms of Service</a></li>
+              <li><a href="/legal/?doc=refund" class="footer-link">Refund Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span id="footer-copyright">© 2026 Megnix AI. All Rights Reserved.</span>
+          <span>Made with Rust &amp; Tauri v2</span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

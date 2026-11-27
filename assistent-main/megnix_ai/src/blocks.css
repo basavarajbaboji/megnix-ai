@@ -1,0 +1,86 @@
+/* Block Rendering Styles */
+.block-text {
+    margin-bottom: 12px;
+}
+.block-chart {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    width: 100%;
+    max-width: 500px;
+    height: 350px;
+    position: relative;
+}
+.block-table-wrapper {
+    overflow-x: auto;
+    margin: 12px 0;
+}
+.block-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.block-table th, .block-table td {
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.block-table th {
+    background: rgba(255, 255, 255, 0.05);
+}
+.block-diagram {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px;
+    border-radius: 12px;
+    margin: 12px 0;
+    overflow-x: auto;
+    color: #e0e0e0;
+}
+.block-code {
+    background: #0d1117;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+.block-code code {
+    font-family: inherit;
+}
+.block-math {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    text-align: center;
+}
+.block-image {
+    margin: 12px 0;
+    text-align: center;
+}
+.block-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.block-card.color-blue { border-left: 4px solid #60a5fa; }
+.block-card.color-green { border-left: 4px solid #34d399; }
+.block-card.color-red { border-left: 4px solid #f87171; }
+.block-card.color-amber { border-left: 4px solid #fbbf24; }
+.block-card.color-indigo { border-left: 4px solid #818cf8; }
+.block-card.color-purple { border-left: 4px solid #c084fc; }
+.card-title { margin: 0 0 8px 0; font-weight: 600; color: #fff; }
+.card-subtitle { margin: 0 0 16px 0; color: #a0aec0; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Global Image Responsiveness for Generated Content */
+.block-text img, 
+.message-content img, 
+.ca-msg-content-text img, 
+.block-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 8px 0;
+}

@@ -1,0 +1,52 @@
+<div class="markdown-body">
+<h1>Troubleshooting Guide</h1>
+<p>This guide lists common technical issues with Megnix AI and provides steps to resolve them.</p>
+<h2>1. Local Model Connection Issues (Ollama)</h2>
+<h3>Symptom: &quot;Failed to connect to local model server&quot; or Model dropdown is empty</h3>
+<ul>
+<li><strong>Cause</strong>: Ollama is either not running, or is blocked by local firewall configurations.</li>
+<li><strong>Solution</strong>:<ol>
+<li>Open your terminal and check if the Ollama service is active by running:<pre><code class="language-bash">curl http://localhost:11434
+</code></pre>
+You should receive <code>Ollama is running</code> in return.</li>
+<li>If it is not running, launch the Ollama application.</li>
+<li>Ensure that your <strong>Settings</strong> URL in Megnix AI matches the port configuration (default: <code>http://localhost:11434</code>).</li>
+<li>If Ollama runs on a remote server in your local network, ensure that the server has <code>OLLAMA_HOST=0.0.0.0</code> environment variable enabled and that port <code>11434</code> is open.</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2>2. Local GPU Acceleration Failures (Ollama)</h2>
+<h3>Symptom: Local inference runs slowly on CPU or reports out-of-memory errors</h3>
+<ul>
+<li><strong>Cause</strong>: Outdated GPU drivers or selected model exceeds available VRAM.</li>
+<li><strong>Solution</strong>:<ol>
+<li>Update your graphics drivers (NVIDIA GeForce / AMD Adrenalin) and verify Ollama detects your GPU.</li>
+<li>Try a smaller quantized model (e.g., 3B–7B parameters) if your GPU has 4–8 GB VRAM.</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2>3. Database &amp; Profile Access Errors</h2>
+<h3>Symptom: &quot;SQLite file locked&quot; or application settings fail to save</h3>
+<ul>
+<li><strong>Cause</strong>: Multiple instances of Megnix AI are running simultaneously, or Windows permissions are locking the <code>.db</code> file.</li>
+<li><strong>Solution</strong>:<ol>
+<li>Open Windows <strong>Task Manager</strong> (<code>Ctrl + Shift + Esc</code>) and close stray <code>megnix_ai.exe</code> processes.</li>
+<li>Verify your Windows user has write access to <code>%LOCALAPPDATA%\com.megnix.ai</code>.</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2>4. Self-Hosted Licensing Connection Issues</h2>
+<h3>Symptom: Activation fails when using a self-hosted license server</h3>
+<ul>
+<li><strong>Cause</strong>: <code>MEGNIX_LICENSE_API_URL</code> is unreachable or <code>MEGNIX_LICENSE_PUBLIC_KEY</code> does not match the server&#39;s <code>PRIVATE_KEY</code>.</li>
+<li><strong>Solution</strong>:<ol>
+<li>Ensure <code>license-server</code> is running (default local dev URL: <code>http://127.0.0.1:8787</code>).</li>
+<li>Confirm <code>MEGNIX_LICENSE_PUBLIC_KEY</code> matches <code>GET /admin/public-key</code> on your Worker.</li>
+</ol>
+</li>
+</ul>
+
+</div>

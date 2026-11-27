@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megnix AI - Legal Changes & Changelog</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --text-light: #f0f6fc;
+      --accent: #58a6ff;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .wrapper {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .back-btn:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin: 0 0 8px 0;
+    }
+    .last-updated {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-light);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-top: 40px;
+      margin-bottom: 16px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+    p, li {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .changelog-entry {
+      border-left: 2px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .changelog-entry::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .changelog-date {
+      font-weight: 600;
+      color: var(--text-light);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 24px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <a class="back-btn" href="#">← Back</a>
+      <h1>Legal Changes & Changelog</h1>
+      <div class="last-updated">Last Updated: June 27, 2026</div>
+    </div>
+
+    <p>This page documents historical modifications to the legal, privacy, refund, and security policies of the Megnix AI application to maintain full compliance and transparency with our users.</p>
+
+    <h2>Revision History</h2>
+
+    <div class="changelog-entry">
+      <div class="changelog-date">June 27, 2026 &mdash; Revision 8</div>
+      <p><strong>EULA Data Alignment Correction</strong></p>
+      <ul>
+        <li>Updated **Section 4 (License Validation)** to align with **Section 10 (No Telemetry)** and the Privacy Policy, explicitly stating that the device name is transmitted and processed during validation.</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <div class="changelog-date">June 27, 2026 &mdash; Revision 7</div>
+      <p><strong>Open Source Notices Restructure (3 &rarr; 5 Sections)</strong></p>
+      <ul>
+        <li>Added **Relationship to Other Documents** section cross-referencing EULA, Privacy Policy, AI Usage Policy, Refund Policy, and Security Policy.</li>
+        <li>Added **Modification of This Notice** clause.</li>
+        <li>Matched back button design unicode entity for style consistency with the rest of the document suite.</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <div class="changelog-date">June 27, 2026 &mdash; Revision 6</div>
+      <p><strong>Security Policy Restructure (4 &rarr; 7 Sections)</strong></p>
+      <ul>
+        <li>Replaced &quot;background validation&quot; with &quot;license validation&quot; for terminology consistency.</li>
+        <li>Updated **Device Identifiers &amp; Binding** details to match EULA and Privacy Policy architectures (cryptographic identifier from hardware + device name, stored on server solely for binding).</li>
+        <li>Added **No Continuous Monitoring** section to reinforce our local-first philosophy and clarify that security mechanisms are not based on user surveillance.</li>
+        <li>Replaced specific AI provider names (OpenAI, Anthropic, Gemini) with generic &quot;compatible third-party AI providers&quot;.</li>
+        <li>Updated security contact guidance for repository-hosted responsible disclosure.</li>
+        <li>Added **Relationship to Other Documents** section cross-referencing EULA, Privacy Policy, AI Usage Policy, and Refund Policy.</li>
+        <li>Added **Modification of This Policy** clause with Legal Changelog notification mechanism.</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <div class="changelog-date">June 27, 2026 &mdash; Revision 5</div>
+      <p><strong>Refund &amp; Cancellation Policy Restructure (4 &rarr; 6 Sections)</strong></p>
+      <ul>
+        <li>Added **Product Defect or Deficiency** refund eligibility clause in compliance with the Consumer Protection Act, 2019.</li>
+        <li>Replaced all references to &quot;Governance&quot; with &quot;Megnix AI&quot; for terminology consistency.</li>
+        <li>Replaced specific references to the Indian Penal Code (IPC) with &quot;applicable Indian laws&quot; under BNS transitions.</li>
+        <li>Replaced specific provider names (OpenAI, Anthropic, Gemini) with generic &quot;compatible third-party AI providers&quot; for future-proofing.</li>
+        <li>Added a **Refund Processing** timeline (7 to 14 business days) and clarified license deactivation procedures.</li>
+        <li>Aligned refund support wording for open-source and self-hosted distributions.</li>
+        <li>Added **Relationship to Other Documents** section cross-referencing the EULA and Privacy Policy.</li>
+        <li>Added **Modification of This Policy** clause with Legal Changelog notification mechanisms.</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <div class="changelog-date">June 27, 2026 &mdash; Revision 4</div>
+      <p><strong>AI Usage Policy Restructure (4 &rarr; 8 Sections)</strong></p>
+      <ul>
+        <li>Added <strong>How Megnix Works</strong> section describing architecture &mdash; Megnix does not host AI models or process prompts through its servers.</li>
+        <li>Added <strong>Local &amp; Third-Party Processing</strong> clarification &mdash; local models stay on device, third-party requests go directly to providers.</li>
+        <li>Added <strong>User Responsibility</strong> section &mdash; user responsible for all decisions, actions, and consequences from AI-generated content.</li>
+        <li>Replaced specific provider names (OpenAI, Anthropic, Gemini) with &quot;compatible third-party AI providers&quot; for future-proofing.</li>
+        <li>Replaced specific IT Rule citation with &quot;applicable Indian laws and regulations&quot; for resilience to legislative changes.</li>
+        <li>Added <strong>Relationship to Other Documents</strong> cross-referencing EULA and Privacy Policy, with EULA prevailing on conflicts.</li>
+        <li>Added <strong>Modification of This Policy</strong> clause with Legal Changelog notification.</li>
+        <li>Enhanced <strong>Limitation of Liability</strong> with cross-reference to EULA for complete terms.</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <div class="changelog-date">June 27, 2026 &mdash; Revision 3</div>
+      <p><strong>Privacy Policy Restructure (5 &rarr; 12 Sections)</strong></p>
+      <ul>
+        <li>Added <strong>Data We Collect</strong> section with explicit inventory table (License Key, Cryptographic Device Identifier, Device Name &mdash; nothing else).</li>
+        <li>Added <strong>Purpose of Processing</strong> section (license validation, device binding, fraud prevention, license management).</li>
+        <li>Updated <strong>License Authentication</strong> to match EULA &mdash; device name stored on server, regular validation intervals, not used for data harvesting.</li>
+        <li>Updated <strong>Third-Party LLM</strong> section to use generic &quot;compatible third-party AI providers&quot; instead of specific provider names.</li>
+        <li>Added <strong>Your Rights</strong> section (access, correction, erasure, withdrawal, grievance) per DPDP Act requirements.</li>
+        <li>Enhanced <strong>Data Storage &amp; Security Safeguards</strong> with HTTPS/TLS, DPAPI, cryptographic identifiers, and secure storage details.</li>
+        <li>Added <strong>Data Retention &amp; Deletion</strong> policy for both server-side and local data.</li>
+        <li>Added <strong>Children&apos;s Data</strong> clause cross-referencing EULA eligibility requirements.</li>
+        <li>Added <strong>Data Breach</strong> notification clause with flexible compliance wording.</li>
+        <li>Added <strong>Modification of This Policy</strong> clause with Legal Changelog notification.</li>
+        <li>Enhanced <strong>Grievance Officer</strong> section with escalation path to Data Protection Board of India.</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <div class="changelog-date">June 27, 2026 &mdash; Revision 2</div>
+      <p><strong>Comprehensive EULA Restructure (10 &rarr; 21 Sections)</strong></p>
+      <ul>
+        <li>Added <strong>Definitions</strong> section defining Application, License, Perpetual License, License Key, Major Version, Device, Soft Ban, Hard Ban, and Quarantine.</li>
+        <li>Added <strong>User Eligibility</strong> clause (18+ or parental consent) per Indian Contract Act requirements.</li>
+        <li>Enhanced <strong>License Grant</strong> with applicable copyright law reference.</li>
+        <li>Enhanced <strong>License Activation</strong> with explicit consent for license validation and Privacy Policy cross-reference.</li>
+        <li>Added <strong>Software Updates, Features &amp; Future Premium Services</strong> section clarifying that existing features remain available, bug fixes are discretionary, and future premium features may require subscription at Megnix&apos;s discretion.</li>
+        <li>Added <strong>AI-Generated Content</strong> disclaimer with reference to AI Usage Policy.</li>
+        <li>Added <strong>No Telemetry</strong> clause affirming local-first architecture and zero analytics collection.</li>
+        <li>Added <strong>Privacy &amp; Data Processing</strong> cross-reference with single DPDP Act, 2023 acknowledgment.</li>
+        <li>Added <strong>Modification of Terms</strong> clause with Legal Changelog notification mechanism.</li>
+        <li>Enhanced <strong>Termination</strong> with survival clause for key sections.</li>
+        <li>Added <strong>Indemnification</strong> clause.</li>
+        <li>Added <strong>Force Majeure</strong> clause.</li>
+        <li>Added <strong>Grievance Redressal</strong> cross-reference to Privacy Policy.</li>
+        <li>Added <strong>Open Source Components</strong> reference to Open Source Notices.</li>
+        <li>Enhanced <strong>Entire Agreement</strong> clause to reference all companion legal documents (Privacy Policy, Refund Policy, AI Usage Policy, Open Source Notices).</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <div class="changelog-date">June 27, 2026</div>
+      <p><strong>Initial Publication</strong></p>
+      <ul>
+        <li>Published the initial combined Terms of Service & EULA document.</li>
+        <li>Published the Privacy Policy aligned with the Digital Personal Data Protection Act, 2023 (DPDP Act).</li>
+        <li>Published the AI Usage Policy & Content Disclaimer outlining usage bounds and high-risk decision disclaimers.</li>
+        <li>Published the Refund & Cancellation Policy outlining digital goods rules under the Consumer Protection (E-Commerce) Rules, 2020.</li>
+        <li>Published the Security Policy clarifying SQLite local-first storage boundaries and Windows DPAPI encryption wrappers.</li>
+        <li>Published Open Source Notices acknowledging compiler dependencies and third-party copyrights.</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2026 Megnix AI. All Rights Reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

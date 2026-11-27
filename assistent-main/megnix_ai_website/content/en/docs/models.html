@@ -1,0 +1,53 @@
+<div class="markdown-body">
+<h1>Model Management</h1>
+<p>Megnix AI supports running local models on your CPU/GPU or routing prompts through cloud models. This guide outlines local model compatibility and how to choose the right weights for your system specs.</p>
+<h2>Compatible Local Models</h2>
+<p>Through the local server bindings, Megnix is compatible with standard GGUF weights, including:</p>
+<ul>
+<li><strong>Llama 3 (Meta)</strong>: Highly recommended for general coding, chat, and reasoning.</li>
+<li><strong>Phi 3 (Microsoft)</strong>: Lightweight (3.8B parameters) and highly optimized for standard systems with limited VRAM.</li>
+<li><strong>Mistral / Mixtral (Mistral AI)</strong>: Strong performance for analytical prompts and writing.</li>
+<li><strong>Qwen 2 (Alibaba)</strong>: Strong multilingual code execution and instruction compliance.</li>
+<li><strong>Gemma 2 (Google)</strong>: Excellent reasoning and instructional accuracy in both 2B and 9B sizes.</li>
+</ul>
+<hr>
+<h2>Memory &amp; Model Sizes</h2>
+<p>Choosing the right parameter count prevents system memory paging and ensures fast tokens-per-second outputs. Refer to the table below:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Model Parameter Size</th>
+<th align="left">Required System RAM / VRAM</th>
+<th align="left">Ideal Hardware Profile</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Small (1B to 3.8B)</strong></td>
+<td align="left">4 GB to 6 GB</td>
+<td align="left">Laptops with integrated graphics, Standard Windows 10/11 office PCs</td>
+</tr>
+<tr>
+<td align="left"><strong>Medium (7B to 9B)</strong></td>
+<td align="left">8 GB to 12 GB</td>
+<td align="left">Systems with dedicated NVIDIA/AMD GPUs (6GB+ VRAM)</td>
+</tr>
+<tr>
+<td align="left"><strong>Large (14B to 27B)</strong></td>
+<td align="left">16 GB to 24 GB+</td>
+<td align="left">High-performance developer systems with RTX 4070+ / dual-channel configurations</td>
+</tr>
+</tbody></table>
+<p>For a tailored estimate of what your machine can support, try the <strong>Hardware Requirement Calculator</strong> on the <a href="/download/">Download Page</a>.</p>
+<hr>
+<h2>Importing Custom Models via Ollama</h2>
+<p>To download a new model to run locally in Megnix AI:</p>
+<ol>
+<li>Open your terminal or command prompt.</li>
+<li>Run the run command for your model of choice:<pre><code class="language-bash">ollama run llama3:8b
+</code></pre>
+</li>
+<li>Wait for the download and initial model load to complete.</li>
+<li>Restart Megnix AI (or refresh the Model Selector in the top bar). The model is now loaded and available in the list.</li>
+</ol>
+
+</div>

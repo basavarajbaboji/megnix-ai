@@ -1,0 +1,92 @@
+# ====================================================================
+# UNIFIED GEOMETRIC GITIGNORE
+# Merged from root and all nested .gitignore files to avoid redundancy
+# ====================================================================
+
+# --- OS & IDE Ignores ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.kilo/
+*.swp
+*.swo
+*~
+
+# --- Global Dependency & Build Folders ---
+node_modules/
+target/
+target*/
+target_isolated/
+target_check/
+dist/
+venv/
+.venv/
+__pycache__/
+.wrangler/
+gen/
+
+# --- Global Extensions & File Patterns ---
+*.exe
+*.apk
+*.dll
+*.dylib
+*.so
+*.pdb
+*.log
+*.tmp
+*.rs.bk
+*.pyc
+*.pyo
+*.egg-info/
+*.onnx
+*.onnx.json
+*.bin
+*.ort
+*.zip
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.raw
+*.wav
+*.txt
+!assistent-main/megnix_ai/src-tauri/terms.txt
+Cargo.lock
+test_*.json
+diag_*.json
+diag_*.raw
+err.json
+build_err.json
+
+# --- Project-Specific Ignores (Root Relative) ---
+.fastembed_cache/
+assistent-main/megnix_ai/src-tauri/.fastembed_cache/
+assistent-main/megnix_ai/src-tauri/3rdparty/
+assistent-main/megnix_ai/src-tauri/.env
+assistent-main/megnix_ai/src-tauri/.env.local
+assistent-main/megnix_ai/src-tauri/bin/
+assistent-main/license-server/.dev.vars
+assistent-main/megnix_ai/src-tauri/tts/
+assistent-main/megnix_ai/src-tauri/piper/
+assistent-main/megnix_ai/services/
+assistent-main/megnix_ai/character_chat_db/
+assistent-main/megnix_ai/debug.js
+assistent-main/megnix_ai/check_output.txt
+assistent-main/megnix_ai/src/check_braces.cjs
+assistent-main/megnix_ai/src/repair_main.cjs
+assistent-main/megnix_ai/src-tauri/test_stdio.rs
+assistent-main/megnix_ai/src-tauri/patch_bindings.ps1
+assistent-main/megnix.db
+assistent-main/character_chat_db/
+assistent-main/Graph/
+assistent-main/build.log
+assistent-main/test_cmake/
+debug_delete.txt
+
+# --- Brain Context Internal Ignores ---
+**/brain/*
+!**/brain/.gitkeep
+!**/brain/.gitignore
+
+.agents/

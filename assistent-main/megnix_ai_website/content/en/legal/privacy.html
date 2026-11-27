@@ -1,0 +1,92 @@
+<div class="markdown-body">
+<h1>Privacy Policy</h1>
+<p>This Privacy Policy describes how <strong>Megnix AI</strong> (&quot;Application&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;Megnix&quot;) handles data. The Application is a desktop client software that runs locally on your computer. This document is prepared in accordance with the Digital Personal Data Protection Act, 2023 (DPDP Act) of the Republic of India and applicable data protection laws.</p>
+<h2>1. Local-First Architecture</h2>
+<p>We believe in absolute data ownership. The Application is engineered with a strict local-first architecture:</p>
+<ul>
+<li><strong>Local Database:</strong> Your chat histories, prompt data, settings, and memory files are stored completely on your local device in an SQLite database. This data never leaves your computer and is never sent to our servers.</li>
+<li><strong>No OCR Collection:</strong> Any screen analysis or optical character recognition (OCR) performed by the Application runs entirely on your local CPU/GPU. No images or extracted text from OCR are transmitted or stored remotely.</li>
+<li><strong>No Analytics or Telemetry:</strong> We do not deploy any user behavior tracking, usage analytics, or telemetry inside the Application. Your day-to-day use of the assistant is completely private.</li>
+</ul>
+<h2>2. Data We Collect</h2>
+<p>Megnix collects the absolute minimum data necessary for license management. The following is a complete list of data transmitted to Megnix servers:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Data</th>
+<th align="left">Purpose</th>
+<th align="left">Stored on Server</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">License Key</td>
+<td align="left">License activation and validation</td>
+<td align="left">Yes</td>
+</tr>
+<tr>
+<td align="left">Cryptographic Device Identifier</td>
+<td align="left">Device-bound license validation</td>
+<td align="left">Yes</td>
+</tr>
+<tr>
+<td align="left">Device Name</td>
+<td align="left">Device binding and license management</td>
+<td align="left">Yes</td>
+</tr>
+</tbody></table>
+<p><strong>That is the complete list.</strong> We do not collect your name, email address, conversation history, OCR results, generated content, usage patterns, or any other personal information through the Application or its licensing infrastructure.</p>
+<h2>3. Purpose of Processing</h2>
+<p>The data listed in Section 2 is processed solely for the following purposes:</p>
+<ul>
+<li>License activation and validation</li>
+<li>Device-bound license binding</li>
+<li>Fraud prevention and license abuse detection</li>
+<li>License management and administration</li>
+</ul>
+<p>This data is not used for advertising, profiling, analytics, or any purpose other than license management.</p>
+<h2>4. License Authentication &amp; Validation</h2>
+<p>The Application derives a cryptographic device identifier from hardware components and the device name. This identifier is a cryptographic representation of the device configuration and is used solely for license validation. The device name is stored on Megnix licensing servers alongside the License Key exclusively for device-bound validation. This information is not intended to directly identify you as an individual and is not used for any purpose other than license management.</p>
+<p>The Application contacts Megnix licensing servers at regular intervals to verify your activation status. This process exists solely to validate your License and is not used to collect, harvest, or transmit any usage data, conversation history, or personal information. All communications between the Application and Megnix servers are encrypted in transit using HTTPS/TLS.</p>
+<h2>5. Third-Party LLM Service Providers</h2>
+<p>The Application allows you to connect to local language models (using Ollama, which processes all data offline on your hardware) or compatible third-party AI providers using API keys you configure:</p>
+<ul>
+<li>When using third-party APIs, your prompts are sent directly to those third-party providers. We have no access to, and do not store or process, those API requests.</li>
+<li>Your API keys are stored locally on your device and are never transmitted to Megnix servers.</li>
+<li>Your interaction with third-party LLMs is subject to the privacy policies and terms of service of those respective providers. We advise you to read their legal terms before linking your API keys.</li>
+</ul>
+<h2>6. Your Rights</h2>
+<p>As a user of the Application, you have the following rights regarding any personal data processed by Megnix:</p>
+<ul>
+<li><strong>Right to Access:</strong> You may request a summary of the personal data we hold about you.</li>
+<li><strong>Right to Correction:</strong> You may request the correction of any inaccurate data associated with your License.</li>
+<li><strong>Right to Erasure:</strong> You may request the deletion of your licensing data from our servers, subject to any legal retention obligations. Note that erasure of licensing data will result in deactivation of your License.</li>
+<li><strong>Right to Withdraw Consent:</strong> You may withdraw your consent for data processing at any time by discontinuing use of the Application and contacting us to request deletion of your licensing records.</li>
+<li><strong>Right to Grievance Redressal:</strong> You may file a complaint regarding the handling of your data as described in Section 12 of this Policy.</li>
+</ul>
+<p>To exercise any of these rights, please contact our Grievance Officer using the details provided in Section 12.</p>
+<h2>7. Data Storage &amp; Security Safeguards</h2>
+<h3>7.1 Local Data</h3>
+<p>Your chat logs, settings, memories, and all user-generated content are stored locally on your device in an SQLite database. The safety of this data depends on your local system security. We recommend keeping your operating system updated, securing your user profile with a strong password, and using disk encryption (e.g., BitLocker on Windows) to prevent unauthorized local file access.</p>
+<h3>7.2 Server-Side Data</h3>
+<p>Licensing data stored on Megnix servers is protected by the following safeguards:</p>
+<ul>
+<li><strong>Transport Security:</strong> All communications between the Application and Megnix licensing servers are encrypted using HTTPS/TLS.</li>
+<li><strong>Cryptographic Identifiers:</strong> Device identifiers are derived cryptographically and do not expose raw hardware serial numbers or personally identifiable information.</li>
+<li><strong>Secure Storage:</strong> Sensitive licensing information is protected using appropriate technical and organizational security measures. Megnix implements safeguards appropriate to the nature of the information being processed.</li>
+<li><strong>Local Token Security:</strong> On Windows, local licensing tokens are stored using the Windows Data Protection API (DPAPI), ensuring that only your authenticated Windows user account can read them.</li>
+</ul>
+<h2>8. Data Retention &amp; Deletion</h2>
+<ul>
+<li><strong>Licensing Data:</strong> Licensing records (License Key, device identifier, device name) are retained on Megnix servers for as long as necessary for license management and fraud prevention. When licensing data is no longer required for these purposes, it will be deleted, subject to any applicable legal retention obligations.</li>
+<li><strong>Local Data:</strong> All locally stored data (chat histories, settings, memories, OCR results, generated content) is under your complete control. Megnix never accesses, syncs, or backs up this data. You may delete it at any time by removing the Application&#39;s data directory from your system.</li>
+</ul>
+<h2>9. Children&#39;s Data</h2>
+<p>Megnix does not knowingly collect or process personal data from individuals under 18 years of age without parental or guardian consent. As stated in the <a href="/legal/?doc=terms">End User License Agreement</a>, users under 18 may use the Application only with the consent and supervision of a parent or legal guardian.</p>
+<h2>10. Data Breach</h2>
+<p>In the unlikely event of a personal data breach affecting licensing data stored on Megnix servers, we will comply with all applicable notification obligations under Indian law, including notifying affected users and relevant authorities as required.</p>
+<h2>11. Modification of This Policy</h2>
+<p>Megnix may update this Privacy Policy from time to time to reflect changes in the Application, applicable laws, or our data practices. When material changes are made, we will update the &quot;Last Updated&quot; date at the top of this document and notify you through an in-app notification or through our <a href="/changelog/">Legal Changelog</a>. Your continued use of the Application after such modifications constitutes your acceptance of the revised policy.</p>
+<h2>12. Contact &amp; Maintainer Information</h2>
+<p>Megnix AI is open-source software licensed under the MIT License. When self-hosting the optional licensing server, the server operator is responsible for data stored in their Cloudflare D1/KV instance. For source or privacy questions, open an issue in the project repository.</p>
+
+</div>

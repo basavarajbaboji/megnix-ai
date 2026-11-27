@@ -1,0 +1,69 @@
+<div class="markdown-body">
+<h1>Installation Guide</h1>
+<p>This guide walks you through downloading, installing, and validating <strong>Megnix AI</strong> on your desktop system.</p>
+<h2>System Requirements</h2>
+<p>Before downloading, ensure your system meets the specifications to allocate and run local Large Language Models (LLMs):</p>
+<table>
+<thead>
+<tr>
+<th align="left">Specification</th>
+<th align="left">Minimum Requirement</th>
+<th align="left">Recommended Specification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Operating System</strong></td>
+<td align="left">Windows 10/11 (64-bit, or 32-bit in CPU fallback mode, Build 19041+)</td>
+<td align="left">Windows 11 (64-bit)</td>
+</tr>
+<tr>
+<td align="left"><strong>Processor</strong></td>
+<td align="left">Intel Core i5 / AMD Ryzen 5</td>
+<td align="left">Intel Core i7 / AMD Ryzen 7</td>
+</tr>
+<tr>
+<td align="left"><strong>RAM</strong></td>
+<td align="left">8 GB System Memory</td>
+<td align="left">16 GB or 32 GB Dual-Channel</td>
+</tr>
+<tr>
+<td align="left"><strong>GPU</strong></td>
+<td align="left">Integrated Intel/AMD (DirectX 12)</td>
+<td align="left">Dedicated NVIDIA RTX / AMD Radeon (Ollama GPU offload)</td>
+</tr>
+<tr>
+<td align="left"><strong>Storage</strong></td>
+<td align="left">2 GB free SSD space</td>
+<td align="left">15 GB+ free NVMe SSD (for model files)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>1. Build or Download the Installer</h2>
+<p>Build from source in <code>assistent-main/megnix_ai</code> with Rust, Node.js, and Microsoft Edge WebView2 installed:</p>
+<pre><code class="language-bash">npm install
+npm run build:x64
+</code></pre>
+<p>Tauri outputs Windows installers (<code>.exe</code> NSIS and <code>.msi</code>) under <code>src-tauri/target/x86_64-pc-windows-msvc/release/bundle/</code>.</p>
+<hr>
+<h2>2. Launch the Installation Loop</h2>
+<ol>
+<li>Locate the downloaded installer file (e.g. <code>MegnixAI-Setup-x64.exe</code> or <code>MegnixAI-Setup-x86.exe</code>) and double-click it to run.</li>
+<li>If prompted by Windows User Account Control (UAC), click <strong>Yes</strong> to allow the installer to place core binaries on your drive.</li>
+<li>Follow the onscreen wizard prompts:<ul>
+<li>Accept the <strong>End User License Agreement (EULA)</strong>.</li>
+<li>Choose the installation path (default: <code>C:\Users\&lt;username&gt;\AppData\Local\Programs\MegnixAI</code>).</li>
+</ul>
+</li>
+<li>Click <strong>Install</strong>. Once completed, check the box to launch <strong>Megnix AI</strong> and click <strong>Finish</strong>.</li>
+</ol>
+<hr>
+<h2>3. Verify System Path Execution</h2>
+<p>During installation, Megnix will automatically set up its environment folders:</p>
+<ul>
+<li><strong>Local Application Data</strong>: Config structures are written to <code>%LOCALAPPDATA%\com.megnix.ai</code>.</li>
+<li><strong>Local SQLite Database</strong>: The core workspace database <code>megnix.db</code> is initialized under your local app data directory.</li>
+<li><strong>Tauri Webview</strong>: The frontend webview is powered by Microsoft Edge WebView2. If WebView2 is missing, the installer will fetch and set it up automatically.</li>
+</ul>
+<p>For optional self-hosted licensing setup, see the <a href="/docs/?page=license">Licensing Architecture Guide</a>.</p>
+
+</div>

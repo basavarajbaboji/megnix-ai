@@ -1,0 +1,54 @@
+name: Release
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [windows-latest]
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: 'npm'
+          cache-dependency-path: './rust_chatbot_gui/package-lock.json'
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './rust_chatbot_gui/src-tauri -> target'
+
+      - name: Install dependencies
+        run: |
+          cd rust_chatbot_gui
+          npm install
+
+      - name: Build the app
+        run: |
+          cd rust_chatbot_gui
+          npm run build:prod
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartOS-AI-Windows
+          path: |
+            rust_chatbot_gui/src-tauri/target/release/bundle/msi/*.msi
+            rust_chatbot_gui/src-tauri/target/release/bundle/nsis/*.exe

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="waveGrad1_icon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E93CAC" />
+      <stop offset="50%" stop-color="#8F6BFF" />
+      <stop offset="100%" stop-color="#4E3CFF" />
+    </linearGradient>
+    <linearGradient id="waveGrad2_icon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4E3CFF" />
+      <stop offset="60%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="waveGrad3_icon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Styled Logo Mark scaled and centered (Transparent Background) -->
+  <g transform="translate(120, -328) scale(4)">
+    <g transform="skewX(-15) translate(40, 10)">
+      <!-- Arch 1 (Leftmost, Tallest) -->
+      <path d="M 50 300 L 50 120 A 15 15 0 0 1 80 120 L 80 300" 
+            stroke="url(#waveGrad1_icon)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <!-- Arch 2 (Middle) -->
+      <path d="M 80 300 A 15 15 0 0 0 110 300 L 110 160 A 15 15 0 0 1 140 160 L 140 300" 
+            stroke="url(#waveGrad2_icon)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <!-- Arch 3 (Rightmost, Shortest) -->
+      <path d="M 140 300 A 15 15 0 0 0 170 300 L 170 200 A 15 15 0 0 1 200 200 L 200 240" 
+            stroke="url(#waveGrad3_icon)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+[package]
+name = "megnix_sync"
+version = "0.1.0"
+edition = "2021"
+authors.workspace = true
+license-file.workspace = true
+
+[dependencies]
+# Workspace dependencies
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+
+# Local workspace modules
+megnix_protocol = { path = "../megnix_protocol" }
+megnix_crypto = { path = "../megnix_crypto" }
+megnix_transport = { path = "../megnix_transport" }
+
+# SQLite database dependency
+rusqlite = { version = "0.31", features = ["bundled"] }

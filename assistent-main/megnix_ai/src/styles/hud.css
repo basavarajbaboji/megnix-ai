@@ -1,0 +1,313 @@
+/* ==========================================================================
+   MEGNIX AI - HERO DESKTOP CAPABILITIES STYLES
+   - Phase 4A: Inline Action Diff Cards
+   - Phase 4B: Per-Message Checkpoint Rollback Chip
+   - Phase 4C: DirectML & System Telemetry HUD
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Phase 4A: Inline Action Diff Cards
+   -------------------------------------------------------------------------- */
+.inline-action-diff-card {
+  margin: 14px 0;
+  padding: 14px 18px;
+  background: rgba(23, 23, 23, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 4px solid var(--accent, #10a37f);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text-primary, #ececec);
+  font-family: var(--font-ui, sans-serif);
+  animation: fadeInSlideUp 0.25s ease-out;
+  transition: all 0.2s ease;
+}
+
+.inline-action-diff-card.destructive {
+  border-left-color: #ef4444;
+  background: rgba(30, 15, 15, 0.85);
+}
+
+.inline-action-diff-card.resolved-approved {
+  opacity: 0.8;
+  border-left-color: #10a37f;
+}
+
+.inline-action-diff-card.resolved-rejected {
+  opacity: 0.6;
+  border-left-color: #64748b;
+  filter: grayscale(0.4);
+}
+
+.inline-action-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inline-action-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-action-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.inline-action-countdown {
+  font-size: 11px;
+  font-family: var(--font-mono, monospace);
+  padding: 2px 7px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+}
+
+.inline-action-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary, #94a3b8);
+  line-height: 1.45;
+}
+
+.inline-action-details {
+  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  word-break: break-all;
+}
+
+/* Diff / Code Preview Block */
+.inline-diff-container {
+  display: flex;
+  flex-direction: column;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.inline-diff-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  color: #94a3b8;
+  font-family: var(--font-mono, monospace);
+}
+
+.inline-diff-badge {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10.5px;
+}
+
+.inline-diff-content {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #e2e8f0;
+  max-height: 180px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Inline Toolbar */
+.inline-action-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.inline-action-btn {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  border: 1px solid transparent;
+}
+
+.inline-action-btn.approve {
+  background: #10a37f;
+  color: #ffffff;
+  border-color: #0d8c6d;
+}
+
+.inline-action-btn.approve:hover {
+  background: #0d8c6d;
+  box-shadow: 0 2px 8px rgba(16, 163, 127, 0.3);
+}
+
+.inline-action-btn.reject {
+  background: transparent;
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.inline-action-btn.reject:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #ef4444;
+}
+
+.inline-action-btn.canvas {
+  margin-left: auto;
+  background: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.inline-action-btn.canvas:hover {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: #60a5fa;
+}
+
+.inline-action-status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.inline-action-status.approved {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.inline-action-status.rejected {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   Phase 4B: Per-Message Checkpoint Rollback Chip
+   -------------------------------------------------------------------------- */
+.action-icon-btn.rollback-btn {
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 3px 8px;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.action-icon-btn.rollback-btn:hover {
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.1);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+}
+
+.action-icon-btn.rollback-btn.success {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   Phase 4C: DirectML & System Telemetry HUD
+   -------------------------------------------------------------------------- */
+.system-telemetry-hud {
+  display: none !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 14px;
+  margin-top: 6px;
+  margin-bottom: 2px;
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(8px);
+  border-radius: 6px;
+  font-size: 11px;
+  color: #9ca3af;
+  font-family: var(--font-mono, monospace);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+}
+
+.hud-divider {
+  color: rgba(255, 255, 255, 0.15);
+}
+
+.hud-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hud-item span {
+  color: #d1d5db;
+}
+
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6b7280;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.hud-dot.active {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+}
+
+.hud-dot.warning {
+  background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.5);
+}
+
+.hud-dot.danger {
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+}
+
+.hud-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  margin-right: 5px;
+  animation: hudPulse 2s infinite ease-in-out;
+}
+
+@keyframes hudPulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+@keyframes fadeInSlideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

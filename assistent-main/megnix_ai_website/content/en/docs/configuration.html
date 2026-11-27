@@ -1,0 +1,39 @@
+<div class="markdown-body">
+<h1>Configuration Guide</h1>
+<p>Megnix AI runs free out of the box on the local tier and can be configured to match your workflow, hardware capacity, and integrations.</p>
+<h2>Storage Paths &amp; SQLite Database</h2>
+<p>Megnix AI writes session histories, workflows, and tool state to a local SQLite database file named <code>megnix.db</code>, while storing API keys and OAuth tokens in your OS Credential Manager via <code>keyring</code>.</p>
+<ul>
+<li><strong>Windows Path</strong>: <code>%LOCALAPPDATA%\com.megnix.ai\megnix.db</code></li>
+<li><strong>Database Backup</strong>: Back up your local chats and sessions by copying the <code>.db</code> file to a secure drive.</li>
+</ul>
+<hr>
+<h2>1. Setting Up Local Ollama API</h2>
+<p>To run open-weights models offline on your system, configure an Ollama connection:</p>
+<ol>
+<li>Download and install <strong>Ollama</strong> from the official site.</li>
+<li>Launch Ollama. By default, it runs a local server on:<pre><code class="language-text">http://127.0.0.1:11434
+</code></pre>
+</li>
+<li>Open <strong>Settings</strong> in the bottom-left of the Megnix AI dashboard.</li>
+<li>Set the <strong>Local Model Provider URL</strong> to <code>http://localhost:11434</code>.</li>
+<li>Under the Model Selector dropdown, you will see a list of downloaded local models (e.g. <code>llama3</code>, <code>mistral</code>, <code>phi3</code>). Select your target model to begin offline prompting.</li>
+</ol>
+<hr>
+<h2>2. Setting Up Third-Party API Keys</h2>
+<p>If you want to use external cloud-based language models, you can configure compatible third-party providers:</p>
+<ol>
+<li>Open the Megnix AI <strong>Settings</strong> panel.</li>
+<li>Locate the provider fields (e.g. OpenAI, Anthropic, Gemini compatible configurations).</li>
+<li>Input your API key. These keys are stored encrypted on your device using the operating system&#39;s key manager or DPAPI wrapper and are never sent to Megnix.</li>
+<li>Save the configuration. Select the cloud model from the header selector. The client will establish direct connection lines to the provider&#39;s API.</li>
+</ol>
+<hr>
+<h2>3. Local Voice &amp; Optional Licensing Configuration</h2>
+<p>Additional runtime options are configured via <code>assistent-main/megnix_ai/src-tauri/.env</code> (copied from <code>.env.template</code>):</p>
+<ul>
+<li><strong>Voice (STT/TTS)</strong>: Configure Piper local TTS voices (<code>dl_piper.ps1</code>) and Whisper speech recognition settings directly in Settings.</li>
+<li><strong>Self-Hosted Licensing</strong>: Optionally set <code>MEGNIX_LICENSE_API_URL</code> and <code>MEGNIX_LICENSE_PUBLIC_KEY</code> if pairing desktop builds with your own <code>license-server</code> deployment.</li>
+</ul>
+
+</div>

@@ -1,0 +1,167 @@
+[
+  {
+    "version": "0.1.0",
+    "revision": 8,
+    "title": "EULA Data Alignment Correction",
+    "date": "June 27, 2026",
+    "type": "Patch",
+    "features": [],
+    "fixes": [
+      "Aligned EULA validation details with telemetry architecture."
+    ],
+    "security": [],
+    "legal": [
+      "Updated Section 4 (License Validation) to align with Section 10 (No Telemetry) and the Privacy Policy, explicitly stating that the device name is transmitted and processed during validation."
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "revision": 7,
+    "title": "Open Source Notices Restructure",
+    "date": "June 27, 2026",
+    "type": "Patch",
+    "features": [],
+    "fixes": [
+      "Matched back button design unicode entity for style consistency with the rest of the document suite."
+    ],
+    "security": [],
+    "legal": [
+      "Added 'Relationship to Other Documents' section cross-referencing EULA, Privacy Policy, AI Usage Policy, Refund Policy, and Security Policy.",
+      "Added 'Modification of This Notice' clause."
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "revision": 6,
+    "title": "Security Policy Restructure",
+    "date": "June 27, 2026",
+    "type": "Patch",
+    "features": [],
+    "fixes": [
+      "Replaced 'background validation' with 'license validation' for terminology consistency."
+    ],
+    "security": [
+      "Updated Device Identifiers & Binding details to match EULA and Privacy Policy architectures (cryptographic identifier from hardware + device name, stored on server solely for binding).",
+      "Added No Continuous Monitoring section to reinforce local-first philosophy and clarify that security mechanisms are not based on user surveillance."
+    ],
+    "legal": [
+      "Replaced specific AI provider names (OpenAI, Anthropic, Gemini) with generic 'compatible third-party AI providers'.",
+      "Updated security contact guidance for repository-hosted responsible disclosure.",
+      "Added 'Relationship to Other Documents' section cross-referencing EULA, Privacy Policy, AI Usage Policy, and Refund Policy.",
+      "Added 'Modification of This Policy' clause with Legal Changelog notification mechanism."
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "revision": 5,
+    "title": "Refund & Cancellation Policy Restructure",
+    "date": "June 27, 2026",
+    "type": "Patch",
+    "features": [],
+    "fixes": [
+      "Replaced all references to 'Governance' with 'Megnix AI' for terminology consistency.",
+      "Replaced specific references to the Indian Penal Code (IPC) with 'applicable Indian laws' under BNS transitions."
+    ],
+    "security": [],
+    "legal": [
+      "Added Product Defect or Deficiency refund eligibility clause in compliance with the Consumer Protection Act, 2019.",
+      "Replaced specific provider names (OpenAI, Anthropic, Gemini) with generic 'compatible third-party AI providers' for future-proofing.",
+      "Added a Refund Processing timeline (7 to 14 business days) and clarified license deactivation procedures.",
+      "Aligned refund support wording for open-source and self-hosted distributions.",
+      "Added 'Relationship to Other Documents' section cross-referencing the EULA and Privacy Policy.",
+      "Added 'Modification of This Policy' clause with Legal Changelog notification mechanisms."
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "revision": 4,
+    "title": "AI Usage Policy Restructure",
+    "date": "June 27, 2026",
+    "type": "Patch",
+    "features": [
+      "Added 'How Megnix Works' section describing local-first architecture — Megnix does not host AI models or process prompts through its servers.",
+      "Added 'Local & Third-Party Processing' clarification — local models stay on device, third-party requests go directly to providers."
+    ],
+    "fixes": [],
+    "security": [],
+    "legal": [
+      "Added 'User Responsibility' section — user responsible for all decisions, actions, and consequences from AI-generated content.",
+      "Replaced specific provider names (OpenAI, Anthropic, Gemini) with 'compatible third-party AI providers' for future-proofing.",
+      "Replaced specific IT Rule citation with 'applicable Indian laws and regulations' for resilience to legislative changes.",
+      "Added 'Relationship to Other Documents' cross-referencing EULA and Privacy Policy, with EULA prevailing on conflicts.",
+      "Added 'Modification of This Policy' clause with Legal Changelog notification.",
+      "Enhanced Limitation of Liability with cross-reference to EULA for complete terms."
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "revision": 3,
+    "title": "Privacy Policy Restructure",
+    "date": "June 27, 2026",
+    "type": "Minor",
+    "features": [
+      "Added 'Data We Collect' section with explicit inventory table (License Key, Cryptographic Device Identifier, Device Name — nothing else).",
+      "Added 'Purpose of Processing' section (license validation, device binding, fraud prevention, license management)."
+    ],
+    "fixes": [
+      "Updated License Authentication to match EULA — device name stored on server, regular validation intervals, not used for data harvesting."
+    ],
+    "security": [
+      "Enhanced Data Storage & Security Safeguards with HTTPS/TLS, DPAPI, cryptographic identifiers, and secure storage details."
+    ],
+    "legal": [
+      "Updated Third-Party LLM section to use generic 'compatible third-party AI providers' instead of specific provider names.",
+      "Added 'Your Rights' section (access, correction, erasure, withdrawal, grievance) per DPDP Act requirements.",
+      "Added 'Data Retention & Deletion' policy for both server-side and local data.",
+      "Added 'Children's Data' clause cross-referencing EULA eligibility requirements.",
+      "Added 'Data Breach' notification clause with flexible compliance wording.",
+      "Added 'Modification of This Policy' clause with Legal Changelog notification.",
+      "Enhanced 'Grievance Officer' section with escalation path to Data Protection Board of India."
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "revision": 2,
+    "title": "Comprehensive EULA Restructure",
+    "date": "June 27, 2026",
+    "type": "Minor",
+    "features": [
+      "Added Definitions section defining Application, License, Perpetual License, License Key, Major Version, Device, Soft Ban, Hard Ban, and Quarantine.",
+      "Added User Eligibility clause (18+ or parental consent) per Indian Contract Act requirements."
+    ],
+    "fixes": [
+      "Enhanced License Activation with explicit consent for license validation and Privacy Policy cross-reference.",
+      "Added Software Updates, Features & Future Premium Services section clarifying that existing features remain available, bug fixes are discretionary, and future premium features may require subscription."
+    ],
+    "security": [
+      "Added No Telemetry clause affirming local-first architecture and zero analytics collection."
+    ],
+    "legal": [
+      "Added Privacy & Data Processing cross-reference with single DPDP Act, 2023 acknowledgment.",
+      "Added Modification of Terms clause with Legal Changelog notification mechanism.",
+      "Enhanced Termination with survival clause for key sections.",
+      "Added Indemnification and Force Majeure clauses.",
+      "Added Grievance Redressal cross-reference to Privacy Policy.",
+      "Added Open Source Components reference to Open Source Notices.",
+      "Enhanced Entire Agreement clause to reference all companion legal documents (Privacy Policy, Refund Policy, AI Usage Policy, Open Source Notices)."
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "revision": 1,
+    "title": "Initial Publication",
+    "date": "June 27, 2026",
+    "type": "Major",
+    "features": [
+      "Published the initial combined Terms of Service & EULA document.",
+      "Published the Privacy Policy aligned with the Digital Personal Data Protection Act, 2023 (DPDP Act).",
+      "Published the AI Usage Policy & Content Disclaimer outlining usage bounds.",
+      "Published the Refund & Cancellation Policy outlining digital goods rules under the Consumer Protection Rules, 2020.",
+      "Published the Security Policy clarifying SQLite local-first storage boundaries.",
+      "Published Open Source Notices acknowledging compiler dependencies and third-party copyrights."
+    ],
+    "fixes": [],
+    "security": [],
+    "legal": []
+  }
+]

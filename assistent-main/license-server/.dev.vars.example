@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars for local Wrangler development (never commit .dev.vars)
+ADMIN_SECRET=dev-secret
+# Optional: run `npm run keygen` to generate a custom 64-char hex Ed25519 private key.
+# Leave unset in local dev to use the built-in deterministic test keypair.
+# PRIVATE_KEY=your_64_char_ed25519_private_key_hex

@@ -1,0 +1,28 @@
+<div class="markdown-body">
+<h1>Optional Licensing &amp; Self-Hosted Server</h1>
+<p>Megnix AI&#39;s open-source desktop core runs completely free on the local tier with no license key required. For developers and teams who want ready-made licensing infrastructure, the repository also includes a full <strong>Cloudflare Workers + D1 + Ed25519</strong> licensing server under <code>assistent-main/license-server</code>.</p>
+<h2>How the Licensing Architecture Works</h2>
+<ul>
+<li><strong>Ed25519 Signed Tokens</strong>: The Cloudflare Worker signs <code>LicensePayload</code> JSON payloads using an Ed25519 private key (<code>PRIVATE_KEY</code> secret). The Rust client verifies signatures offline via <code>ed25519-dalek</code>.</li>
+<li><strong>Hardware Footprint Binding</strong>: On Windows, the desktop client derives a SHA-256 fingerprint from Registry machine GUID, CPU info, and baseboard metadata without transmitting raw serials.</li>
+<li><strong>Admin Deck &amp; Trust Scoring</strong>: Supports issuing keys, soft bans, hard bans, quarantine banners, device transfers, and D1 audit logs.</li>
+</ul>
+<hr>
+<h2>Self-Hosting Quick Start</h2>
+<ol>
+<li>Navigate to <code>assistent-main/license-server</code> and run <code>npm install</code>.</li>
+<li>Generate a custom Ed25519 keypair:<pre><code class="language-bash">npm run keygen
+</code></pre>
+</li>
+<li>Set <code>PRIVATE_KEY</code> and <code>ADMIN_SECRET</code> via <code>.dev.vars</code> (local) or <code>wrangler secret put</code> (production), and configure <code>MEGNIX_LICENSE_API_URL</code> + <code>MEGNIX_LICENSE_PUBLIC_KEY</code> in the desktop app environment.</li>
+<li>Issue a test key from the admin dashboard and enter it under <strong>Settings &rarr; License &amp; Pro Upgrade</strong>.</li>
+</ol>
+<hr>
+<h2>Troubleshooting Self-Hosted Activation</h2>
+<h3>1. &quot;Invalid License Key&quot;</h3>
+<p>Verify the key exists in your Cloudflare D1 <code>licenses</code> table and its status is <code>active</code>.</p>
+<h3>2. &quot;Device Binding Limit Exceeded&quot;</h3>
+<p>Use the device transfer/reset controls in your self-hosted <code>license-server</code> admin dashboard to release the old hardware fingerprint.</p>
+<h3>3. &quot;Quarantine State&quot;</h3>
+<p>Occurs when the configured license server flags a device or verification fails after repeated retries. Check your Worker logs and D1 <code>devices</code> table.</p>
+</div>

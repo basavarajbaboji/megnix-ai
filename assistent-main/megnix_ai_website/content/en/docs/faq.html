@@ -1,0 +1,28 @@
+<div class="markdown-body">
+<h1>FAQ (Frequently Asked Questions)</h1>
+<p>Here are answers to the most common questions regarding Megnix AI&#39;s licensing, privacy model, and local execution runtime.</p>
+<h2>General</h2>
+<h3>Does Megnix AI require an internet connection?</h3>
+<p><strong>No</strong> for local workflows. Local models running via Ollama execute directly on your machine with no internet connection required. Internet access is only needed when calling external cloud AI APIs, OAuth productivity integrations, or an optional self-hosted license server.</p>
+<h3>Where is my chat history stored?</h3>
+<p>All chat transcripts, canvas visual files, persona categories, and markdown sessions are stored locally in an SQLite database file (<code>megnix.db</code>) on your disk. Megnix does not run cloud sync, which means your data belongs entirely to you.</p>
+<h3>What is the &quot;Quarantine&quot; state?</h3>
+<p>The Quarantine state is a security defense triggered if license verification timeouts occur or abnormal hardware modifications are detected. In this state, the app shows a banner warning and limits licensing operations while letting you retrieve or save your local databases.</p>
+<hr>
+<h2>Hardware &amp; Acceleration</h2>
+<h3>Do I need a dedicated graphics card?</h3>
+<p>While a dedicated GPU (NVIDIA/AMD via Ollama GPU offload) significantly accelerates tokens-per-second, it is <strong>not mandatory</strong>. Ollama can run quantized models on CPU and system RAM, though inference will be slower.</p>
+<h3>How does local inference run?</h3>
+<p>Megnix AI connects directly to a local <strong>Ollama</strong> server (<code>http://127.0.0.1:11434</code>) for open-weight models, plus local ONNX embeddings (<code>fastembed</code>) and optional local speech engines (Piper / Whisper).</p>
+<hr>
+<h2>Licensing &amp; Open Source</h2>
+<h3>Is Megnix AI open source?</h3>
+<p>Yes. The desktop app, <code>megnix_connect</code> mesh crates, Flutter mobile app, and Cloudflare Workers <code>license-server</code> are released under the MIT License. The desktop client runs free on the local tier without needing a license key.</p>
+<h3>How does the optional PRO Licensing Server work?</h3>
+<p>If you fork Megnix AI to ship a commercial app, you can deploy the included <code>license-server</code> on Cloudflare Workers with D1/KV and Ed25519 keys. Keys bind to a SHA-256 hardware fingerprint hash and can be revoked, transferred, or soft-banned from the admin dashboard.</p>
+<hr>
+<h2>AI Features &amp; Third-Party APIs</h2>
+<h3>Do I have to pay for third-party AI keys?</h3>
+<p>Yes. If you choose to configure Megnix AI with external APIs (like OpenAI or Anthropic), you are responsible for any usage fees charged directly by those providers. Megnix does not handle or cover API key billing.</p>
+
+</div>

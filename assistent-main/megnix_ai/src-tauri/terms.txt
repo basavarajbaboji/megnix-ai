@@ -1,0 +1,15 @@
+Megnix AI Source-Available License & Usage Notice
+
+Copyright (c) 2026 Basavaraj Baboji Ganoji (Megnix AI). All rights reserved.
+
+This Software is provided for personal use, local testing, evaluation, and upstream contribution to the official Megnix AI repository ONLY.
+
+Summary of Terms (see repository root LICENSE for full text):
+1. You may install, compile, and run the Software locally for personal use and testing.
+2. You may fork and modify the codebase solely for local testing or submitting Pull Requests back upstream.
+3. You may NOT redistribute binaries or modified forks to third parties, host the Software as a service, or use forks in commercial/production environments without explicit prior written permission from the Copyright Owner.
+
+Third-Party Services & Local AI Notice:
+- Local models (such as Ollama) run directly on your hardware.
+- External AI APIs and OAuth connectors require your own API keys or app credentials and are subject to each provider's terms and billing.
+- AI outputs may contain inaccuracies; verify generated commands, code, and actions before relying on them.

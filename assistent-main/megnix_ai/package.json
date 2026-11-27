@@ -1,0 +1,27 @@
+{
+  "name": "megnix-ai",
+  "private": true,
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:x64": "powershell -NoProfile -Command \"$env:CMAKE_GENERATOR='Visual Studio 17 2022'; tauri build --target x86_64-pc-windows-msvc\"",
+    "build:x86": "powershell -NoProfile -Command \"$env:CMAKE_GENERATOR='Visual Studio 17 2022'; tauri build --target i686-pc-windows-msvc --bundles nsis\"",
+    "build:all": "npm run build:x64 && npm run build:x86",
+    "build:dev": "tauri build --debug",
+    "build:clean": "tauri build",
+    "build:prod": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "instagram-private-api": "^1.46.1",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4"
+  }
+}

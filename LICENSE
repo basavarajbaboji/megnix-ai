@@ -1,0 +1,30 @@
+MEGNIX AI SOURCE-AVAILABLE LICENSE
+(Testing, Personal Use, and Upstream Contribution Only)
+
+Copyright (c) 2026 Basavaraj Baboji Ganoji (Megnix AI). All rights reserved.
+
+This Software (including source code, documentation, build scripts, and associated components in this repository) is made publicly visible solely for inspection, local testing, personal non-commercial use, and upstream contributions to this repository.
+
+1. PERMITTED USES
+Subject to full compliance with the restrictions in Section 2, you are granted a limited, non-exclusive, revocable, non-transferable, non-sublicensable license to:
+  (a) View, clone, and inspect the source code of the Software;
+  (b) Compile and run the Software locally on devices you own or directly control solely for personal use, evaluation, security research, or testing;
+  (c) Fork and modify the Software solely to test changes locally or submit Pull Requests / bug fixes back to the official upstream Megnix AI repository.
+
+2. STRICT RESTRICTIONS (NO REDISTRIBUTION OR PRODUCTION FORKS)
+Unless you have obtained separate prior written permission or a commercial license from the Copyright Owner, you MUST NOT:
+  (a) Distribute, redistribute, publish, release, sell, rent, lease, sublicense, or make available copies, binaries, installers, packages, or modified/unmodified forks of the Software to any third party;
+  (b) Use the Software, or any derivative/fork thereof, for commercial production deployments, enterprise/business production operations, or as a hosted, managed, or SaaS offering for third parties;
+  (c) Rebrand, repackage, or distribute a competing product or service built from all or any part of this codebase;
+  (d) Remove or alter any copyright, trademark, or license notices in the Software.
+
+3. CONTRIBUTIONS (INBOUND = UPSTREAM OWNERSHIP / LICENSE)
+By submitting any Pull Request, patch, issue suggestion, or modification to this repository ("Contribution"), you grant the Copyright Owner a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license to use, modify, distribute, and relicense your Contribution as part of Megnix AI under any license (including commercial licenses).
+
+4. TERMINATION
+Any violation of Section 2 immediately and automatically terminates all rights granted to you under this License.
+
+5. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For commercial licensing or redistribution inquiries, contact the Copyright Owner via the repository owner profile.

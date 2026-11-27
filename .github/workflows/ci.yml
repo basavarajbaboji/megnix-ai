@@ -1,0 +1,60 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  rust-connect:
+    name: Megnix Connect Tests
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: assistent-main/megnix_connect
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: assistent-main/megnix_connect
+      - name: Run workspace tests (skipping Win32 SendInput interactive desktop test)
+        run: cargo test --workspace -- --skip test_input_simulation_and_permission_gates
+
+  rust-desktop-check:
+    name: Megnix AI Desktop Check
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: assistent-main/megnix_ai/src-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: assistent-main/megnix_ai/src-tauri
+      - name: Check compilation & architecture tests
+        run: |
+          cargo check --lib --bins
+          cargo test --test architecture
+
+  license-server-and-website:
+    name: License Server & Website Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Typecheck & keygen check (license-server)
+        working-directory: assistent-main/license-server
+        run: |
+          npm ci
+          npm run typecheck
+          npm run keygen
+      - name: Build website
+        working-directory: assistent-main/megnix_ai_website
+        run: |
+          npm ci
+          npm run build

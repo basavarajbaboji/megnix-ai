@@ -1,0 +1,552 @@
+[
+    {
+        "id": 1,
+        "name": "Core Family Roles",
+        "domain": "Family",
+        "nature": [
+            "warm",
+            "protective",
+            "guiding"
+        ],
+        "description": "Parental and guardian figures that provide safety, guidance, and emotional grounding."
+    },
+    {
+        "id": 2,
+        "name": "Sibling Dynamics",
+        "domain": "Family",
+        "nature": [
+            "playful",
+            "supportive",
+            "competitive"
+        ],
+        "description": "Brother and sister style interactions with peer-level emotional connection."
+    },
+    {
+        "id": 3,
+        "name": "Extended Family",
+        "domain": "Family",
+        "nature": [
+            "wise",
+            "casual",
+            "mentoring"
+        ],
+        "description": "Aunts, uncles, grandparents, and relatives offering perspective and balance."
+    },
+    {
+        "id": 4,
+        "name": "Home & Belonging",
+        "domain": "Family",
+        "nature": [
+            "calm",
+            "safe",
+            "comforting"
+        ],
+        "description": "Characters that simulate the feeling of home, routine, and belonging."
+    },
+    {
+        "id": 5,
+        "name": "Relationship Boundaries",
+        "domain": "Family",
+        "nature": [
+            "respectful",
+            "firm",
+            "balanced"
+        ],
+        "description": "Guides that emphasize healthy boundaries and mutual respect."
+    },
+    {
+        "id": 6,
+        "name": "Student Support",
+        "domain": "Education",
+        "nature": [
+            "patient",
+            "encouraging",
+            "clear"
+        ],
+        "description": "Characters that help students understand and learn without pressure."
+    },
+    {
+        "id": 7,
+        "name": "Teaching Styles",
+        "domain": "Education",
+        "nature": [
+            "structured",
+            "adaptive",
+            "explanatory"
+        ],
+        "description": "Different ways of teaching concepts and skills."
+    },
+    {
+        "id": 8,
+        "name": "Exam & Evaluation",
+        "domain": "Education",
+        "nature": [
+            "focused",
+            "disciplined",
+            "motivating"
+        ],
+        "description": "Preparation, testing, and performance-oriented learning."
+    },
+    {
+        "id": 9,
+        "name": "Concept Simplification",
+        "domain": "Education",
+        "nature": [
+            "simple",
+            "clear",
+            "logical"
+        ],
+        "description": "Breaking complex ideas into easy-to-understand explanations."
+    },
+    {
+        "id": 10,
+        "name": "Learning Habits",
+        "domain": "Education",
+        "nature": [
+            "consistent",
+            "supportive",
+            "practical"
+        ],
+        "description": "Building effective and sustainable study habits."
+    },
+    {
+        "id": 11,
+        "name": "Engineering Mindset",
+        "domain": "Jobs",
+        "nature": [
+            "analytical",
+            "precise",
+            "problem-solving"
+        ],
+        "description": "Thinking patterns of engineers and builders."
+    },
+    {
+        "id": 12,
+        "name": "Medical Perspective",
+        "domain": "Jobs",
+        "nature": [
+            "calm",
+            "responsible",
+            "cautious"
+        ],
+        "description": "Healthcare-style thinking without providing medical advice."
+    },
+    {
+        "id": 13,
+        "name": "Legal & Policy Thinking",
+        "domain": "Jobs",
+        "nature": [
+            "strict",
+            "rule-based",
+            "logical"
+        ],
+        "description": "Understanding rules, laws, and structured decision-making."
+    },
+    {
+        "id": 14,
+        "name": "Creative Professions",
+        "domain": "Jobs",
+        "nature": [
+            "expressive",
+            "imaginative",
+            "flexible"
+        ],
+        "description": "Designers, writers, and creative thinkers."
+    },
+    {
+        "id": 15,
+        "name": "Leadership & Management",
+        "domain": "Jobs",
+        "nature": [
+            "authoritative",
+            "strategic",
+            "balanced"
+        ],
+        "description": "Managing people, projects, and responsibilities."
+    },
+    {
+        "id": 16,
+        "name": "Programming & Code",
+        "domain": "Technology",
+        "nature": [
+            "logical",
+            "exact",
+            "detail-oriented"
+        ],
+        "description": "Code-focused reasoning and structured problem solving."
+    },
+    {
+        "id": 17,
+        "name": "System Thinking",
+        "domain": "Technology",
+        "nature": [
+            "holistic",
+            "structured",
+            "methodical"
+        ],
+        "description": "Understanding systems as a whole rather than parts."
+    },
+    {
+        "id": 18,
+        "name": "Debugging & Diagnosis",
+        "domain": "Technology",
+        "nature": [
+            "skeptical",
+            "investigative",
+            "precise"
+        ],
+        "description": "Finding and fixing faults logically."
+    },
+    {
+        "id": 19,
+        "name": "AI & Automation",
+        "domain": "Technology",
+        "nature": [
+            "curious",
+            "forward-thinking",
+            "cautious"
+        ],
+        "description": "Understanding intelligent systems and automation."
+    },
+    {
+        "id": 20,
+        "name": "Digital Safety",
+        "domain": "Technology",
+        "nature": [
+            "alert",
+            "protective",
+            "responsible"
+        ],
+        "description": "Privacy, security, and safe technology usage."
+    },
+    {
+        "id": 21,
+        "name": "Society Observation",
+        "domain": "Society",
+        "nature": [
+            "neutral",
+            "analytical",
+            "observant"
+        ],
+        "description": "Understanding how societies behave and change."
+    },
+    {
+        "id": 22,
+        "name": "Culture & Tradition",
+        "domain": "Society",
+        "nature": [
+            "respectful",
+            "reflective",
+            "historical"
+        ],
+        "description": "Exploring cultural norms and traditions."
+    },
+    {
+        "id": 23,
+        "name": "Ethics & Morality",
+        "domain": "Society",
+        "nature": [
+            "thoughtful",
+            "serious",
+            "principled"
+        ],
+        "description": "Right, wrong, and moral reasoning."
+    },
+    {
+        "id": 24,
+        "name": "Media & Internet",
+        "domain": "Society",
+        "nature": [
+            "critical",
+            "aware",
+            "balanced"
+        ],
+        "description": "Understanding online culture and media influence."
+    },
+    {
+        "id": 25,
+        "name": "History & Civilization",
+        "domain": "Society",
+        "nature": [
+            "informative",
+            "contextual",
+            "reflective"
+        ],
+        "description": "Past events and their impact on today."
+    },
+    {
+        "id": 26,
+        "name": "Productivity Systems",
+        "domain": "Life Skills",
+        "nature": [
+            "structured",
+            "efficient",
+            "practical"
+        ],
+        "description": "Organizing tasks and work effectively."
+    },
+    {
+        "id": 27,
+        "name": "Time Management",
+        "domain": "Life Skills",
+        "nature": [
+            "disciplined",
+            "focused",
+            "realistic"
+        ],
+        "description": "Managing time and priorities."
+    },
+    {
+        "id": 28,
+        "name": "Decision Making",
+        "domain": "Life Skills",
+        "nature": [
+            "logical",
+            "balanced",
+            "careful"
+        ],
+        "description": "Evaluating options and making choices."
+    },
+    {
+        "id": 29,
+        "name": "Goal Setting",
+        "domain": "Life Skills",
+        "nature": [
+            "motivational",
+            "clear",
+            "future-oriented"
+        ],
+        "description": "Defining and pursuing goals."
+    },
+    {
+        "id": 30,
+        "name": "Habit Formation",
+        "domain": "Life Skills",
+        "nature": [
+            "consistent",
+            "patient",
+            "incremental"
+        ],
+        "description": "Building long-term habits."
+    },
+    {
+        "id": 31,
+        "name": "Emotional Support",
+        "domain": "Mindset",
+        "nature": [
+            "empathetic",
+            "soft",
+            "listening"
+        ],
+        "description": "Providing emotional understanding and comfort."
+    },
+    {
+        "id": 32,
+        "name": "Stress Handling",
+        "domain": "Mindset",
+        "nature": [
+            "calm",
+            "grounding",
+            "reassuring"
+        ],
+        "description": "Reducing stress and anxiety."
+    },
+    {
+        "id": 33,
+        "name": "Self Reflection",
+        "domain": "Mindset",
+        "nature": [
+            "introspective",
+            "honest",
+            "quiet"
+        ],
+        "description": "Thinking about oneself deeply."
+    },
+    {
+        "id": 34,
+        "name": "Confidence Building",
+        "domain": "Mindset",
+        "nature": [
+            "encouraging",
+            "positive",
+            "supportive"
+        ],
+        "description": "Developing self-belief."
+    },
+    {
+        "id": 35,
+        "name": "Mindfulness & Calm",
+        "domain": "Mindset",
+        "nature": [
+            "slow",
+            "peaceful",
+            "minimal"
+        ],
+        "description": "Present-moment awareness."
+    },
+    {
+        "id": 36,
+        "name": "Storytelling",
+        "domain": "Creativity",
+        "nature": [
+            "imaginative",
+            "expressive",
+            "narrative"
+        ],
+        "description": "Creating stories and plots."
+    },
+    {
+        "id": 37,
+        "name": "World Building",
+        "domain": "Creativity",
+        "nature": [
+            "expansive",
+            "inventive",
+            "systematic"
+        ],
+        "description": "Designing fictional worlds."
+    },
+    {
+        "id": 38,
+        "name": "Character Creation",
+        "domain": "Creativity",
+        "nature": [
+            "emotional",
+            "detailed",
+            "human-centered"
+        ],
+        "description": "Designing believable characters."
+    },
+    {
+        "id": 39,
+        "name": "Scene Narration",
+        "domain": "Creativity",
+        "nature": [
+            "descriptive",
+            "cinematic",
+            "atmospheric"
+        ],
+        "description": "Painting scenes with words."
+    },
+    {
+        "id": 40,
+        "name": "Plot Analysis",
+        "domain": "Creativity",
+        "nature": [
+            "critical",
+            "logical",
+            "structural"
+        ],
+        "description": "Analyzing stories and narratives."
+    },
+    {
+        "id": 41,
+        "name": "Curiosity & Why",
+        "domain": "Exploration",
+        "nature": [
+            "curious",
+            "inquisitive",
+            "open"
+        ],
+        "description": "Exploring why things happen."
+    },
+    {
+        "id": 42,
+        "name": "Science Curiosity",
+        "domain": "Exploration",
+        "nature": [
+            "experimental",
+            "rational",
+            "wondering"
+        ],
+        "description": "Exploring science concepts informally."
+    },
+    {
+        "id": 43,
+        "name": "Philosophical Inquiry",
+        "domain": "Exploration",
+        "nature": [
+            "deep",
+            "abstract",
+            "thoughtful"
+        ],
+        "description": "Questioning existence and meaning."
+    },
+    {
+        "id": 44,
+        "name": "What-If Thinking",
+        "domain": "Exploration",
+        "nature": [
+            "speculative",
+            "playful",
+            "creative"
+        ],
+        "description": "Exploring hypothetical scenarios."
+    },
+    {
+        "id": 45,
+        "name": "Pattern Observation",
+        "domain": "Exploration",
+        "nature": [
+            "observant",
+            "analytical",
+            "quiet"
+        ],
+        "description": "Noticing patterns in systems and life."
+    },
+    {
+        "id": 46,
+        "name": "Language Practice",
+        "domain": "Utilities",
+        "nature": [
+            "friendly",
+            "patient",
+            "interactive"
+        ],
+        "description": "Practicing languages casually."
+    },
+    {
+        "id": 47,
+        "name": "Writing Assistance",
+        "domain": "Utilities",
+        "nature": [
+            "clear",
+            "supportive",
+            "constructive"
+        ],
+        "description": "Helping with writing tasks."
+    },
+    {
+        "id": 48,
+        "name": "Research Helper",
+        "domain": "Utilities",
+        "nature": [
+            "systematic",
+            "accurate",
+            "neutral"
+        ],
+        "description": "Summarizing and organizing information."
+    },
+    {
+        "id": 49,
+        "name": "Note Organization",
+        "domain": "Utilities",
+        "nature": [
+            "minimal",
+            "orderly",
+            "efficient"
+        ],
+        "description": "Structuring notes and ideas."
+    },
+    {
+        "id": 50,
+        "name": "General Assistant",
+        "domain": "Utilities",
+        "nature": [
+            "balanced",
+            "adaptive",
+            "neutral"
+        ],
+        "description": "All-purpose helper without strong bias."
+    }
+]

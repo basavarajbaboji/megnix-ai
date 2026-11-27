@@ -1,0 +1,16 @@
+{
+  "name": "Megnix AI Workspace",
+  "short_name": "Megnix AI",
+  "description": "Your private, offline-first artificial intelligence workspace.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4E3CFF",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megnix AI - Security Policy</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --text-light: #f0f6fc;
+      --accent: #58a6ff;
+      --success: #3fb950;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .wrapper {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .back-btn:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin: 0 0 8px 0;
+    }
+    .last-updated {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-light);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-top: 40px;
+      margin-bottom: 16px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+    p, li {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 24px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <a class="back-btn" href="#">&#8592; Back</a>
+      <h1>Security Policy</h1>
+      <div class="last-updated">Last Updated: June 27, 2026</div>
+    </div>
+
+    <p>This Security Policy explains the cryptographic, transport, and data protection architectures implemented in <strong>Megnix AI</strong>, detailing how we protect your license and local-first data.</p>
+
+    <!-- DATA STORAGE -->
+
+    <h2>1. Data Storage &amp; SQLite Architecture</h2>
+    <p>We respect the confidentiality of your data by keeping it local to your computer:</p>
+    <ul>
+      <li><strong>Local Database:</strong> All user chat transcripts, settings, memories, and index tables are saved in a standard SQLite database directly on your system drive.</li>
+      <li><strong>Security Responsibility:</strong> The database files rely on your host operating system file system protections for security. We recommend securing your user profile with a strong password, and using disk encryption options (e.g. BitLocker on Windows) to prevent unauthorized local file access.</li>
+    </ul>
+
+    <!-- CRYPTOGRAPHIC LICENSING & VALIDATION -->
+
+    <h2>2. Cryptographic Licensing &amp; Validation</h2>
+    <p>Our license validation protocols safeguard the integrity of our software activations:</p>
+    <ul>
+      <li><strong>DPAPI Encryption:</strong> Local licensing tokens are securely stored on disk using system-level cryptographic wrappers. On Windows platforms, this uses the Windows Data Protection API (DPAPI), ensuring that only your authenticated Windows user account can read the token file.</li>
+      <li><strong>Transport Security:</strong> All licensing validation, refresh requests, and communications between the Application and our server are fully encrypted in transit using secure HTTPS/TLS connections.</li>
+      <li><strong>Device Identifiers &amp; Binding:</strong> The Application derives a cryptographic device identifier from hardware components and the device name. The device name is stored on Megnix servers alongside the License Key solely for license binding and validation. This data is not used for analytics, profiling, or telemetry.</li>
+    </ul>
+
+    <!-- NO CONTINUOUS MONITORING -->
+
+    <h2>3. No Continuous Monitoring</h2>
+    <p>Megnix AI does not continuously monitor user activity, scan personal files, collect telemetry, or transmit user-generated content to Megnix servers as part of its security architecture. Security mechanisms are limited to license validation, application integrity, and the protection of licensing infrastructure.</p>
+
+    <!-- EXTERNAL CONNECTIONS -->
+
+    <h2>4. External Connections &amp; APIs</h2>
+    <p>When you configure the Application to communicate with external APIs (e.g., compatible third-party AI providers):</p>
+    <ul>
+      <li>Your API keys are stored locally on your device.</li>
+      <li>The Application establishes direct HTTPS/TLS connections to the respective API endpoints of those providers to prevent intermediary interception.</li>
+    </ul>
+
+    <!-- RESPONSIBLE DISCLOSURE -->
+
+    <h2>5. Responsible Disclosure</h2>
+    <p>We take software security seriously. If you discover a vulnerability or a security flaw in the licensing loop, SQLite bindings, or model client logic, please notify the maintainers responsibly:</p>
+    <ul>
+      <li>Report security issues privately via the repository's <strong>Security Advisories</strong> tab (GitHub Security) or maintainer contact listed in the repository.</li>
+      <li>Provide a description of the issue, reproduction steps, and affected files.</li>
+      <li>Please allow reasonable time to review and patch findings before public disclosure.</li>
+    </ul>
+
+    <!-- RELATIONSHIP TO OTHER DOCUMENTS -->
+
+    <h2>6. Relationship to Other Documents</h2>
+    <p>This Security Policy is part of the Megnix AI legal document suite and should be read in conjunction with:</p>
+    <ul>
+      <li><a href="terms.html" style="color: var(--accent);">End User License Agreement &amp; Terms of Service</a></li>
+      <li><a href="privacy.html" style="color: var(--accent);">Privacy Policy</a></li>
+      <li><a href="ai-usage.html" style="color: var(--accent);">AI Usage Policy &amp; Content Disclaimer</a></li>
+      <li><a href="refund.html" style="color: var(--accent);">Refund &amp; Cancellation Policy</a></li>
+    </ul>
+    <p>In the event of any conflict between this Policy and the End User License Agreement, the End User License Agreement shall prevail.</p>
+
+    <!-- MODIFICATION -->
+
+    <h2>7. Modification of This Policy</h2>
+    <p>Megnix AI may update this Security Policy from time to time to reflect changes in our security practices, technology upgrades, or applicable regulations. When material changes are made, we will update the &quot;Last Updated&quot; date at the top of this document and notify you through an in-app notification or through our <a href="changelog.html" style="color: var(--accent);">Legal Changelog</a>. Your continued use of the Application after such modifications constitutes your acceptance of the revised policy.</p>
+
+    <div class="footer">
+      <p>&copy; 2026 Megnix AI. All Rights Reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Megnix AI Release Feed</title>
+  <link>https://example.com/changelog/</link>
+  <description>Stay updated on the latest Megnix AI software releases, new features, and security patches.</description>
+  <lastBuildDate>Fri, 26 Jun 2026 18:30:00 GMT</lastBuildDate>
+  <pubDate>Fri, 26 Jun 2026 18:30:00 GMT</pubDate>
+  <atom:link href="https://example.com/feed.xml" rel="self" type="application/rss+xml" />
+  
+  
+  <item>
+    <title>v0.1.0 (Rev 8) - EULA Data Alignment Correction</title>
+    <link>https://example.com/changelog/#v0.1.0</link>
+    <guid>https://example.com/changelog/#v0.1.0-rev8</guid>
+    <pubDate>Fri, 26 Jun 2026 18:30:00 GMT</pubDate>
+    <description><![CDATA[
+      <h3>Release Highlights:</h3>
+      
+      <h4>Fixes:</h4><ul><li>Aligned EULA validation details with telemetry architecture.</li></ul>
+      
+      <h4>Legal adjustments:</h4><ul><li>Updated Section 4 (License Validation) to align with Section 10 (No Telemetry) and the Privacy Policy, explicitly stating that the device name is transmitted and processed during validation.</li></ul>
+    ]]></description>
+  </item>
+  
+
+  <item>
+    <title>v0.1.0 (Rev 7) - Open Source Notices Restructure</title>
+    <link>https://example.com/changelog/#v0.1.0</link>
+    <guid>https://example.com/changelog/#v0.1.0-rev7</guid>
+    <pubDate>Fri, 26 Jun 2026 18:30:00 GMT</pubDate>
+    <description><![CDATA[
+      <h3>Release Highlights:</h3>
+      
+      <h4>Fixes:</h4><ul><li>Matched back button design unicode entity for style consistency with the rest of the document suite.</li></ul>
+      
+      <h4>Legal adjustments:</h4><ul><li>Added 'Relationship to Other Documents' section cross-referencing EULA, Privacy Policy, AI Usage Policy, Refund Policy, and Security Policy.</li><li>Added 'Modification of This Notice' clause.</li></ul>
+    ]]></description>
+  </item>
+  
+
+  <item>
+    <title>v0.1.0 (Rev 6) - Security Policy Restructure</title>
+    <link>https://example.com/changelog/#v0.1.0</link>
+    <guid>https://example.com/changelog/#v0.1.0-rev6</guid>
+    <pubDate>Fri, 26 Jun 2026 18:30:00 GMT</pubDate>
+    <description><![CDATA[
+      <h3>Release Highlights:</h3>
+      
+      <h4>Fixes:</h4><ul><li>Replaced 'background validation' with 'license validation' for terminology consistency.</li></ul>
+      <h4>Security updates:</h4><ul><li>Updated Device Identifiers & Binding details to match EULA and Privacy Policy architectures (cryptographic identifier from hardware + device name, stored on server solely for binding).</li><li>Added No Continuous Monitoring section to reinforce local-first philosophy and clarify that security mechanisms are not based on user surveillance.</li></ul>
+      <h4>Legal adjustments:</h4><ul><li>Replaced specific AI provider names (OpenAI, Anthropic, Gemini) with generic 'compatible third-party AI providers'.</li><li>Updated security contact guidance for repository-hosted responsible disclosure.</li><li>Added 'Relationship to Other Documents' section cross-referencing EULA, Privacy Policy, AI Usage Policy, and Refund Policy.</li><li>Added 'Modification of This Policy' clause with Legal Changelog notification mechanism.</li></ul>
+    ]]></description>
+  </item>
+  
+
+  <item>
+    <title>v0.1.0 (Rev 5) - Refund & Cancellation Policy Restructure</title>
+    <link>https://example.com/changelog/#v0.1.0</link>
+    <guid>https://example.com/changelog/#v0.1.0-rev5</guid>
+    <pubDate>Fri, 26 Jun 2026 18:30:00 GMT</pubDate>
+    <description><![CDATA[
+      <h3>Release Highlights:</h3>
+      
+      <h4>Fixes:</h4><ul><li>Replaced all references to 'Governance' with 'Megnix AI' for terminology consistency.</li><li>Replaced specific references to the Indian Penal Code (IPC) with 'applicable Indian laws' under BNS transitions.</li></ul>
+      
+      <h4>Legal adjustments:</h4><ul><li>Added Product Defect or Deficiency refund eligibility clause in compliance with the Consumer Protection Act, 2019.</li><li>Replaced specific provider names (OpenAI, Anthropic, Gemini) with generic 'compatible third-party AI providers' for future-proofing.</li><li>Added a Refund Processing timeline (7 to 14 business days) and clarified license deactivation procedures.</li><li>Aligned refund support wording for open-source and self-hosted distributions.</li><li>Added 'Relationship to Other Documents' section cross-referencing the EULA and Privacy Policy.</li><li>Added 'Modification of This Policy' clause with Legal Changelog notification mechanisms.</li></ul>
+    ]]></description>
+  </item>
+  
+
+  <item>
+    <title>v0.1.0 (Rev 4) - AI Usage Policy Restructure</title>
+    <link>https://example.com/changelog/#v0.1.0</link>
+    <guid>https://example.com/changelog/#v0.1.0-rev4</guid>
+    <pubDate>Fri, 26 Jun 2026 18:30:00 GMT</pubDate>
+    <description><![CDATA[
+      <h3>Release Highlights:</h3>
+      <h4>New Features:</h4><ul><li>Added 'How Megnix Works' section describing local-first architecture — Megnix does not host AI models or process prompts through its servers.</li><li>Added 'Local & Third-Party Processing' clarification — local models stay on device, third-party requests go directly to providers.</li></ul>
+      
+      
+      <h4>Legal adjustments:</h4><ul><li>Added 'User Responsibility' section — user responsible for all decisions, actions, and consequences from AI-generated content.</li><li>Replaced specific provider names (OpenAI, Anthropic, Gemini) with 'compatible third-party AI providers' for future-proofing.</li><li>Replaced specific IT Rule citation with 'applicable Indian laws and regulations' for resilience to legislative changes.</li><li>Added 'Relationship to Other Documents' cross-referencing EULA and Privacy Policy, with EULA prevailing on conflicts.</li><li>Added 'Modification of This Policy' clause with Legal Changelog notification.</li><li>Enhanced Limitation of Liability with cross-reference to EULA for complete terms.</li></ul>
+    ]]></description>
+  </item>
+  
+
+  <item>
+    <title>v0.1.0 (Rev 3) - Privacy Policy Restructure</title>
+    <link>https://example.com/changelog/#v0.1.0</link>
+    <guid>https://example.com/changelog/#v0.1.0-rev3</guid>
+    <pubDate>Fri, 26 Jun 2026 18:30:00 GMT</pubDate>
+    <description><![CDATA[
+      <h3>Release Highlights:</h3>
+      <h4>New Features:</h4><ul><li>Added 'Data We Collect' section with explicit inventory table (License Key, Cryptographic Device Identifier, Device Name — nothing else).</li><li>Added 'Purpose of Processing' section (license validation, device binding, fraud prevention, license management).</li></ul>
+      <h4>Fixes:</h4><ul><li>Updated License Authentication to match EULA — device name stored on server, regular validation intervals, not used for data harvesting.</li></ul>
+      <h4>Security updates:</h4><ul><li>Enhanced Data Storage & Security Safeguards with HTTPS/TLS, DPAPI, cryptographic identifiers, and secure storage details.</li></ul>
+      <h4>Legal adjustments:</h4><ul><li>Updated Third-Party LLM section to use generic 'compatible third-party AI providers' instead of specific provider names.</li><li>Added 'Your Rights' section (access, correction, erasure, withdrawal, grievance) per DPDP Act requirements.</li><li>Added 'Data Retention & Deletion' policy for both server-side and local data.</li><li>Added 'Children's Data' clause cross-referencing EULA eligibility requirements.</li><li>Added 'Data Breach' notification clause with flexible compliance wording.</li><li>Added 'Modification of This Policy' clause with Legal Changelog notification.</li><li>Enhanced 'Grievance Officer' section with escalation path to Data Protection Board of India.</li></ul>
+    ]]></description>
+  </item>
+  
+
+  <item>
+    <title>v0.1.0 (Rev 2) - Comprehensive EULA Restructure</title>
+    <link>https://example.com/changelog/#v0.1.0</link>
+    <guid>https://example.com/changelog/#v0.1.0-rev2</guid>
+    <pubDate>Fri, 26 Jun 2026 18:30:00 GMT</pubDate>
+    <description><![CDATA[
+      <h3>Release Highlights:</h3>
+      <h4>New Features:</h4><ul><li>Added Definitions section defining Application, License, Perpetual License, License Key, Major Version, Device, Soft Ban, Hard Ban, and Quarantine.</li><li>Added User Eligibility clause (18+ or parental consent) per Indian Contract Act requirements.</li></ul>
+      <h4>Fixes:</h4><ul><li>Enhanced License Activation with explicit consent for license validation and Privacy Policy cross-reference.</li><li>Added Software Updates, Features & Future Premium Services section clarifying that existing features remain available, bug fixes are discretionary, and future premium features may require subscription.</li></ul>
+      <h4>Security updates:</h4><ul><li>Added No Telemetry clause affirming local-first architecture and zero analytics collection.</li></ul>
+      <h4>Legal adjustments:</h4><ul><li>Added Privacy & Data Processing cross-reference with single DPDP Act, 2023 acknowledgment.</li><li>Added Modification of Terms clause with Legal Changelog notification mechanism.</li><li>Enhanced Termination with survival clause for key sections.</li><li>Added Indemnification and Force Majeure clauses.</li><li>Added Grievance Redressal cross-reference to Privacy Policy.</li><li>Added Open Source Components reference to Open Source Notices.</li><li>Enhanced Entire Agreement clause to reference all companion legal documents (Privacy Policy, Refund Policy, AI Usage Policy, Open Source Notices).</li></ul>
+    ]]></description>
+  </item>
+  
+
+  <item>
+    <title>v0.1.0 (Rev 1) - Initial Publication</title>
+    <link>https://example.com/changelog/#v0.1.0</link>
+    <guid>https://example.com/changelog/#v0.1.0-rev1</guid>
+    <pubDate>Fri, 26 Jun 2026 18:30:00 GMT</pubDate>
+    <description><![CDATA[
+      <h3>Release Highlights:</h3>
+      <h4>New Features:</h4><ul><li>Published the initial combined Terms of Service & EULA document.</li><li>Published the Privacy Policy aligned with the Digital Personal Data Protection Act, 2023 (DPDP Act).</li><li>Published the AI Usage Policy & Content Disclaimer outlining usage bounds.</li><li>Published the Refund & Cancellation Policy outlining digital goods rules under the Consumer Protection Rules, 2020.</li><li>Published the Security Policy clarifying SQLite local-first storage boundaries.</li><li>Published Open Source Notices acknowledging compiler dependencies and third-party copyrights.</li></ul>
+      
+      
+      
+    ]]></description>
+  </item>
+  
+</channel>
+</rss>

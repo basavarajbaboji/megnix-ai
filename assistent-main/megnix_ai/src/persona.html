@@ -1,0 +1,369 @@
+  <!-- Persona AI Panel -->
+  <div id="character-ai-panel" class="ca-panel">
+    <div id="ca-background" class="ca-background"></div>
+
+    <div class="ca-shell">
+      <section id="ca-screen-select" class="ca-screen active">
+        <aside class="ca-sidebar" style="background: #121214 !important; border-right: 1px solid rgba(255,255,255,0.05) !important;">
+          <!-- Header (Logo) -->
+          <div class="ca-panel-header" style="padding-bottom: 12px; margin-bottom: 8px; width: 100%;">
+            <div id="ca-nav-header-link" style="display: flex; align-items: center; gap: 8px; width: 100%; cursor: pointer;">
+              <h2 style="font-size: 18px; font-weight: 700; margin: 0; color: #ffffff;">(megnix.ai)</h2>
+            </div>
+            <button id="ca-discover-close-btn" class="ca-close-btn" type="button" title="Close Persona AI"
+              style="width: 28px; height: 28px; border-radius: 6px; font-size: 11px; background: transparent; border: none; color: #8b949e; cursor: pointer;">✕</button>
+          </div>
+
+          <!-- Clean, functional sidebar navigation (Character.ai style) -->
+          <div class="ca-sidebar-navigation" style="display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 8px;">
+            <!-- Hidden Nav elements for main.js compatibility -->
+            <div style="display: none;">
+              <button id="ca-nav-discover" class="ca-nav-btn active" type="button"></button>
+              <button id="ca-nav-search" class="ca-nav-btn" type="button"></button>
+            </div>
+
+            <!-- + Create Button -->
+            <button id="ca-add-btn-large" class="create-persona-btn" type="button" 
+              style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" style="vertical-align: middle;">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Create
+            </button>
+
+            <!-- Discover/All Personas Link -->
+            <button class="ca-sidebar-item active" type="button" id="ca-nav-personas-link" 
+              style="display: flex; align-items: center; width: 100%; cursor: pointer;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="margin-right: 8px; vertical-align: middle;">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+              </svg>
+              Discover
+            </button>
+
+            <!-- Search input container -->
+            <div class="ca-sidebar-search-container" style="position: relative; width: 100%; margin-top: 4px;">
+              <svg class="ca-sidebar-search-icon" viewBox="0 0 24 24" fill="none" stroke="#8b949e" stroke-width="2" 
+                style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px;">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input id="ca-discover-search" class="ca-search-input" type="search" placeholder="Search"
+                autocomplete="off" autocorrect="off" autocapitalize="off" 
+                style="width: 100%; padding: 10px 14px 10px 38px; background: #202024; border: 1px solid rgba(255,255,255,0.05); color: #ffffff; border-radius: 20px; font-size: 13px; outline: none;" />
+            </div>
+
+            <!-- Recents Section -->
+            <div id="ca-recents-section" style="display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 14px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 6px;">
+                <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #8b949e; font-weight: 600;">Recents</span>
+                <button id="ca-clear-recents-btn" class="ca-clear-recents-btn" type="button" title="Clear all recent chats" style="display: none;">Clear All</button>
+              </div>
+              <div id="ca-recent-list" style="display: flex; flex-direction: column; gap: 4px; width: 100%; overflow-y: auto; max-height: 250px;">
+                <!-- Recent cards dynamically populated here -->
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="ca-discover-main">
+          <div class="ca-discover-topbar">
+            <div>
+              <div class="ca-topbar-badge">🎭 Interactive Story & Character Studio</div>
+              <h3 style="font-size: 26px; font-weight: 700; color: #f0f6fc; margin: 4px 0 2px; letter-spacing: -0.02em;">Persona Universe</h3>
+              <p style="color: #8b949e; font-size: 13.5px; margin: 0;">Step into live storylines, legendary historical figures, witty companions, and elite mentors.</p>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <input type="file" id="ca-import-file-input" accept=".json" hidden />
+              <button id="ca-import-card-btn" class="ca-secondary-btn" type="button" style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 13px;">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Import Card
+              </button>
+            </div>
+          </div>
+          <div id="ca-discover-hero" class="ca-discover-hero"></div>
+          <div id="ca-category-chips" class="ca-category-chips"></div>
+          <div id="ca-discover-content" class="ca-discover-content"></div>
+
+        </main>
+      </section>
+
+      <section id="ca-screen-chat" class="ca-screen">
+        <aside class="ca-chat-sidebar">
+          <div class="ca-chat-sidebar-top">
+            <button id="ca-back-btn" class="ca-back-btn" type="button" title="Back to personas">←</button>
+
+            <div class="ca-chat-sidebar-card">
+              <div class="ca-chat-avatar">
+                <span id="ca-chat-avatar-emoji" class="ca-chat-avatar-emoji">🎭</span>
+                <img id="ca-chat-avatar-img" class="ca-chat-avatar-img" alt="Persona avatar" />
+              </div>
+              <div class="ca-chat-meta">
+                <div id="ca-chat-name" class="ca-chat-name">Persona AI</div>
+                <div id="ca-chat-desc" class="ca-chat-desc">Select a persona to begin chatting.</div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 6px; width: 100%; margin-top: 8px;">
+              <button id="ca-edit-char-btn" class="ca-secondary-btn" type="button" style="flex: 1;">Edit Persona</button>
+              <button id="ca-export-char-btn" class="ca-secondary-btn" type="button" title="Export Persona Card as JSON" style="padding: 6px 10px;">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="ca-chat-sidebar-section">
+            <span class="ca-chat-strip-label">Conversation</span>
+            <span id="ca-chat-strip-summary" class="ca-chat-strip-summary">Switch sessions or start a fresh thread
+              without leaving this persona.</span>
+            <div id="ca-session-container" class="ca-session-container"></div>
+          </div>
+        </aside>
+
+        <div class="ca-chat-area">
+          <div id="ca-chat-header" class="ca-chat-header">
+            <div class="ca-chat-header-copy">
+              <span class="ca-chat-strip-label">Workspace</span>
+              <span class="ca-chat-header-note">Shared persona session</span>
+            </div>
+
+            <div class="ca-chat-controls">
+              <select id="ca-chat-model-select" class="ca-model-select">
+                <option value="">Loading models...</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ca-chat-history" class="ca-chat-history"></div>
+          <div id="ca-typing" class="ca-typing"></div>
+
+          <div class="ca-composer">
+            <textarea id="ca-chat-input" rows="1" placeholder="Select a persona to start chatting..." disabled
+              autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+            <button id="ca-send-btn" class="ca-primary-btn ca-action-btn state-idle" type="button" disabled
+              aria-label="Send message" title="Send message">
+              <svg class="icon-send" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+              <svg class="icon-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Persona Editor Modal -->
+  <div id="character-edit-modal" class="ca-modal">
+    <div class="ca-modal-card">
+      <div class="ca-modal-header">
+        <div>
+          <div class="ca-kicker">PERSONA STUDIO</div>
+          <h3 id="character-modal-title">Create Persona</h3>
+        </div>
+        <button id="character-modal-close" class="ca-close-btn" type="button" title="Close editor">✕</button>
+      </div>
+
+      <div class="ca-modal-body">
+        <!-- Ask AI Autonomous Persona Builder -->
+        <div class="ca-ask-ai-panel">
+          <div class="ca-ask-ai-header">
+            <div class="ca-ask-ai-title-wrap">
+              <span class="ca-ask-ai-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                </svg>
+                Autonomous Creation
+              </span>
+              <h4 class="ca-ask-ai-title">Ask AI to Build Persona</h4>
+            </div>
+            <span class="ca-ask-ai-hint">Describe an idea or trope — AI will autonomously craft the profile, lore, greeting & traits</span>
+          </div>
+
+          <div class="ca-ask-ai-input-row">
+            <div class="ca-ask-ai-input-container">
+              <input id="ca-ask-ai-prompt" type="text" placeholder="e.g. A cynical 1940s detective in neon Neo-Chicago solving android crimes..." autocomplete="off" />
+              <button id="ca-ask-ai-btn" type="button" class="ca-ask-ai-btn" title="Generate persona autonomously">
+                <span id="ca-ask-ai-spinner" class="ca-ask-ai-spinner hidden"></span>
+                <span id="ca-ask-ai-btn-text">Generate Persona</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ca-ask-ai-footer">
+            <div class="ca-ask-ai-chips">
+              <span class="ca-ask-ai-chips-label">Quick Ideas:</span>
+              <div id="ca-ask-ai-chips-list" class="ca-ask-ai-chips-list">
+                <button type="button" class="ca-ask-ai-chip" data-prompt="A cynical 1940s noir detective who solves crimes in rainy Neo-Chicago">🕵️ Noir Detective</button>
+                <button type="button" class="ca-ask-ai-chip" data-prompt="A rebellious cybernetic medic in 2099 running an underground clinic">💉 Cyber Medic</button>
+                <button type="button" class="ca-ask-ai-chip" data-prompt="An ancient wandering samurai who speaks in haikus and protects forgotten shrines">⚔️ Ronin Sage</button>
+                <button type="button" class="ca-ask-ai-chip" data-prompt="An eccentric interstellar cartographer mapping abandoned alien ruins">🚀 Star Navigator</button>
+              </div>
+              <button id="ca-ask-ai-more-btn" type="button" class="ca-ask-ai-more-btn" title="Cycle more ideas">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                </svg>
+                <span>More</span>
+              </button>
+            </div>
+            <div id="ca-ask-ai-status" class="ca-ask-ai-status"></div>
+          </div>
+        </div>
+
+        <!-- 1. Persona Identity (Avatar + Core Metadata) -->
+        <div class="ca-form-grid" style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; margin-bottom: 20px; align-items: start;">
+          
+          <!-- Avatar Column -->
+          <div class="ca-field" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <label style="align-self: flex-start;">Portrait Art</label>
+            <div id="avatar-dropzone" class="ca-avatar-dropzone" style="width: 100%; aspect-ratio: 1; border-radius: 16px; border: 2px dashed rgba(255,255,255,0.15); background: rgba(255,255,255,0.02); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; cursor: pointer; transition: all 0.2s ease;">
+              <div id="avatar-preview" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #8b949e; text-align: center; padding: 12px;">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span style="font-size: 11px; font-weight: 500;">Click or drop image</span>
+              </div>
+              <img id="avatar-image-preview" alt="Avatar preview" style="display: none; width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;" />
+            </div>
+
+            <input id="avatar-image-input" type="file" accept="image/*" hidden />
+            <button id="upload-image-btn" class="ca-secondary-btn" type="button" style="width: 100%; font-size: 11.5px; padding: 6px; border-radius: 8px;">Browse Image</button>
+            
+            <div style="display: flex; gap: 4px; width: 100%; margin-top: 2px;">
+              <input id="avatar-url-input" type="url" placeholder="Or paste image URL..." style="flex: 1; min-width: 0; padding: 6px 8px; font-size: 11px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; color: #fff; outline: none;" />
+              <button id="avatar-url-apply-btn" type="button" class="ca-secondary-btn" style="padding: 6px 8px; font-size: 11px; border-radius: 6px;">Set</button>
+            </div>
+          </div>
+
+          <!-- Basic Info Column -->
+          <div class="ca-fields-stack" style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="ca-field">
+              <label for="character-name">Persona Name <span style="color: #ef4444;">*</span></label>
+              <input id="character-name" type="text" placeholder="e.g. Aria, Detective Rathore, Chanakya..." autocomplete="off" autocorrect="off" autocapitalize="off" />
+            </div>
+
+            <div class="ca-field">
+              <label for="character-description">Short Tagline / Hook <span style="color: #ef4444;">*</span></label>
+              <input id="character-description" type="text" placeholder="e.g. A sharp-witted netrunner navigating the neon underbelly of Neo-Tokyo" autocomplete="off" autocorrect="off" autocapitalize="off" />
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div class="ca-field">
+                <label for="character-tags">Tags & Tropes</label>
+                <input id="character-tags" type="text" placeholder="e.g. Cyberpunk, RPG, Mystery" autocomplete="off" autocorrect="off" autocapitalize="off" />
+              </div>
+
+              <div class="ca-field">
+                <label for="character-category-select">Category</label>
+                <select id="character-category-select" class="ca-select" style="width: 100%; background: #161820; color: var(--text-primary); border: 1px solid rgba(255,255,255,0.1); padding: 10px 12px; border-radius: 12px; font-size: 13px;">
+                  <option value="50">Utilities / General</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Storyline & Prompt Definition -->
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;">
+          <div class="ca-field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="character-greeting">Opening Greeting (First Message) <span style="color: #ef4444;">*</span></label>
+              <span style="font-size: 11px; color: #8b949e;">The opening scene message when conversation starts</span>
+            </div>
+            <textarea id="character-greeting" rows="3" placeholder="e.g. *Rain beats against the neon window pane.* 'You finally made it. Did anyone follow you?'" autocomplete="off" autocorrect="off" autocapitalize="off" style="width: 100%; padding: 10px 12px; font-size: 13px;"></textarea>
+          </div>
+
+          <div class="ca-field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="character-prompt">Personality, Lore & System Prompt <span style="color: #ef4444;">*</span></label>
+              <span style="font-size: 11px; color: #8b949e;">Defines background, tone, constraints, and speaking style</span>
+            </div>
+            <textarea id="character-prompt" rows="8" placeholder="You are Aria, a cynical yet fiercely loyal hacker in 2088. You speak in concise, tech-savvy sentences and keep emotional guard up. Never break character." autocomplete="off" autocorrect="off" autocapitalize="off" style="width: 100%; padding: 10px 12px; font-size: 13px;"></textarea>
+          </div>
+        </div>
+
+        <!-- 3. Advanced Settings (Voice & Sliders) Collapsible Accordion -->
+        <details class="ca-advanced-accordion" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 12px 16px; margin-top: 10px;">
+          <summary style="font-size: 12.5px; font-weight: 600; color: #cbd5e1; cursor: pointer; user-select: none;">
+            ⚙️ Advanced Voice, Behavior & TTS Tuning
+          </summary>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05);">
+            <div class="ca-field">
+              <label for="character-tts-engine">TTS Engine</label>
+              <select id="character-tts-engine" class="ca-select" style="width: 100%; background: #161820; color: var(--text-primary); border: 1px solid rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 10px; font-size: 12.5px;">
+                <option value="">System Default</option>
+                <option value="windows">Windows TTS</option>
+                <option value="edge">Edge TTS (Cloud Neural)</option>
+                <option value="piper">Piper (Local)</option>
+                <option value="onnx">ONNX Runtime (DirectML)</option>
+              </select>
+            </div>
+
+            <div class="ca-field">
+              <label for="character-tts-voice">TTS Voice Name</label>
+              <input id="character-tts-voice" type="text" placeholder="e.g. David, Zira, en-US-AriaNeural" autocomplete="off" autocorrect="off" autocapitalize="off" style="padding: 8px 12px; font-size: 12.5px;" />
+            </div>
+
+            <div class="ca-field">
+              <div style="display: flex; justify-content: space-between;">
+                <label for="character-tts-speed">Voice Speed</label>
+                <span id="character-tts-speed-val" style="font-size: 12px; color: var(--text-secondary);">1.0x</span>
+              </div>
+              <input id="character-tts-speed" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="settings-slider" style="width: 100%; margin-top: 4px;" />
+            </div>
+
+            <div class="ca-field">
+              <div style="display: flex; justify-content: space-between;">
+                <label for="character-tts-pitch">Voice Pitch</label>
+                <span id="character-tts-pitch-val" style="font-size: 12px; color: var(--text-secondary);">1.0</span>
+              </div>
+              <input id="character-tts-pitch" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="settings-slider" style="width: 100%; margin-top: 4px;" />
+            </div>
+
+            <div class="ca-field">
+              <div style="display: flex; justify-content: space-between;">
+                <label for="character-traits-verbosity">Verbosity (Response Length)</label>
+                <span id="character-traits-verbosity-val" style="font-size: 12px; color: var(--text-secondary);">0.75</span>
+              </div>
+              <input id="character-traits-verbosity" type="range" min="0.0" max="1.0" step="0.05" value="0.75" class="settings-slider" style="width: 100%; margin-top: 4px;" />
+            </div>
+
+            <div class="ca-field">
+              <div style="display: flex; justify-content: space-between;">
+                <label for="character-traits-creativity">Creativity (Temperature)</label>
+                <span id="character-traits-creativity-val" style="font-size: 12px; color: var(--text-secondary);">0.50</span>
+              </div>
+              <input id="character-traits-creativity" type="range" min="0.0" max="1.0" step="0.05" value="0.50" class="settings-slider" style="width: 100%; margin-top: 4px;" />
+            </div>
+
+            <div class="ca-field">
+              <div style="display: flex; justify-content: space-between;">
+                <label for="character-traits-humor">Humor & Banter</label>
+                <span id="character-traits-humor-val" style="font-size: 12px; color: var(--text-secondary);">0.20</span>
+              </div>
+              <input id="character-traits-humor" type="range" min="0.0" max="1.0" step="0.05" value="0.20" class="settings-slider" style="width: 100%; margin-top: 4px;" />
+            </div>
+
+            <div class="ca-field" id="character-version-rollback-section">
+              <label>Version Rollback</label>
+              <div style="display: flex; gap: 6px; margin-top: 4px;">
+                <select id="character-version-select" class="ca-select" style="flex: 1; background: #161820; color: var(--text-primary); border: 1px solid rgba(255,255,255,0.1); padding: 6px 10px; border-radius: 8px; font-size: 11.5px;">
+                  <option value="">No edit history</option>
+                </select>
+                <button id="character-rollback-btn" class="ca-secondary-btn" type="button" style="padding: 6px 12px; font-size: 11.5px;">Rollback</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="ca-modal-footer">
+        <button id="character-delete-btn" class="ca-danger-btn hidden" type="button">Delete Persona</button>
+        <div class="ca-modal-actions" style="display: flex; gap: 8px;">
+          <button id="character-cancel-btn" class="ca-secondary-btn" type="button">Cancel</button>
+          <button id="character-save-btn" class="create-persona-btn" type="button" style="padding: 8px 20px;">Save Persona</button>
+        </div>
+      </div>
+    </div>
+  </div>

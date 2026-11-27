@@ -1,0 +1,22 @@
+{
+  "name": "megnix-ai-license-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --ip 127.0.0.1",
+    "deploy": "wrangler deploy",
+    "db:setup": "wrangler d1 execute megnix-license-db --local --file=./schema.sql",
+    "keygen": "node ./scripts/keygen.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^4.2.0",
+    "@noble/curves": "^1.4.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240405.0",
+    "typescript": "^5.4.4",
+    "wrangler": "^3.50.0"
+  }
+}

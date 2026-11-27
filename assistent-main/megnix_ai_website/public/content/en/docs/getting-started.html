@@ -1,0 +1,36 @@
+<div class="markdown-body">
+<h1>Getting Started</h1>
+<p>Welcome to <strong>Megnix AI</strong>, your personal, local-first artificial intelligence workspace. This guide will help you understand the architecture of Megnix AI and walk you through setting up your workspace for the first time.</p>
+<h2>What is Megnix AI?</h2>
+<p>Megnix AI is an open-source Windows desktop client built with Rust and Tauri v2 to run local Large Language Models (via Ollama) and BYOK cloud providers alongside MCP tools, Windows automation, and an E2E encrypted mobile companion.</p>
+<pre><code class="language-mermaid">graph TD
+    User([User Prompt]) --&gt; Workspace[Megnix Tauri Workspace]
+    Workspace --&gt; Core{Megnix Rust Core}
+    Core --&gt;|Local HTTP| Local[Ollama Local Runtime]
+    Core --&gt;|OS Keyring Key| ThirdParty[Compatible Cloud APIs]
+    Core --&gt;|E2E Relay| Mobile[Megnix Connect / Flutter]
+    Core --&gt; DB[(Local SQLite Database)]
+</code></pre>
+<hr>
+<h2>Core Pillars</h2>
+<h3>1. Privacy by Default</h3>
+<p>All conversation histories, configurations, document indexes, and screen analysis data are stored in a local, secure SQLite database. Unlike traditional cloud-based AI systems, your prompt requests never transit through Megnix servers.</p>
+<h3>2. Desktop Workspace Integrations</h3>
+<p>Megnix is more than a simple chat bubble. It includes built-in renderers and tools that let you construct complex diagrams, charts, and mathematical equations side-by-side with your chat.</p>
+<ul>
+<li><strong>Canvas Workspaces</strong>: Connect concepts visually using floating visual nodes.</li>
+<li><strong>Monaco Code Editor</strong>: Run, write, and verify code inside an integrated developer workspace.</li>
+<li><strong>Charts &amp; Mermaid</strong>: View visual graph nodes and data plots generated dynamically.</li>
+<li><strong>Local TTS / Speech</strong>: Synthesize high-fidelity voice readouts without third-party network delays.</li>
+</ul>
+<hr>
+<h2>Workspace Setup Overview</h2>
+<p>To get Megnix AI running, you will follow three simple steps:</p>
+<ol>
+<li><strong>Build or Install</strong>: Build from source via <code>npm run dev</code> / <code>npm run build:x64</code> (Windows 10/11).</li>
+<li><strong>Configure Models</strong>: Start Ollama locally or add API keys in Settings (stored in OS Credential Manager).</li>
+<li><strong>Optional Self-Hosted Licensing</strong>: Deploy <code>assistent-main/license-server</code> if distributing licensed builds.</li>
+</ol>
+<p>Refer to the <a href="/docs/?page=installation">Installation Guide</a> to begin compiling your local environment.</p>
+
+</div>

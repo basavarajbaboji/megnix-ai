@@ -1,0 +1,11 @@
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=-fuse-ld=lld", "-L", "native=."]
+
+[target.i686-pc-windows-msvc]
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+# NOTE: Do not create a new directory for builds (like 't'). Only use the default 'target' folder.
+# Clean the build from everywhere else, remove duplicate/extra directories, and use only 'target' permanently.
+[env]
+CMAKE_GENERATOR = "Visual Studio 17 2022"
+

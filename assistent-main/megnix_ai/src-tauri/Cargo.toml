@@ -1,0 +1,246 @@
+[package]
+name = "megnix_ai"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+default-run = "megnix_ai"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[[bin]]
+name = "megnix_ai"
+path = "src/main.rs"
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "megnix_ai_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+embed-resource = "1.8"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.52.0", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_UI_Accessibility",
+    "Win32_System_Variant",
+    "Win32_System_Ole", 
+    "Win32_UI_Shell",
+    "Win32_System_Power",
+    "Win32_System_Shutdown",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_NetworkManagement_IpHelper",
+    # Phase 2 features
+    "Win32_System_Services",
+    "Win32_System_SystemInformation",
+    # Phase 3 features
+    "Win32_System_Registry",
+    # Phase 21 Enterprise Security
+    "Win32_System_JobObjects",
+    "Win32_System_Console",
+    "Win32_Storage_FileSystem",
+    # WinRT / UWP OCR features
+    "Foundation",
+    "Storage_Streams",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Globalization",
+] }
+# TOCTOU-safe path canonicalization + DPAPI encryption
+winapi = { version = "0.3", features = [
+    "winbase",
+    "fileapi", 
+    "handleapi",
+    "minwinbase",
+    "winnt",
+    "ioapiset",
+    "winioctl",
+    "dpapi",
+    "wincrypt",
+] }
+
+[features]
+database = []
+full_duplex = []
+local-whisper = ["dep:whisper-rs"]
+
+
+[dependencies]
+megnix_desktop = { path = "../../megnix_connect/megnix_desktop" }
+megnix_protocol = { path = "../../megnix_connect/megnix_protocol" }
+megnix_relay = { path = "../../megnix_connect/megnix_relay" }
+tauri = { version = "2", features = ["test", "protocol-asset", "tray-icon", "devtools"] }
+tauri-plugin-opener = "2"
+tauri-plugin-updater = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+msedge-tts = "0.4"
+rustls = { version = "0.23", features = ["ring"] }
+reqwest = { version = "0.12", features = ["json", "stream", "multipart", "gzip", "brotli", "blocking"] }
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["full"] }
+anyhow = "1.0"
+futures = "0.3"
+async-stream = "0.3"
+thiserror = "1.0"
+toml = "0.8"
+uuid = { version = "1.0", features = ["v4", "v7"] }
+chrono = { version = "0.4", features = ["serde"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+regex = "1"
+zeroize = { version = "1.7", features = ["derive"] }  # Secure memory wiping
+libc = "0.2"
+hostname = "0.4"
+phonetik = "0.3.2"
+
+# Audio pipeline for voice duplex control
+cpal = "0.15"
+rodio = { version = "0.19", default-features = false, features = ["wav", "mp3", "symphonia-mp3"] }
+tts = "0.26"
+parking_lot = "0.12"
+rtrb = "0.3"
+hound = "3.5"
+once_cell = "1.19"
+rubato = "0.15"
+half = "2.4"
+
+
+
+bytes = "1"
+
+# STT (Stage 4) - Native Offline STT
+whisper-rs = { version = "0.13", features = [], optional = true }
+num_cpus = "1.16"
+
+# C-AMP (Capability-Aware Media Pipeline) Preprocessing Dependencies
+image = "0.25"
+lopdf = "0.34"
+pdf-extract = "0.7"
+calamine = "0.24"
+zip = "1.0"
+infer = "0.16"
+
+directories = "5.0"
+dirs = "5.0"
+dirs-next = "2.0"
+camino = { version = "1.1", features = ["serde1"] }
+dunce = "1.0"
+shellexpand = "3.1"
+normpath = "1.1"
+which = "6.0"
+lazy_static = "1.4"
+base64 = "0.22"
+md5 = "0.7"
+
+# File System Plugin
+tauri-plugin-fs = "2"
+
+# File Dialog Plugin (for Local LLM model browser)
+tauri-plugin-dialog = "2"
+
+# Global Shortcut Plugin
+tauri-plugin-global-shortcut = "2"
+
+# Fast File Indexing (ripgrep-style)
+ignore = "0.4"
+
+# Natively Accelerated OS Clipboard Access
+arboard = "3"
+
+# Secure Credential Storage (Windows Credential Manager)
+keyring = "2"
+
+# System capability detection
+sysinfo = "0.31"
+windows-service = "0.7"
+
+# Observability (tracing)
+tracing = "0.1"
+
+# Testing utilities
+tempfile = "3.12"
+
+# Security adapters
+rand = "0.8"
+
+# Local LLM lifecycle management
+scopeguard = "1.2"
+
+encoding_rs = "0.8"
+
+
+
+# Perplexity-style Web AI
+scraper = "0.22"          # HTML parsing and content extraction
+ndarray = "0.16"          # Vector operations for embeddings
+url = "2"                 # URL parsing and validation
+urlencoding = "2.1"
+async-trait = "0.1"       # Async trait support
+dotenvy = "0.15"          # Load .env files for API keys
+
+# Telegram MTProto client
+grammers-client = "0.10"
+grammers-session = { version = "0.10", features = ["serde"] }
+# Audio Pipeline dependencies
+aec3 = "0.1.8"
+
+# App Resolver native system dependencies
+walkdir = "2.5"
+winreg = "0.52"
+strsim = "0.11"
+sha2 = "0.10.9"
+unicode-normalization = "0.1.25"
+tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
+futures-util = "0.3"
+dashmap = "6.1.0"
+petgraph = "0.8.3"
+# fastembed is imported as target-specific dependency at the end of this file
+hnsw_rs = "0.3.4"
+ed25519-dalek = "2.2.0"
+axum = "0.8.9"
+tower-http = { version = "0.6.11", features = ["cors"] }
+
+[dev-dependencies]
+# TOCTOU test harness
+winapi = { version = "0.3", features = ["winbase", "fileapi", "handleapi", "minwinbase", "winnt", "ioapiset"] }
+widestring = "1.0"
+
+# ============== DEV & RELEASE OPTIMIZATIONS ==============
+[profile.dev]
+debug = 1              # Fast line-tables-only debug info (reduces PDB size by ~80%)
+split-debuginfo = "unpacked"
+
+[profile.release]
+opt-level = 3        # Maximum optimization
+lto = "thin"         # Thin LTO (parallelized and much faster)
+panic = "unwind"     # Unwind panics so background task errors don't fast-fail kill the app
+strip = true         # Strip debug symbols from binary
+
+
+
+# Optimize image processing and capture logic to prevent debug-mode latency
+[profile.dev.package.image]
+opt-level = 3
+
+[profile.dev.package.megnix_desktop]
+opt-level = 3
+
+[patch.crates-io]
+esaxx-rs = { path = "./patches/esaxx-rs" }
+
+[target.'cfg(not(target_arch = "x86"))'.dependencies]
+fastembed = "5.13.4"
+ort = { version = "2.0.0-rc.9", features = ["directml"] }
+
+

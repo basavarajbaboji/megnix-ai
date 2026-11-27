@@ -1,0 +1,62 @@
+name: Architecture Check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assistent-main/megnix_ai/src-tauri/src/**'
+      - 'assistent-main/megnix_ai/src-tauri/tests/**'
+
+jobs:
+  architecture:
+    name: Architecture Boundary Tests
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: assistent-main/megnix_ai/src-tauri
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo registry & build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            assistent-main/megnix_ai/src-tauri/target
+          key: ${{ runner.os }}-cargo-arch-${{ hashFiles('assistent-main/megnix_ai/src-tauri/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-arch-
+
+      - name: Run architecture boundary tests
+        run: cargo test --test architecture -- --nocapture
+
+      - name: Run cargo clippy (warnings as errors)
+        run: cargo clippy -- -D warnings
+        continue-on-error: true
+
+      - name: Verify no circular module dependencies
+        run: |
+          echo "Checking for circular imports..."
+          $violations = @()
+          # voice/ must not import commands/
+          $found = Get-ChildItem -Path src/voice -Filter '*.rs' -Recurse | Select-String -Pattern 'use crate::commands'
+          if ($found) { $violations += $found }
+          # memory/ must not import commands/
+          $found = Get-ChildItem -Path src/memory -Filter '*.rs' -Recurse | Select-String -Pattern 'use crate::commands'
+          if ($found) { $violations += $found }
+          # infrastructure/ must not import commands/
+          if (Test-Path src/infrastructure) {
+            $found = Get-ChildItem -Path src/infrastructure -Filter '*.rs' -Recurse | Select-String -Pattern 'use crate::commands'
+            if ($found) { $violations += $found }
+          }
+          if ($violations.Count -gt 0) {
+            Write-Error "Circular dependency violations found:"
+            $violations | ForEach-Object { Write-Error $_.ToString() }
+            exit 1
+          }
+          Write-Output "No circular dependencies detected."

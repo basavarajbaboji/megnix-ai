@@ -1,0 +1,29 @@
+{
+  "releases": [
+    {
+      "version": "0.1.0",
+      "note": "Build Windows installers locally via `npm run build:x64` or publish binaries to your own GitHub Releases.",
+      "windows": {
+        "x64": {
+          "exe": {
+            "command": "npm run build:x64",
+            "artifact": "src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/"
+          },
+          "msi": {
+            "command": "npm run build:x64",
+            "artifact": "src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/"
+          }
+        },
+        "x86": {
+          "exe": {
+            "command": "npm run build:x86",
+            "artifact": "src-tauri/target/i686-pc-windows-msvc/release/bundle/nsis/"
+          },
+          "msi": null
+        }
+      },
+      "mac": null,
+      "linux": null
+    }
+  ]
+}
