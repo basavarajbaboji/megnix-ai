@@ -163,6 +163,17 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.thinking-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .thinking-brain-icon {
@@ -575,8 +586,17 @@ body {
 }
 
 @keyframes session-pulse {
-  0%, 100% { opacity: 0.3; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.2); }
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 
 .sidebar-footer {
@@ -674,10 +694,10 @@ body {
   opacity: 0.92;
   transform: translateY(0);
   transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-              background-color 0.2s,
-              border-color 0.2s,
-              color 0.2s;
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
 }
 
 .scroll-bottom-btn:hover {
@@ -9869,10 +9889,13 @@ input:checked+.slider:before {
 }
 
 @keyframes pulseSlow {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.4;
     transform: scale(0.85);
@@ -9973,6 +9996,7 @@ input:checked+.slider:before {
     opacity: 0;
     transform: translateY(-8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -12557,9 +12581,17 @@ input:checked+.slider:before {
 }
 
 @keyframes pulse-badge {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 .tasks-modal-backdrop {
@@ -12714,7 +12746,9 @@ input:checked+.slider:before {
   letter-spacing: 0.04em;
 }
 
-.task-input, .task-select, .task-textarea {
+.task-input,
+.task-select,
+.task-textarea {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
@@ -12726,7 +12760,9 @@ input:checked+.slider:before {
   outline: none;
 }
 
-.task-input:focus, .task-select:focus, .task-textarea:focus {
+.task-input:focus,
+.task-select:focus,
+.task-textarea:focus {
   border-color: #3b82f6;
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
 }
@@ -13063,8 +13099,15 @@ input:checked+.slider:before {
 }
 
 @keyframes slideInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .triggered-banner-glow {
@@ -13102,9 +13145,22 @@ input:checked+.slider:before {
 }
 
 @keyframes bellShake {
-  0%, 100% { transform: rotate(0); }
-  10%, 30%, 50% { transform: rotate(14deg); }
-  20%, 40% { transform: rotate(-14deg); }
+
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  10%,
+  30%,
+  50% {
+    transform: rotate(14deg);
+  }
+
+  20%,
+  40% {
+    transform: rotate(-14deg);
+  }
 }
 
 .triggered-banner-text {
@@ -13314,8 +13370,15 @@ input:checked+.slider:before {
 }
 
 @keyframes slideUpReport {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .task-report-content {
@@ -13416,8 +13479,15 @@ input:checked+.slider:before {
 }
 
 @keyframes hologramFadeIn {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .hologram-top-badge {
@@ -13478,8 +13548,15 @@ input:checked+.slider:before {
 }
 
 @keyframes haloBreath {
-  0% { transform: scale(0.92); opacity: 0.5; }
-  100% { transform: scale(1.1); opacity: 0.85; }
+  0% {
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(1.1);
+    opacity: 0.85;
+  }
 }
 
 /* Gyroscopic 3D Rings */
@@ -13513,18 +13590,33 @@ input:checked+.slider:before {
 }
 
 @keyframes gyroSpin1 {
-  0% { transform: rotateX(60deg) rotateY(20deg) rotateZ(0deg); }
-  100% { transform: rotateX(60deg) rotateY(20deg) rotateZ(360deg); }
+  0% {
+    transform: rotateX(60deg) rotateY(20deg) rotateZ(0deg);
+  }
+
+  100% {
+    transform: rotateX(60deg) rotateY(20deg) rotateZ(360deg);
+  }
 }
 
 @keyframes gyroSpin2 {
-  0% { transform: rotateX(30deg) rotateY(70deg) rotateZ(0deg); }
-  100% { transform: rotateX(30deg) rotateY(70deg) rotateZ(360deg); }
+  0% {
+    transform: rotateX(30deg) rotateY(70deg) rotateZ(0deg);
+  }
+
+  100% {
+    transform: rotateX(30deg) rotateY(70deg) rotateZ(360deg);
+  }
 }
 
 @keyframes gyroSpin3 {
-  0% { transform: rotateX(80deg) rotateY(10deg) rotateZ(0deg); }
-  100% { transform: rotateX(80deg) rotateY(10deg) rotateZ(360deg); }
+  0% {
+    transform: rotateX(80deg) rotateY(10deg) rotateZ(0deg);
+  }
+
+  100% {
+    transform: rotateX(80deg) rotateY(10deg) rotateZ(360deg);
+  }
 }
 
 /* State-Driven Gyro Accelerations */
@@ -13569,9 +13661,21 @@ input:checked+.slider:before {
 }
 
 @keyframes coreGlint {
-  0% { transform: scale(0.85); opacity: 0.6; }
-  50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 8px #ffffff); }
-  100% { transform: scale(0.85); opacity: 0.6; }
+  0% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+    filter: drop-shadow(0 0 8px #ffffff);
+  }
+
+  100% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
 }
 
 /* Shockwave Ripple */
@@ -13590,9 +13694,21 @@ input:checked+.slider:before {
 }
 
 @keyframes shockwavePulse {
-  0% { transform: scale(0.4); opacity: 0.9; border-color: #ffffff; }
-  50% { border-color: #00f5ff; }
-  100% { transform: scale(1.6); opacity: 0; border-color: rgba(0, 245, 255, 0); }
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+    border-color: #ffffff;
+  }
+
+  50% {
+    border-color: #00f5ff;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+    border-color: rgba(0, 245, 255, 0);
+  }
 }
 
 /* Soundwave Frequency Equalizer */

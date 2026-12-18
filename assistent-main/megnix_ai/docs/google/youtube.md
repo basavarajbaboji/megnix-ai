@@ -3,6 +3,8 @@
 Purpose: Search YouTube videos, inspect metrics, manage comments, ratings, subscriptions, and playlists.
 
 ## Rules
+- To open YouTube itself (e.g. `"open youtube"`), open `https://www.youtube.com` directly via system command (`start https://www.youtube.com`) without calling `youtube_search`.
+- To find and open/play a specific video (e.g. `"play <topic> on youtube"`), call `youtube_search` first to get the exact video ID/URL (`https://www.youtube.com/watch?v=<videoId>`), then open that URL via system command (`start <url>`) instead of using web search.
 - Search or fetch video details before posting comments or rating.
 - Confirm before `youtube_post_comment`, `youtube_delete_comment`, or `youtube_create_playlist`.
 

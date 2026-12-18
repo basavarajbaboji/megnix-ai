@@ -665,8 +665,8 @@ impl STTEngine for WindowsNativeSpeechEngine {
             self.silence_samples += samples.len();
         }
 
-        // 700ms endpointing silence: allows natural conversational pauses between words without cutting sentences in half
-        let silence_threshold = 11200; // 700ms trailing silence @ 16kHz
+        // 400ms endpointing silence: responsive turn-taking while preserving short mid-sentence pauses
+        let silence_threshold = 6400; // 400ms trailing silence @ 16kHz
         let min_speech = 2400; // 150ms minimum speech (filters isolated breath/clicks)
         let max_buffer = 16000 * 10; // 10s max buffer
 
@@ -1262,8 +1262,8 @@ impl STTEngine for AdaptiveHybridEngine {
             self.silence_samples += samples.len();
         }
 
-        // 700ms endpointing silence: allows natural conversational pauses between words without cutting sentences in half
-        let silence_threshold = 11200; // 700ms trailing silence @ 16kHz
+        // 400ms endpointing silence: responsive turn-taking while preserving short mid-sentence pauses
+        let silence_threshold = 6400; // 400ms trailing silence @ 16kHz
         let min_speech = 2400; // 150ms minimum speech (filters isolated breath/clicks)
         let max_buffer = 16000 * 10; // 10s max buffer
 

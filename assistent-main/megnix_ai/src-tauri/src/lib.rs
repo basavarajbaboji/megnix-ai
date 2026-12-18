@@ -3932,6 +3932,9 @@ pub fn run() {
             voice_setup.audio_output().set_echo_canceller(echo_canceller_setup.clone());
             println!("[AEC] Reference bridge connected (Industrial Topology)");
 
+            // Start local loopback browser extension bridge (Edge/Chrome/Brave/Opera/Vivaldi)
+            browser::bridge::start_server();
+
             // V4-9: Compile-time vs Runtime feature flag enforcement
             if config_setup.settings.full_duplex_voice {
                 if !cfg!(feature = "full_duplex") {

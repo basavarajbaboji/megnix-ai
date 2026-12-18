@@ -33,16 +33,12 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 pub(crate) async fn execute_browser_control(
     id: String,
-    _cmd: &str,
-    _selector: &Option<String>,
-    _value: &Option<String>,
-    _params: &Option<serde_json::Value>,
+    cmd: &str,
+    selector: &Option<String>,
+    value: &Option<String>,
+    params: &Option<serde_json::Value>,
 ) -> ActionResult {
-    ActionResult::error(
-        id,
-        "Browser control (PinchTab) has been removed from this build.".into(),
-        None,
-    )
+    crate::browser::bridge::execute(id, cmd, selector, value, params).await
 }
 
 // execute_browser removed — all browser ops now route through execute_browser_control via the BrowserControl hub

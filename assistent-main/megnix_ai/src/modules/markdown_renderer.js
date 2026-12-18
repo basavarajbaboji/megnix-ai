@@ -188,6 +188,32 @@ export function buildThinkingSummaryHtml(text, isDots = false) {
   return `<span class="thinking-summary-left">${BRAIN_SVG}<span class="thinking-label${dotsClass}">${escapeHtml(text)}</span></span>${CHEVRON_SVG}`;
 }
 
+export function summarizeThoughtOneLine(rawText, fallback = 'Analyzing request') {
+  if (!rawText || typeof rawText !== 'string') return fallback;
+  const cleaned = rawText
+    .replace(/<\/?(think|thinking|thought|reasoning|thought_process)(>)?/gi, ' ')
+    .replace(/<cmd>[\s\S]*?<\/cmd>/gi, ' ')
+    .replace(/\[ACTION:[^\]]*\]/gi, ' ')
+    .replace(/[`*_#>]+/g, ' ')
+    .replace(/\r?\n+/g, '\n')
+    .trim();
+  if (!cleaned) return fallback;
+
+  const lines = cleaned
+    .split('\n')
+    .map(l => l.replace(/^\d+\.\s*/, '').replace(/\s+/g, ' ').trim())
+    .filter(l => l.length > 3 && !/^(thinking\s*process|constraint\s*checklist)/i.test(l));
+
+  let candidate = lines.length > 0 ? lines[lines.length - 1] : cleaned.replace(/\s+/g, ' ').trim();
+  // If the latest line has multiple sentences, pick the latest non-trivial sentence
+  const sentences = candidate.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 3);
+  if (sentences.length > 1) {
+    candidate = sentences[sentences.length - 1].trim();
+  }
+  if (!candidate) return fallback;
+  return candidate.length > 90 ? candidate.slice(0, 87).trimEnd() + '...' : candidate;
+}
+
 export function updateThinkingSummaryText(summaryEl, text, isDots = false) {
   if (!summaryEl) return;
   const labelEl = summaryEl.querySelector('.thinking-label');
@@ -295,8 +321,10 @@ export function renderThinkingAndResponse(text) {
 
   const thoughtRegex = /<(think|thinking|thought|reasoning|thought_process)>([\s\S]*?)<\/\1>/gi;
   if (thoughtRegex.test(text)) {
+    const rawThoughtParts = [];
     const thinkingBodyParts = [];
     const cleanResponseText = text.replace(thoughtRegex, (match, tag, content) => {
+      rawThoughtParts.push(content);
       const formatted = formatThinkingBody(content);
       if (formatted.trim()) {
         thinkingBodyParts.push(formatted);
@@ -304,8 +332,9 @@ export function renderThinkingAndResponse(text) {
       return '';
     }).trim();
 
+    const summaryLabel = escapeHtml(summarizeThoughtOneLine(rawThoughtParts.join(' '), 'Reasoning summary'));
     const thoughtsHtml = thinkingBodyParts.length > 0
-      ? `<details class="thinking-segment"><summary class="thinking-indicator thinking-complete">${buildThinkingSummaryHtml('Thought Process', false)}</summary><div class="thinking-body">${thinkingBodyParts.join('\n')}</div></details>`
+      ? `<details class="thinking-segment"><summary class="thinking-indicator thinking-complete">${buildThinkingSummaryHtml(summaryLabel, false)}</summary><div class="thinking-body">${thinkingBodyParts.join('\n')}</div></details>`
       : '';
     const responseHtml = cleanResponseText ? renderMarkdown(cleanResponseText) : '';
     return thoughtsHtml ? (thoughtsHtml + responseHtml) : responseHtml;
@@ -314,7 +343,8 @@ export function renderThinkingAndResponse(text) {
   const parsed = parseStreamThoughts(text);
   if (parsed.thinkingText) {
     const formattedThinking = formatThinkingBody(parsed.thinkingText);
-    const thinkingHtml = `<details class="thinking-segment"><summary class="thinking-indicator thinking-complete">${buildThinkingSummaryHtml('Thought Process', false)}</summary><div class="thinking-body">${formattedThinking}</div></details>`;
+    const summaryLabel = escapeHtml(summarizeThoughtOneLine(parsed.thinkingText, 'Reasoning summary'));
+    const thinkingHtml = `<details class="thinking-segment"><summary class="thinking-indicator thinking-complete">${buildThinkingSummaryHtml(summaryLabel, false)}</summary><div class="thinking-body">${formattedThinking}</div></details>`;
     const responseHtml = parsed.responseText ? renderMarkdown(parsed.responseText) : '';
     return thinkingHtml + responseHtml;
   }
@@ -424,5 +454,6 @@ if (typeof window !== 'undefined') {
   window.parseStreamThoughts = parseStreamThoughts;
   window.buildThinkingSummaryHtml = buildThinkingSummaryHtml;
   window.updateThinkingSummaryText = updateThinkingSummaryText;
+  window.summarizeThoughtOneLine = summarizeThoughtOneLine;
   window.mdRenderer = mdRenderer;
 }

@@ -201,6 +201,7 @@ pub const RULES: SecurityRules = SecurityRules {
         CommandType::ArchiveFile,
         CommandType::ExtractFile,
         CommandType::SpawnWorkerTask,
+        CommandType::BrowserControl,
     ],
 
     confirm_commands: &[
@@ -222,7 +223,7 @@ pub const RULES: SecurityRules = SecurityRules {
         CommandType::KillProcess,
     ],
 
-    hard_block_commands: &[CommandType::BrowserControl],
+    hard_block_commands: &[],
 };
 
 pub fn classify(command: CommandType) -> PolicyClass {

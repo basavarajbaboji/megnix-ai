@@ -3,6 +3,7 @@
 // PinchTab-powered browser runtime (replaced raw CDP)
 
 pub mod actions;
+pub mod bridge; // Default-browser extension bridge (text-only DOM snapshots + actions)
 pub mod manager; // Server lifecycle (start/stop/restart/health)
 pub mod pinchtab; // HTTP API client (navigate/snapshot/action) // High-level agentic actions (public API)
 

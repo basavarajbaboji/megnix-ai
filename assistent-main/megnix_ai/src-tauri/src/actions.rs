@@ -448,8 +448,9 @@ pub enum Action {
         enabled: Option<bool>,
     },
     BrowserControl {
+        #[serde(alias = "command")]
         cmd: String,
-        #[serde(default)]
+        #[serde(default, alias = "ref")]
         selector: Option<String>,
         #[serde(default)]
         value: Option<String>,

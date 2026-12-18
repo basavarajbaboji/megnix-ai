@@ -249,6 +249,21 @@ pub const REGISTERED_APP_CAPABILITIES: &[AppCapability] = &[
         nouns: &["slack", "channel", "workspace", "thread", "message", "chat", "file", "user"],
         priority: 95,
     },
+
+    // ── Default Browser Control (text-only DOM snapshots via extension bridge) ──
+    AppCapability {
+        provider: "browser",
+        app: "browser",
+        doc_relative_path: "browser/browser.md",
+        keywords: &[
+            "browser", "chrome", "edge", "brave", "opera", "vivaldi", "firefox",
+            "webpage", "website", "current tab", "active tab", "open tab", "tabs",
+            "select text", "highlight text", "browser screenshot", "scroll page", "click button"
+        ],
+        verbs: &["click", "type", "select", "highlight", "scroll", "snapshot", "reload", "navigate", "switch", "close", "capture", "screenshot"],
+        nouns: &["browser", "tab", "tabs", "webpage", "website", "page", "button", "link", "selection"],
+        priority: 90,
+    },
 ];
 
 /// Global in-memory cache for pre-loaded Markdown documentation files.
@@ -383,7 +398,8 @@ impl CapabilityPreflight {
         for cap in REGISTERED_APP_CAPABILITIES {
             // 1. Connection Gate: Provider must be connected
             // We match if provider name is contained in connected_providers (e.g. "google" in "google-default")
-            let is_connected = connected_set.is_empty() // If no connected list provided, assume dev mode allow
+            let is_connected = cap.provider == "browser"
+                || connected_set.is_empty() // If no connected list provided, assume dev mode allow
                 || connected_set.iter().any(|c| c.contains(cap.provider));
 
             if !is_connected {

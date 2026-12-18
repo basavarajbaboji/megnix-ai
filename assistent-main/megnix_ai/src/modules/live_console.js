@@ -1407,6 +1407,17 @@ listen('chat-response', (event) => {
         }
       }
 
+      // Fast first-clause flush: start speaking immediately on a natural pause if no full sentence yet
+      if (!foundAny && liveTTSSpoken === 0 && unspoken.length >= 45) {
+        const clauseMatch = unspoken.match(/^(.{25,}?[,;:\u2014])\s+/);
+        if (clauseMatch) {
+          const clause = clauseMatch[1].trim();
+          liveTTSSpoken += clauseMatch[0].length;
+          enqueueLiveSpeech(clause);
+          foundAny = true;
+        }
+      }
+
       // Start speaking if not already and we found something to say
       if (foundAny && !liveTTSSpeaking && liveTTSQueue.length > 0) {
         setLiveState(LIVE_STATE.SPEAKING);
@@ -1638,13 +1649,6 @@ function handleSpeechResult(transcript) {
 
   console.log('[SPEECH] Received:', text);
 
-  // Native STT results are trusted. If speech lands while the AI is speaking OR processing,
-  // interrupt immediately but preserve this transcript for the turn.
-  if ((currentLiveState === LIVE_STATE.SPEAKING || currentLiveState === LIVE_STATE.PROCESSING) && !liveInterrupting) {
-    interruptLiveForDuplex('', { preserveTranscript: true })
-      .catch(e => console.warn('[LIVE] Native transcript interrupt failed:', e));
-  }
-
   // Accumulate partials into running transcript
   accumulatedTranscript = (accumulatedTranscript + ' ' + text).trim();
 
@@ -1653,12 +1657,20 @@ function handleSpeechResult(transcript) {
   if (liveScrollContainer) liveScrollContainer.scrollTop = liveScrollContainer.scrollHeight;
   updateLiveTelemetry();
 
+  // Native STT results are trusted. If speech lands while the AI is speaking OR processing,
+  // interrupt immediately and preserve this transcript without clobbering the silence timer.
+  if ((currentLiveState === LIVE_STATE.SPEAKING || currentLiveState === LIVE_STATE.PROCESSING) && !liveInterrupting) {
+    interruptLiveForDuplex('', { preserveTranscript: true })
+      .catch(e => console.warn('[LIVE] Native transcript interrupt failed:', e));
+    return;
+  }
+
   // Reset silence debounce timer
   if (liveSilenceTimer) clearTimeout(liveSilenceTimer);
 
-  // Dynamic silence threshold: Rust STT already applies endpointing
+  // Short coalesce window: Rust STT already applies endpointing
   const wordCount = accumulatedTranscript.split(/\s+/).length;
-  const threshold = wordCount < 5 ? 350 : 450;
+  const threshold = wordCount < 3 ? 120 : 180;
 
   liveSilenceTimer = setTimeout(async () => {
     if (isLiveMode && currentLiveState === LIVE_STATE.LISTENING && accumulatedTranscript.trim().length > 0) {

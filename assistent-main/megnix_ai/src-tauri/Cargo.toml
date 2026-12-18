@@ -71,6 +71,7 @@ winapi = { version = "0.3", features = [
 ] }
 
 [features]
+default = ["full_duplex"]
 database = []
 full_duplex = []
 local-whisper = ["dep:whisper-rs"]

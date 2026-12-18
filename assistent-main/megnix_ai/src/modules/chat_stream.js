@@ -38,7 +38,8 @@ import {
   renderPendingMermaidDiagrams,
   parseStreamThoughts,
   formatThinkingBody,
-  updateThinkingSummaryText
+  updateThinkingSummaryText,
+  summarizeThoughtOneLine
 } from './markdown_renderer.js';
 
 import {
@@ -1412,15 +1413,19 @@ function flushThinkingRender() {
 
   const currentThoughts = parseStreamThoughts(window.currentTextChunk || "");
   if (currentThoughts.thinkingText) {
+    const activeSeg = getActiveThinkingSegment();
     let body = cachedThinkingBody;
     if (!body || !body.isConnected) {
-      const activeSeg = getActiveThinkingSegment();
       body = activeSeg ? activeSeg.querySelector('.thinking-body') : null;
       cachedThinkingBody = body;
     }
     if (body) {
       body.innerHTML = formatThinkingBody(currentThoughts.thinkingText);
       body.style.display = 'block';
+    }
+    const summary = activeSeg?.querySelector('.thinking-indicator');
+    if (summary) {
+      updateThinkingSummaryText(summary, summarizeThoughtOneLine(currentThoughts.thinkingText, 'Analyzing request'), true);
     }
   }
   scrollToBottom();
@@ -1689,22 +1694,16 @@ listen("chat-response", (event) => {
   const parsedThoughts = parseStreamThoughts(window.currentTextChunk);
 
   if (parsedThoughts.inThinking) {
-    // Make sure thinking segment is active
-    const segment = getActiveThinkingSegment() || createThinkingSegment("Thinking");
+    // Keep thinking collapsed by default and show a concise 1-line summary
+    const segment = getActiveThinkingSegment() || createThinkingSegment("Analyzing request");
     if (segment) {
-      segment.open = true;
-
-      if (!segment._startTime) {
-        segment._startTime = Date.now();
-      }
-      const elapsedSec = Math.max(1, Math.floor((Date.now() - segment._startTime) / 1000));
       const summary = segment.querySelector('.thinking-indicator');
       if (summary) {
         summary.classList.remove('fade-out');
-        updateThinkingSummaryText(summary, `Thinking for ${elapsedSec}s`, true);
+        updateThinkingSummaryText(summary, summarizeThoughtOneLine(parsedThoughts.thinkingText, 'Analyzing request'), true);
       }
 
-            scheduleThinkingRender();
+      scheduleThinkingRender();
     }
   } else {
     // If we were just thinking, close it

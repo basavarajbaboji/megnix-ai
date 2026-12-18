@@ -487,9 +487,9 @@ fn smart_live_loop(
             };
 
             // Adaptive vocal activity detection:
-            // When assistant is speaking, speaker bleed is present in the room; require intentional vocal energy
+            // target_stt_48k is already AEC3-cleaned during TTS, so normal speech RMS is ~0.006-0.015.
             let speech_active = if assistant_speaking {
-                (is_speech && stt_rms > 0.020) || stt_rms > 0.035
+                (is_speech && stt_rms > 0.006) || stt_rms > 0.015
             } else {
                 is_speech || stt_rms > 0.002
             };
@@ -504,7 +504,7 @@ fn smart_live_loop(
                 } else if !stt_16k.is_empty() {
                     worker.send_audio(stt_16k.clone());
                 }
-                stt_hangover_polls = 24; // 1.2s trailing silence
+                stt_hangover_polls = 12; // 600ms trailing silence for snappy endpointing
             } else if stt_hangover_polls > 0 {
                 if !stt_16k.is_empty() {
                     worker.send_audio(stt_16k.clone());
@@ -529,9 +529,9 @@ fn smart_live_loop(
         // Silence commit guard: require minimum continuous speech frames
         speech_frame_count += 1;
 
-        // When assistant is actively speaking, require sustained user vocal energy above speaker bleed
-        let min_required_frames = if assistant_speaking { 3 } else { voice_constants::STT_MIN_SPEECH_FRAMES };
-        let min_rms_gate = if assistant_speaking { 0.025 } else { 0.002 };
+        // When assistant is actively speaking, require brief sustained AEC-cleaned vocal energy for barge-in
+        let min_required_frames = if assistant_speaking { 2 } else { voice_constants::STT_MIN_SPEECH_FRAMES };
+        let min_rms_gate = if assistant_speaking { 0.006 } else { 0.002 };
 
         if speech_frame_count == 2 && rms < min_rms_gate {
             speech_frame_count = 0;

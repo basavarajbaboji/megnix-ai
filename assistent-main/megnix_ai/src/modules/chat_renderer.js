@@ -12,6 +12,7 @@ import {
   applyThoughtStyling,
   buildThinkingSummaryHtml,
   updateThinkingSummaryText,
+  summarizeThoughtOneLine,
   formatThinkingBody,
   parseStreamThoughts,
   renderThinkingAndResponse
@@ -765,40 +766,24 @@ export function getActiveThinkingSegment() {
   return contentWrapper.querySelector(':scope > .thinking-segment[data-active="true"]');
 }
 
-export function getOrCreateThinkingSegment(text = 'Thinking') {
+export function getOrCreateThinkingSegment(text = 'Analyzing request') {
   const contentWrapper = getMainContentWrapper();
   const existing = contentWrapper?.querySelector(':scope > .thinking-segment');
   if (existing) {
     if (existing.dataset.active !== 'true') {
       existing.dataset.active = 'true';
-      existing.open = true;
+      existing.open = false;
       const summary = existing.querySelector('.thinking-indicator');
       if (summary) {
         summary.classList.remove('thinking-complete', 'fade-out');
       }
-      startThinkingSegmentTimer(existing);
     }
     return existing;
   }
   return createThinkingSegment(text);
 }
 
-function startThinkingSegmentTimer(segment) {
-  if (!segment || segment._timerInterval) return;
-  const summary = segment.querySelector('.thinking-indicator');
-  if (!summary) return;
-  segment._timerInterval = setInterval(() => {
-    if (segment.dataset.active !== 'true') {
-      clearInterval(segment._timerInterval);
-      segment._timerInterval = null;
-      return;
-    }
-    const elapsedSec = Math.max(1, Math.floor((Date.now() - (segment._startTime || Date.now())) / 1000));
-    updateThinkingSummaryText(summary, `Thinking for ${elapsedSec}s`, true);
-  }, 1000);
-}
-
-export function createThinkingSegment(text = 'Thinking') {
+export function createThinkingSegment(text = 'Analyzing request') {
   const contentWrapper = getMainContentWrapper();
   if (!contentWrapper) return null;
 
@@ -806,8 +791,7 @@ export function createThinkingSegment(text = 'Thinking') {
   if (existing) {
     if (existing.dataset.active !== 'true') {
       existing.dataset.active = 'true';
-      existing.open = true;
-      startThinkingSegmentTimer(existing);
+      existing.open = false;
     }
     setThinkingSegmentText(existing, text);
     return existing;
@@ -816,13 +800,12 @@ export function createThinkingSegment(text = 'Thinking') {
   const segment = document.createElement('details');
   segment.className = 'thinking-segment';
   segment.dataset.active = 'true';
-  segment.open = true;
-  segment._startTime = Date.now();
+  segment.open = false;
 
   const summary = document.createElement('summary');
   summary.className = 'thinking-indicator';
   summary.id = 'thinking-indicator';
-  summary.innerHTML = buildThinkingSummaryHtml('Thinking for 1s', true);
+  summary.innerHTML = buildThinkingSummaryHtml('Analyzing request', true);
 
   const body = document.createElement('div');
   body.className = 'thinking-body';
@@ -831,7 +814,6 @@ export function createThinkingSegment(text = 'Thinking') {
   segment.appendChild(body);
   insertBeforeStatusArea(contentWrapper, segment);
 
-  startThinkingSegmentTimer(segment);
   setThinkingSegmentText(segment, text);
   return segment;
 }
@@ -863,11 +845,8 @@ export function setThinkingSegmentText(segment, text = 'Thinking') {
     if (isExecution) {
       updateThinkingSummaryText(summary, detail, false);
     } else {
-      if (!segment._startTime) {
-        segment._startTime = Date.now();
-      }
-      const elapsedSec = Math.max(1, Math.floor((Date.now() - segment._startTime) / 1000));
-      updateThinkingSummaryText(summary, `Thinking for ${elapsedSec}s`, true);
+      const oneLine = summarizeThoughtOneLine(detail, 'Analyzing request');
+      updateThinkingSummaryText(summary, oneLine, true);
     }
   }
   if (body && detail && detail.toLowerCase() !== 'thinking' && !isExecution) {
@@ -917,8 +896,8 @@ export function finishMainThinkingStatus(options = {}) {
         thinkingEl.classList.remove("fade-out", "thinking-dots");
         thinkingEl.classList.add("thinking-complete");
 
-        const elapsedSec = Math.max(1, Math.round((Date.now() - (segment._startTime || Date.now())) / 1000));
-        updateThinkingSummaryText(thinkingEl, `Thought for ${elapsedSec}s`, false);
+        const oneLine = summarizeThoughtOneLine(bodyEl?.textContent || '', 'Reasoning summary');
+        updateThinkingSummaryText(thinkingEl, oneLine, false);
 
         if (thinkingEl.id === "thinking-indicator") {
           thinkingEl.removeAttribute("id");

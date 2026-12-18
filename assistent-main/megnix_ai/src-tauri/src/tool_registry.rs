@@ -140,20 +140,22 @@ impl ToolRegistry {
             },
             ToolMetadata {
                 name: "BrowserControl".into(),
-                description: "AI-powered browser automation using the Accessibility Tree. Navigate pages, see interactive elements via snapshot, and interact using stable reference IDs (e.g., e0, e5). No CSS selectors needed.".into(),
+                description: "Control the user's default browser (Edge, Chrome, Brave, Opera, Vivaldi) via text-only numbered DOM snapshots—no vision model needed. Read visible text, list/switch tabs, click buttons, type text, highlight/select words, scroll, and save screenshots to disk.".into(),
                 category: ActionCategory::Automation,
-                usage_example: r#"<cmd>{"action": "browser_control", "command": "navigate", "value": "https://google.com"}</cmd>"#.into(),
+                usage_example: r#"<cmd>{"action": "browser_control", "cmd": "snapshot"}</cmd>"#.into(),
                 parameters: serde_json::json!({
-                    "command": "[navigate, snapshot, click, type, search]",
-                    "value": "URL for navigate, query for search, text for type",
-                    "selector": "Reference ID from snapshot (e.g., 'e5') for click/type",
+                    "cmd": "[status, navigate, search, snapshot, click, type, select_text, get_selection, scroll, screenshot, list_tabs, switch_tab, new_tab, close_tab, back, forward, reload]",
+                    "value": "URL for navigate, query for search, text for type/select_text, direction for scroll, keyword for switch_tab",
+                    "selector": "Element ref ID from snapshot (e.g., 'e5') or tab ID",
                     "params": {
                         "url": "Target URL (for navigate)",
                         "query": "Search query (for search)",
                         "ref": "Element reference ID from snapshot (for click/type)",
-                        "text": "Text to type (for type)",
+                        "text": "Text to type or select",
+                        "submit": "Optional bool for type: press Enter/submit after typing",
+                        "direction": "up | down | top | bottom (for scroll)"
                     },
-                    "workflow": "1) navigate to URL, 2) snapshot to see interactive elements, 3) click/type using ref IDs from snapshot"
+                    "workflow": "1) navigate/search (works on any default browser), 2) snapshot to see text & ref IDs [e1]..[eN], 3) click/type/select_text/scroll using ref IDs, 4) snapshot again to verify"
                 }),
             },
             ToolMetadata {
