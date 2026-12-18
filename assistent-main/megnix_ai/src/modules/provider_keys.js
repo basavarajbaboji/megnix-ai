@@ -185,7 +185,10 @@ export async function renderConnectedProviders() {
     connectedProvidersList.querySelectorAll('.remove-provider-btn').forEach((btn) => {
       btn.onclick = async () => {
         const provider = btn.dataset.provider;
-        if (confirm(`Remove ${providerNames[provider] || provider} API key?`)) {
+        const confirmed = typeof window.showCustomConfirmModal === 'function'
+          ? await window.showCustomConfirmModal('Remove API Key', `Remove ${providerNames[provider] || provider} API key?`, 'Remove')
+          : await confirm(`Remove ${providerNames[provider] || provider} API key?`);
+        if (confirmed) {
           try {
             await ipcInvoke('delete_provider_key', { provider });
 

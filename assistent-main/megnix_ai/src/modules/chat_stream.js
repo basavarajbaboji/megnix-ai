@@ -652,13 +652,19 @@ listen("llm_done", (event) => {
   setStreamingState(false);
 });
 
+let isSendingMessage = false;
+
 async function sendMessage() {
+  if (isSendingMessage) return;
   setAutoScrollEnabled(true);
   if (isListening) {
     stopStandardVoiceInput();
   }
   let content = chatInput.value.trim();
   if (!content && window.attachedFiles.length === 0) return;
+
+  isSendingMessage = true;
+  try {
 
   // Extract skill name if query starts with /skill_name
   let skillName = null;
@@ -1042,6 +1048,9 @@ async function sendMessage() {
     if (AppState.state === UI_STATE.THINKING) {
       AppState.forceState(UI_STATE.IDLE);
     }
+  }
+  } finally {
+    isSendingMessage = false;
   }
 }
 
@@ -2045,6 +2054,8 @@ function appendAuthorizationCard(id, prompt, action, risk_level, warning) {
       if (allowBtn) allowBtn.disabled = true;
       if (rejectBtn) rejectBtn.disabled = true;
       if (alwaysAllowBtn) alwaysAllowBtn.disabled = true;
+      const footer = card.querySelector('.auth-footer');
+      if (footer) footer.style.display = 'none';
 
       const title = card.querySelector('.auth-title') || card.querySelector('span[style*="#ef4444"]');
       if (title) {
@@ -2243,9 +2254,18 @@ listen("chat-done", async (event) => {
       console.log('[FRONTEND] Flushing final response buffer to DOM');
       const contentWrapper = getMainContentWrapper();
       const parsed = parseStreamThoughts(window.currentTextChunk);
+      if (parsed.thinkingText && contentWrapper) {
+        const seg = contentWrapper.querySelector(':scope > .thinking-segment');
+        const bodyEl = seg?.querySelector('.thinking-body');
+        if (bodyEl) {
+          bodyEl.innerHTML = formatThinkingBody(parsed.thinkingText);
+          bodyEl.style.display = 'block';
+        }
+      }
       if (parsed.responseText && parsed.responseText.trim().length > 0) {
-        const textBlocks = contentWrapper ? contentWrapper.querySelectorAll('.message-text') : [];
+        const textBlocks = contentWrapper ? Array.from(contentWrapper.querySelectorAll(':scope > .message-text')) : [];
         const activeTextEl = textBlocks.length > 0 ? textBlocks[textBlocks.length - 1] : createMainTextSegment();
+        textBlocks.slice(0, -1).forEach(el => el.remove());
         if (activeTextEl) {
           activeTextEl.innerHTML = renderMarkdown(parsed.responseText);
           delete activeTextEl._streamCommittedEl;
@@ -2367,7 +2387,10 @@ async function showConfirmationDialog(message) {
   if (window.Security && typeof window.Security.showConfirmation === 'function') {
     return window.Security.showConfirmation(message);
   }
-  return confirm(message); // Fallback
+  if (typeof window.showCustomConfirmModal === 'function') {
+    return window.showCustomConfirmModal('Confirm', String(message || 'Confirm this action'), 'Confirm');
+  }
+  return await confirm(message); // Fallback
 }
 
 // Legacy function body continues...

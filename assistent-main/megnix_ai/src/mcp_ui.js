@@ -262,7 +262,10 @@ document.addEventListener('click', async (e) => {
       }
     }
   } else if (action === 'delete') {
-    if (!confirm(`Delete MCP server '${name}'?`)) return;
+    const confirmed = typeof window.showCustomConfirmModal === 'function'
+      ? await window.showCustomConfirmModal('Delete MCP Server', `Delete MCP server '${name}'?`)
+      : await confirm(`Delete MCP server '${name}'?`);
+    if (!confirmed) return;
     if (invokeFn) {
       try {
         await invokeFn('delete_mcp_server', { name });

@@ -143,10 +143,18 @@ export function updateScrollBottomButtonVisibility(show) {
   if (typeof document === 'undefined') return;
   const btn = document.getElementById("scroll-bottom-btn");
   if (!btn) return;
-  if (show) {
+  const isHidden = btn.classList.contains("hidden");
+  if (show && isHidden) {
     btn.classList.remove("hidden");
-  } else {
+  } else if (!show && !isHidden) {
     btn.classList.add("hidden");
+  }
+}
+
+function setProgrammaticScroll(val) {
+  isProgrammaticScroll = Boolean(val);
+  if (typeof window !== 'undefined') {
+    window.isProgrammaticScroll = isProgrammaticScroll;
   }
 }
 
@@ -161,12 +169,12 @@ export function scrollToBottom(forceSmooth = false) {
       cancelAnimationFrame(pendingScrollRaf);
       pendingScrollRaf = null;
     }
-    isProgrammaticScroll = true;
-    const targetTop = chatHistory.scrollHeight;
-    lastProgrammaticScrollTop = targetTop;
-    chatHistory.scrollTo({ top: targetTop, behavior: 'smooth' });
+    setProgrammaticScroll(true);
+    const maxScrollTop = Math.max(0, chatHistory.scrollHeight - chatHistory.clientHeight);
+    lastProgrammaticScrollTop = maxScrollTop;
+    chatHistory.scrollTo({ top: maxScrollTop, behavior: 'smooth' });
     requestAnimationFrame(() => {
-      isProgrammaticScroll = false;
+      setProgrammaticScroll(false);
     });
     updateScrollBottomButtonVisibility(false);
     return;
@@ -177,17 +185,14 @@ export function scrollToBottom(forceSmooth = false) {
     pendingScrollRaf = null;
     if (!chatHistory || !autoScrollEnabled || Date.now() < userScrollCooldownUntil) return;
 
-    const targetTop = chatHistory.scrollHeight;
-    lastProgrammaticScrollTop = targetTop;
-    isProgrammaticScroll = true;
-    // Setting scrollTop still forces a layout/scroll event in WebView2 even
-    // when already at the target. Streaming calls this frequently, so avoid
-    // the redundant write.
-    if (Math.abs(chatHistory.scrollTop - targetTop) > 1) {
-      chatHistory.scrollTop = targetTop;
+    const maxScrollTop = Math.max(0, chatHistory.scrollHeight - chatHistory.clientHeight);
+    lastProgrammaticScrollTop = maxScrollTop;
+    setProgrammaticScroll(true);
+    if (Math.abs(chatHistory.scrollTop - maxScrollTop) > 1) {
+      chatHistory.scrollTop = maxScrollTop;
     }
     requestAnimationFrame(() => {
-      isProgrammaticScroll = false;
+      setProgrammaticScroll(false);
     });
     updateScrollBottomButtonVisibility(false);
   });
@@ -761,12 +766,52 @@ export function getActiveThinkingSegment() {
 }
 
 export function getOrCreateThinkingSegment(text = 'Thinking') {
-  return getActiveThinkingSegment() || createThinkingSegment(text);
+  const contentWrapper = getMainContentWrapper();
+  const existing = contentWrapper?.querySelector(':scope > .thinking-segment');
+  if (existing) {
+    if (existing.dataset.active !== 'true') {
+      existing.dataset.active = 'true';
+      existing.open = true;
+      const summary = existing.querySelector('.thinking-indicator');
+      if (summary) {
+        summary.classList.remove('thinking-complete', 'fade-out');
+      }
+      startThinkingSegmentTimer(existing);
+    }
+    return existing;
+  }
+  return createThinkingSegment(text);
+}
+
+function startThinkingSegmentTimer(segment) {
+  if (!segment || segment._timerInterval) return;
+  const summary = segment.querySelector('.thinking-indicator');
+  if (!summary) return;
+  segment._timerInterval = setInterval(() => {
+    if (segment.dataset.active !== 'true') {
+      clearInterval(segment._timerInterval);
+      segment._timerInterval = null;
+      return;
+    }
+    const elapsedSec = Math.max(1, Math.floor((Date.now() - (segment._startTime || Date.now())) / 1000));
+    updateThinkingSummaryText(summary, `Thinking for ${elapsedSec}s`, true);
+  }, 1000);
 }
 
 export function createThinkingSegment(text = 'Thinking') {
   const contentWrapper = getMainContentWrapper();
   if (!contentWrapper) return null;
+
+  const existing = contentWrapper.querySelector(':scope > .thinking-segment');
+  if (existing) {
+    if (existing.dataset.active !== 'true') {
+      existing.dataset.active = 'true';
+      existing.open = true;
+      startThinkingSegmentTimer(existing);
+    }
+    setThinkingSegmentText(existing, text);
+    return existing;
+  }
 
   const segment = document.createElement('details');
   segment.className = 'thinking-segment';
@@ -786,18 +831,7 @@ export function createThinkingSegment(text = 'Thinking') {
   segment.appendChild(body);
   insertBeforeStatusArea(contentWrapper, segment);
 
-  if (!segment._timerInterval) {
-    segment._timerInterval = setInterval(() => {
-      if (segment.dataset.active !== 'true') {
-        clearInterval(segment._timerInterval);
-        segment._timerInterval = null;
-        return;
-      }
-      const elapsedSec = Math.max(1, Math.floor((Date.now() - (segment._startTime || Date.now())) / 1000));
-      updateThinkingSummaryText(summary, `Thinking for ${elapsedSec}s`, true);
-    }, 1000);
-  }
-
+  startThinkingSegmentTimer(segment);
   setThinkingSegmentText(segment, text);
   return segment;
 }
@@ -867,16 +901,28 @@ export function finishMainThinkingStatus(options = {}) {
       segment._timerInterval = null;
     }
 
-    const thinkingEl = segment.querySelector('.thinking-indicator');
-    if (thinkingEl) {
-      thinkingEl.classList.remove("fade-out", "thinking-dots");
-      thinkingEl.classList.add("thinking-complete");
+    const wasActive = segment.dataset.active === 'true';
+    const bodyEl = segment.querySelector('.thinking-body');
+    const hasThoughtContent = Boolean(bodyEl && bodyEl.textContent && bodyEl.textContent.trim().length > 0);
 
-      const elapsedSec = Math.max(1, Math.round((Date.now() - (segment._startTime || Date.now())) / 1000));
-      updateThinkingSummaryText(thinkingEl, `Thought for ${elapsedSec}s`, false);
+    // Remove empty placeholder thinking segments on final completion
+    if (!prepareNextText && !hasThoughtContent) {
+      segment.remove();
+      return;
+    }
 
-      if (thinkingEl.id === "thinking-indicator") {
-        thinkingEl.removeAttribute("id");
+    if (wasActive) {
+      const thinkingEl = segment.querySelector('.thinking-indicator');
+      if (thinkingEl) {
+        thinkingEl.classList.remove("fade-out", "thinking-dots");
+        thinkingEl.classList.add("thinking-complete");
+
+        const elapsedSec = Math.max(1, Math.round((Date.now() - (segment._startTime || Date.now())) / 1000));
+        updateThinkingSummaryText(thinkingEl, `Thought for ${elapsedSec}s`, false);
+
+        if (thinkingEl.id === "thinking-indicator") {
+          thinkingEl.removeAttribute("id");
+        }
       }
     }
     segment.dataset.active = 'false';

@@ -859,8 +859,8 @@ body {
 
 /* Off-screen rendering optimization: skip style & layout calculations for messages outside the viewport */
 .message-wrapper:not(.streaming) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 120px;
+  contain: layout style;
+
 }
 
 .message-wrapper.streaming {
@@ -2371,7 +2371,7 @@ input[type="text"]:focus {
   padding: 12px;
   position: relative;
   transition: all 0.2s ease;
-  content-visibility: auto;
+  contain: layout style;
   contain-intrinsic-size: auto 64px;
   contain: layout style;
 }
@@ -6480,7 +6480,7 @@ input {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  content-visibility: auto;
+  contain: layout style;
   contain-intrinsic-size: auto 54px;
   contain: layout style;
 }
@@ -8617,7 +8617,7 @@ input:checked+.slider:before {
   align-items: center;
   padding: 10px 16px;
   border-bottom: 1px solid var(--border);
-  content-visibility: auto;
+  contain: layout style;
   contain-intrinsic-size: auto 42px;
   contain: layout style;
 }

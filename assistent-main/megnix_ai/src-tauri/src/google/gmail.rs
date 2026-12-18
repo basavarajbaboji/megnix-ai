@@ -40,14 +40,91 @@ struct GmailHeader {
     value: String,
 }
 
+fn decode_gmail_base64(data: &str) -> String {
+    use base64::{engine::general_purpose::{URL_SAFE, URL_SAFE_NO_PAD}, Engine as _};
+    let clean: String = data.chars().filter(|c| !c.is_whitespace()).collect();
+    let bytes = URL_SAFE_NO_PAD
+        .decode(&clean)
+        .or_else(|_| URL_SAFE.decode(&clean))
+        .unwrap_or_default();
+    String::from_utf8_lossy(&bytes).into_owned()
+}
+
+fn extract_plain_body(payload: &serde_json::Value) -> String {
+    let mime = payload.get("mimeType").and_then(|v| v.as_str()).unwrap_or("");
+    if mime.eq_ignore_ascii_case("text/plain") {
+        if let Some(data) = payload.get("body").and_then(|b| b.get("data")).and_then(|d| d.as_str()) {
+            let decoded = decode_gmail_base64(data);
+            if !decoded.trim().is_empty() {
+                return decoded;
+            }
+        }
+    }
+    if let Some(parts) = payload.get("parts").and_then(|p| p.as_array()) {
+        for part in parts {
+            let found = extract_plain_body(part);
+            if !found.trim().is_empty() {
+                return found;
+            }
+        }
+    }
+    if mime.is_empty() || mime.starts_with("text/") {
+        if let Some(data) = payload.get("body").and_then(|b| b.get("data")).and_then(|d| d.as_str()) {
+            return decode_gmail_base64(data);
+        }
+    }
+    String::new()
+}
+
+fn strip_quoted_reply(body: &str) -> String {
+    // Trim trailing quoted email threads ("On <date> wrote:", "-----Original Message-----", "> ...")
+    // so small local models focus on the latest inbound message instead of old quoted pitches.
+    let mut out = Vec::new();
+    for line in body.lines() {
+        let trimmed = line.trim();
+        if (trimmed.starts_with("On ") && trimmed.ends_with("wrote:"))
+            || trimmed.starts_with("-----Original Message-----")
+            || trimmed.starts_with("________________________________")
+        {
+            break;
+        }
+        out.push(line);
+    }
+    let joined = out.join("\n");
+    let cleaned = joined.trim();
+    if cleaned.chars().count() > 2500 {
+        let truncated: String = cleaned.chars().take(2500).collect();
+        format!("{}...", truncated)
+    } else {
+        cleaned.to_string()
+    }
+}
+
 pub async fn search_emails(
     state: SharedGoogleState,
     params: serde_json::Value,
 ) -> Result<serde_json::Value> {
-    let query = params
+    let raw_query = params
         .get("query")
         .and_then(|value| value.as_str())
         .unwrap_or("is:unread");
+    let include_sent = params
+        .get("include_sent")
+        .or_else(|| params.get("includeSent"))
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+    let lower_q = raw_query.to_lowercase();
+    let query_owned = if !include_sent
+        && !lower_q.contains("in:sent")
+        && !lower_q.contains("from:me")
+        && !lower_q.contains("in:anywhere")
+        && !lower_q.contains("-in:sent")
+    {
+        format!("{} -in:sent", raw_query)
+    } else {
+        raw_query.to_string()
+    };
+    let query = query_owned.as_str();
     let max_results = params
         .get("max_results")
         .or_else(|| params.get("maxResults"))
@@ -94,35 +171,57 @@ pub async fn search_emails(
                 message.id
             ))
             .header(AUTHORIZATION, format!("Bearer {}", tokens.access_token))
-            .header(CONTENT_TYPE, "application/json")
-            .query(&[
-                ("format", "metadata"),
-                ("metadataHeaders", "From"),
-                ("metadataHeaders", "Subject"),
-                ("metadataHeaders", "Date"),
-            ])
+            .query(&[("format", "full")])
             .send()
             .await?
-            .json::<GmailMessageResponse>()
+            .json::<serde_json::Value>()
             .await?;
 
-        let headers = details
-            .payload
-            .and_then(|payload| payload.headers)
-            .unwrap_or_default();
+        let payload = details.get("payload").unwrap_or(&serde_json::Value::Null);
+        let headers_arr = payload.get("headers").and_then(|h| h.as_array());
+        let mut sender = String::new();
+        let mut to = String::new();
+        let mut subject = String::new();
+        let mut date = String::new();
+        if let Some(arr) = headers_arr {
+            for h in arr {
+                let name = h.get("name").and_then(|n| n.as_str()).unwrap_or("");
+                let value = h.get("value").and_then(|v| v.as_str()).unwrap_or("");
+                match name.to_lowercase().as_str() {
+                    "from" => sender = value.to_string(),
+                    "to" => to = value.to_string(),
+                    "subject" => subject = value.to_string(),
+                    "date" => date = value.to_string(),
+                    _ => {}
+                }
+            }
+        }
 
-        let sender = header_value(&headers, "From");
-        let subject = header_value(&headers, "Subject");
-        let date = header_value(&headers, "Date");
+        let is_sent = details
+            .get("labelIds")
+            .and_then(|l| l.as_array())
+            .map(|arr| arr.iter().any(|v| v.as_str() == Some("SENT")))
+            .unwrap_or(false);
+        let raw_body = extract_plain_body(payload);
+        let body = strip_quoted_reply(&raw_body);
+        let snippet = details
+            .get("snippet")
+            .and_then(|v| v.as_str())
+            .unwrap_or_default()
+            .to_string();
 
         results.push(serde_json::json!({
-            "id": details.id,
-            "threadId": details.thread_id,
+            "id": details.get("id").and_then(|v| v.as_str()).unwrap_or(&message.id),
+            "threadId": details.get("threadId").and_then(|v| v.as_str()).unwrap_or(&message.thread_id),
+            "direction": if is_sent { "outbound_sent_by_user" } else { "inbound_from_sender" },
+            "from": sender,
             "sender": sender,
+            "to": to,
             "subject": subject,
-            "snippet": details.snippet.unwrap_or_default(),
+            "snippet": snippet,
+            "body": if body.is_empty() { snippet.clone() } else { body },
             "timestamp": date,
-            "internalDate": details.internal_date,
+            "internalDate": details.get("internalDate"),
         }));
     }
 
@@ -744,6 +843,7 @@ pub async fn get_email_details(
         .and_then(|h| h.as_array());
 
     let mut from = String::new();
+    let mut to = String::new();
     let mut subject = String::new();
     let mut date = String::new();
 
@@ -753,6 +853,7 @@ pub async fn get_email_details(
             let value = h.get("value").and_then(|v| v.as_str()).unwrap_or("");
             match name.to_lowercase().as_str() {
                 "from" => from = value.to_string(),
+                "to" => to = value.to_string(),
                 "subject" => subject = value.to_string(),
                 "date" => date = value.to_string(),
                 _ => {}
@@ -760,12 +861,17 @@ pub async fn get_email_details(
         }
     }
 
+    let payload = details.get("payload").unwrap_or(&serde_json::Value::Null);
+    let body = strip_quoted_reply(&extract_plain_body(payload));
+
     Ok(serde_json::json!({
         "id": message_id,
         "from": from,
+        "to": to,
         "subject": subject,
         "date": date,
         "snippet": snippet,
+        "body": if body.is_empty() { snippet.to_string() } else { body },
         "threadId": details.get("threadId")
     }))
 }

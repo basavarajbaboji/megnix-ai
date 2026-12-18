@@ -165,7 +165,10 @@ function renderSystemNotes(notes) {
 }
 
 async function deleteSystemNote(id) {
-  if (!confirm('Are you sure you want to delete this memory?')) return;
+  const confirmed = typeof window.showCustomConfirmModal === 'function'
+    ? await window.showCustomConfirmModal('Delete Memory', 'Are you sure you want to delete this memory?')
+    : await confirm('Are you sure you want to delete this memory?');
+  if (!confirmed) return;
 
   try {
     await ipcInvoke('delete_system_note', { id });

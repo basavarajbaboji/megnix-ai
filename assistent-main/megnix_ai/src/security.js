@@ -1343,6 +1343,13 @@ if (typeof window !== 'undefined' && window.__TAURI__) {
                 return await showConfirmation(String(message || 'Notice'));
             };
         }
+        window.confirm = async (message) => {
+            console.log('[SECURITY] Intercepted window.confirm()');
+            if (typeof window.showCustomConfirmModal === 'function') {
+                return await window.showCustomConfirmModal('Confirm', String(message || 'Confirm this action'), 'Confirm');
+            }
+            return await showConfirmation(String(message || 'Confirm this action'));
+        };
     } catch (err) {
         console.warn('[SECURITY] Dialog override bypassed:', err);
     }

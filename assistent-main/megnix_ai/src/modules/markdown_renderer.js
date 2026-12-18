@@ -228,13 +228,20 @@ export function formatThoughts(text) {
   return text.replace(/<\/?(think|thinking|thought|reasoning|thought_process)(>)?/gi, '').trim();
 }
 
+export function stripAgentDirectives(text) {
+  if (!text) return '';
+  return text
+    .replace(/\[MEMORY_UPDATE:[\s\S]*?\]/gi, '')
+    .replace(/\[MEMORY_UPDATE:[^\]]*$/gi, '');
+}
+
 export function parseStreamThoughts(text) {
   if (!text) return { thinkingText: '', responseText: '', inThinking: false };
 
   // FAST PATH: If there's no '<' or no thought keyword anywhere in the text,
   // skip all tag searches, lowercase conversions, and partial slicing immediately.
   if (text.indexOf('<') === -1 || (!/think|thought|reason/i.test(text))) {
-    return { thinkingText: '', responseText: text, inThinking: false };
+    return { thinkingText: '', responseText: stripAgentDirectives(text), inThinking: false };
   }
 
   // Responses may contain several thought blocks (one per agent step). The old
@@ -278,7 +285,7 @@ export function parseStreamThoughts(text) {
 
   return {
     thinkingText: thinkingParts.join('').trim(),
-    responseText: responseParts.join('').trim(),
+    responseText: stripAgentDirectives(responseParts.join('')).trim(),
     inThinking: Boolean(activeTag)
   };
 }
@@ -288,16 +295,18 @@ export function renderThinkingAndResponse(text) {
 
   const thoughtRegex = /<(think|thinking|thought|reasoning|thought_process)>([\s\S]*?)<\/\1>/gi;
   if (thoughtRegex.test(text)) {
-    const thinkingHtmlBlocks = [];
+    const thinkingBodyParts = [];
     const cleanResponseText = text.replace(thoughtRegex, (match, tag, content) => {
       const formatted = formatThinkingBody(content);
       if (formatted.trim()) {
-        thinkingHtmlBlocks.push(`<details class="thinking-segment"><summary class="thinking-indicator thinking-complete">${buildThinkingSummaryHtml('Thought Process', false)}</summary><div class="thinking-body">${formatted}</div></details>`);
+        thinkingBodyParts.push(formatted);
       }
       return '';
     }).trim();
 
-    const thoughtsHtml = thinkingHtmlBlocks.join('\n');
+    const thoughtsHtml = thinkingBodyParts.length > 0
+      ? `<details class="thinking-segment"><summary class="thinking-indicator thinking-complete">${buildThinkingSummaryHtml('Thought Process', false)}</summary><div class="thinking-body">${thinkingBodyParts.join('\n')}</div></details>`
+      : '';
     const responseHtml = cleanResponseText ? renderMarkdown(cleanResponseText) : '';
     return thoughtsHtml ? (thoughtsHtml + responseHtml) : responseHtml;
   }
@@ -381,8 +390,8 @@ export function renderMarkdown(text) {
   if (!mdRenderer) return escapeHtml(text);
 
   try {
-    // Strip <cmd> blocks natively so they don't break HTML or silently vanish
-    let cleanText = text ? text.replace(/<cmd>[\s\S]*?<\/cmd>/gi, '').replace(/\[ACTION:[^\]]*\]\s*\[[\s\S]*?\]/gi, '').replace(/\[ACTION:[^\]]*\]/gi, '').trim() : '';
+    // Strip <cmd> blocks and agent directives natively so they don't break HTML or leak into UI
+    let cleanText = text ? stripAgentDirectives(text).replace(/<cmd>[\s\S]*?<\/cmd>/gi, '').replace(/\[ACTION:[^\]]*\]\s*\[[\s\S]*?\]/gi, '').replace(/\[ACTION:[^\]]*\]/gi, '').trim() : '';
     // Strip orphan closing think/thinking/thought tags
     cleanText = cleanText.replace(/<\/?(think|thinking|thought|reasoning|thought_process)(>)?/gi, '').trim();
     const withThoughts = formatThoughts(cleanText);

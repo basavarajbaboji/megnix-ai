@@ -89,7 +89,7 @@ export function markSessionItemStreaming(sessionId, isStreaming) {
   }
 }
 
-export function showCustomConfirmModal(titleText, messageText) {
+export function showCustomConfirmModal(titleText, messageText, confirmLabel = "Delete") {
   return new Promise((resolve) => {
     if (typeof document === 'undefined') {
       return resolve(true);
@@ -118,7 +118,7 @@ export function showCustomConfirmModal(titleText, messageText) {
 
     const deleteBtn = document.createElement("button");
     deleteBtn.className = "custom-confirm-btn delete";
-    deleteBtn.textContent = "Delete";
+    deleteBtn.textContent = confirmLabel;
 
     actions.appendChild(cancelBtn);
     actions.appendChild(deleteBtn);
@@ -423,6 +423,7 @@ if (typeof window !== 'undefined') {
   window.deleteSession = deleteSession;
   window.createNewChat = createNewChat;
   window.showHomeShell = showHomeShell;
+  window.showCustomConfirmModal = showCustomConfirmModal;
   window.markSessionItemStreaming = markSessionItemStreaming;
   window.sessionStreamStates = sessionStreamStates;
 }
